@@ -129,7 +129,7 @@ def main() raises:
     # is not squarefree there.
     var sqrt7 = parsed(["x0^2 - 2*x0 - 6", "x1 - x0"], o2, work)
     check_case(sqrt7.copy(), o2, False, "radical ideal, image not reduced modulo 7", c, work, start=9)
-    check_case(sqrt7^, o2, True, "radical ideal at the word primes", c, work)
+    check_case(sqrt7, o2, True, "radical ideal at the word primes", c, work)
     # Not radical: a double root.
     check_case(parsed(["x0^2 - 2*x0 + 1", "x1"], o2, work), o2, False, "double root", c, work)
     # x0 + x1 and x0 + 36 x1 have basis {x0, x1}, but modulo 7 and 5, both
@@ -138,5 +138,5 @@ def main() raises:
     check_case(collapse.copy(), o2, False, "leading monomials differ modulo both primes", c, work, start=9)
     # x0 + 8 x1 differs modulo 7 only: the second prime, 5, decides.
     check_case(parsed(["x0 + x1", "x0 + 8*x1"], o2, work), o2, True, "leading monomials differ modulo the first prime", c, work, start=9)
-    check_case(collapse^, o2, True, "leading monomials agree at the word primes", c, work)
+    check_case(collapse, o2, True, "leading monomials agree at the word primes", c, work)
     c.finish()

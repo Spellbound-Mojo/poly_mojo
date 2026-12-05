@@ -94,7 +94,7 @@ def main() raises:
             c.check(False, "invalid monomial/domain accepted")
         except e:
             c.check(e.kind == PolyErrorKind.DOMAIN, "typed domain rejection")
-    var huge = Monomial([(Int64(0), UInt32.MAX)], work)
+    var huge = Monomial([(Int64(0), UInt32.max)], work)
     try:
         _ = huge.mul(x, work)
         c.check(False, "exponent wrapped")

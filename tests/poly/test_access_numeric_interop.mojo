@@ -80,7 +80,7 @@ def main() raises:
         assert_equal(swapped.to_list(), sparse.asarray(expected, context=fc).to_list())
     var meter = Budget()
     _ = sparse.from_core[ndim=3](mapped, meter, variables=ids)
-    var used = UInt64.MAX - meter.remaining()
+    var used = UInt64.max - meter.remaining()
     var exact = Budget(used)
     _ = sparse.from_core[ndim=3](mapped, exact, variables=ids)
     assert_equal(exact.remaining(), UInt64(0))

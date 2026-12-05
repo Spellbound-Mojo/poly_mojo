@@ -38,7 +38,7 @@ def _compose(f: DensePoly[QQ], value: SparsePoly[QQ], mut budget: Budget) raises
 def _product_polynomial(f: DensePoly[QQ], mut budget: Budget) raises PolyError -> SparsePoly[QQ]:
     # Homogenize f(z/t) as t^degree(f) * f(z/t).
     var n = f.degree()
-    if UInt64(max(0, n)) > UInt64(UInt32.MAX):
+    if UInt64(max(0, n)) > UInt64(UInt32.max):
         raise PolyError(PolyErrorKind.CAPACITY, "algebraic resultant degree exceeds UInt32")
     _allocation[Term[QQ]](len(f.coefficients), budget)
     var terms = List[Term[QQ]]()

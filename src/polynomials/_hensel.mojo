@@ -780,7 +780,7 @@ def _word_hensel(f: DensePoly[ZZ], factors: List[DensePoly[ModInt]], bound: ZZ, 
 comptime _DOUBLE_BITS = 124
 """Odd moduli below 2^124: Montgomery residues with R = 2^128, products of
 residues below 2^248."""
-comptime _LOW = UInt128(UInt64.MAX)
+comptime _LOW = UInt128(UInt64.max)
 
 
 @fieldwise_init

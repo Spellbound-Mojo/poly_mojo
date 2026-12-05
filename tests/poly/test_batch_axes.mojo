@@ -64,7 +64,7 @@ def main() raises:
     assert_equal(List(batch.accumulate(digits, grid, 0, axis=None)), List[Int]([1, 12, 123, 1234, 12345, 123456]))
     assert_equal(List(batch.accumulate(plus, grid, 0, axis=Optional[Int](1))), List[Int]([1, 3, 6, 4, 9, 15]))
     assert_equal(batch.accumulate(plus, batch.scalar(2), 3, axis=None).item(), 5)
-    for invalid in [2, -3, Int.MIN, Int.MAX]:
+    for invalid in [2, -3, Int.min, Int.max]:
         var bad = False
         try:
             _ = batch.accumulate(plus, grid, 0, axis=invalid)
@@ -73,7 +73,7 @@ def main() raises:
         assert_true(bad)
     var scan_budget = Budget()
     _ = batch.accumulate(plus, grid, 0, scan_budget, axis=0)
-    var scan_spent = UInt64.MAX - scan_budget.remaining()
+    var scan_spent = UInt64.max - scan_budget.remaining()
     var scan_exact = Budget(scan_spent)
     _ = batch.accumulate(plus, grid, 0, scan_exact, axis=0)
     assert_equal(scan_exact.remaining(), UInt64(0))
@@ -150,10 +150,10 @@ def main() raises:
     assert_equal(identities[5], 7)
     assert_equal(len(batch.reduce(plus, empty, 7, axis=0)), 0)
     assert_equal(batch.reduce(plus, empty, 7, axis=None).item(), 7)
-    var huge_empty = batch.asarray(List[Int](), shape=List[Int]([0, Int.MAX, 0, Int.MAX]))
+    var huge_empty = batch.asarray(List[Int](), shape=List[Int]([0, Int.max, 0, Int.max]))
     assert_equal(len(batch.reduce(plus, huge_empty, 0, axis=2)), 0)
     assert_equal(len(batch.reduce(plus, huge_empty, 0, axis=(1, 3))), 0)
-    for invalid in [List[Int]([0, -2]), List[Int]([2]), List[Int]([-3]), List[Int]([Int.MIN]), List[Int]([Int.MAX])]:
+    for invalid in [List[Int]([0, -2]), List[Int]([2]), List[Int]([-3]), List[Int]([Int.min]), List[Int]([Int.max])]:
         var rejected = False
         try:
             _ = batch.reduce(plus, grid, 0, axis=invalid)
@@ -174,7 +174,7 @@ def main() raises:
     assert_true(rejected)
     var work = Budget()
     _ = batch.reduce(plus, repeated, 0, work, axis=-1, keepdims=True)
-    var spent = UInt64.MAX - work.remaining()
+    var spent = UInt64.max - work.remaining()
     var exact = Budget(spent)
     _ = batch.reduce(plus, repeated, 0, exact, axis=-1, keepdims=True)
     assert_equal(exact.remaining(), UInt64(0))

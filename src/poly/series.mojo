@@ -183,7 +183,7 @@ def asarray[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) rais
     return _prepare(values, order, budget)
 
 
-def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Construct a formal series; integer coefficients promote to QQ.
 
     Parameters:
@@ -191,7 +191,7 @@ def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: In
 
     Args:
         values: Ascending exact coefficients or a prepared series.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -238,7 +238,7 @@ def add[A: Iterable, B: Iterable](a: A, b: B, mut budget: Budget, *, order: Int 
     return _wrap_series[k](first.add(second, budget), budget)
 
 
-def add[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
+def add[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
     """Add series at a common explicit precision.
 
     Parameters:
@@ -248,7 +248,7 @@ def add[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX,
     Args:
         a: The left series or ascending coefficients.
         b: The right series or ascending coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -295,7 +295,7 @@ def subtract[A: Iterable, B: Iterable](a: A, b: B, mut budget: Budget, *, order:
     return _wrap_series[k](first.sub(second, budget), budget)
 
 
-def subtract[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
+def subtract[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
     """Subtract series at a common explicit precision.
 
     Parameters:
@@ -305,7 +305,7 @@ def subtract[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64
     Args:
         a: The left series or ascending coefficients.
         b: The right series or ascending coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -352,7 +352,7 @@ def multiply[A: Iterable, B: Iterable](a: A, b: B, mut budget: Budget, *, order:
     return _wrap_series[k](first.mul(second, budget), budget)
 
 
-def multiply[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
+def multiply[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
     """Multiply modulo the retained power of x.
 
     Parameters:
@@ -362,7 +362,7 @@ def multiply[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64
     Args:
         a: The left series or ascending coefficients.
         b: The right series or ascending coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -409,7 +409,7 @@ def divide[A: Iterable, B: Iterable](a: A, b: B, mut budget: Budget, *, order: I
     return _wrap_series[k](first.divide(second, budget), budget)
 
 
-def divide[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
+def divide[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
     """Divide by a series with invertible constant coefficient.
 
     Parameters:
@@ -419,7 +419,7 @@ def divide[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.M
     Args:
         a: The left series or ascending coefficients.
         b: The right series or ascending coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -466,7 +466,7 @@ def compose[A: Iterable, B: Iterable](a: A, b: B, mut budget: Budget, *, order: 
     return _wrap_series[k](first.compose(second, budget), budget)
 
 
-def compose[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
+def compose[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
     """Compose with a zero-constant inner series.
 
     Parameters:
@@ -476,7 +476,7 @@ def compose[A: Iterable, B: Iterable](a: A, b: B, *, max_steps: UInt64 = UInt64.
     Args:
         a: The left series or ascending coefficients.
         b: The right series or ascending coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -510,7 +510,7 @@ def reciprocal[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) r
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](p._core[].inverse(budget), budget)
 
 
-def reciprocal[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def reciprocal[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Invert a series with nonzero constant coefficient.
 
     Parameters:
@@ -518,7 +518,7 @@ def reciprocal[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order:
 
     Args:
         values: A prepared series or ascending exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -552,7 +552,7 @@ def derivative[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) r
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](p._core[].derivative(budget), budget)
 
 
-def derivative[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def derivative[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Differentiate, decreasing known order by one.
 
     Parameters:
@@ -560,7 +560,7 @@ def derivative[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order:
 
     Args:
         values: A prepared series or ascending exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -594,7 +594,7 @@ def integral[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) rai
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](p._core[].integrate(budget), budget)
 
 
-def integral[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def integral[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Integrate with zero constant, increasing known order by one.
 
     Parameters:
@@ -602,7 +602,7 @@ def integral[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: I
 
     Args:
         values: A prepared series or ascending exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -636,7 +636,7 @@ def log[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) raises P
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](p._core[].log(budget), budget)
 
 
-def log[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def log[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Compute the formal logarithm of a unit-constant series.
 
     Parameters:
@@ -644,7 +644,7 @@ def log[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = 
 
     Args:
         values: A prepared series or ascending exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -678,7 +678,7 @@ def exp[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) raises P
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](p._core[].exp(budget), budget)
 
 
-def exp[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def exp[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Compute the formal exponential of a zero-constant series.
 
     Parameters:
@@ -686,7 +686,7 @@ def exp[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = 
 
     Args:
         values: A prepared series or ascending exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -720,7 +720,7 @@ def revert[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) raise
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](p._core[].revert(budget), budget)
 
 
-def revert[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def revert[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Invert composition for zero constant and nonzero linear coefficient.
 
     Parameters:
@@ -728,7 +728,7 @@ def revert[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int
 
     Args:
         values: A prepared series or ascending exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -787,7 +787,7 @@ def sqrt[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) raises 
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](_series_sqrt(p._core[], budget), budget)
 
 
-def sqrt[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def sqrt[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Compute the square root of a series whose constant term is one.
 
     Parameters:
@@ -795,7 +795,7 @@ def sqrt[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int =
 
     Args:
         values: A prepared series or ascending exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -830,7 +830,7 @@ def power[I: Iterable](values: I, exponent: Int, mut budget: Budget, *, order: I
     return _wrap_series[_FieldKind[_Kind[_Element[I]]]](_series_power(p._core[], exponent, budget), budget)
 
 
-def power[I: Iterable](values: I, exponent: Int, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def power[I: Iterable](values: I, exponent: Int, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Raise a series to a nonnegative integer power at its order.
 
     Parameters:
@@ -839,7 +839,7 @@ def power[I: Iterable](values: I, exponent: Int, *, max_steps: UInt64 = UInt64.M
     Args:
         values: A prepared series or ascending exact coefficients.
         exponent: A nonnegative exponent; zero returns one.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -874,7 +874,7 @@ def negative[I: Iterable](values: I, mut budget: Budget, *, order: Int = -1) rai
     return _wrap_series[k](TruncatedSeries[_Field[k]](p._core[].polynomial.neg(budget), p.order()), budget)
 
 
-def negative[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def negative[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, order: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Negate the known coefficients without changing their order.
 
     Parameters:
@@ -882,7 +882,7 @@ def negative[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: I
 
     Args:
         values: A prepared series or ascending coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: Known coefficient count; omit only when a prepared series supplies it. An explicit lower order truncates inputs.
 
     Returns:
@@ -915,7 +915,7 @@ def truncate[k: Int](values: Array[k], order: Int, mut budget: Budget) raises Po
     return _wrap_series[k](values._core[].truncate(order, budget), budget)
 
 
-def truncate[k: Int](values: Array[k], order: Int, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[k]:
+def truncate[k: Int](values: Array[k], order: Int, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[k]:
     """Lower a series order without inventing unknown coefficients.
 
     Parameters:
@@ -924,7 +924,7 @@ def truncate[k: Int](values: Array[k], order: Int, *, max_steps: UInt64 = UInt64
     Args:
         values: The prepared input series.
         order: A nonnegative order no greater than the input order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new series at the requested order.
@@ -955,7 +955,7 @@ def to_polynomial[k: Int](values: Array[k], mut budget: Budget) raises PolyError
     return dense.Array[k](rebind_var[DensePoly[_Ring[k]]](_dense_copy(values._core[].polynomial, 0, budget)), budget)
 
 
-def to_polynomial[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> dense.Array[k]:
+def to_polynomial[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> dense.Array[k]:
     """Copy the known coefficients into a polynomial, explicitly discarding the unknown tail.
 
     Parameters:
@@ -963,7 +963,7 @@ def to_polynomial[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) r
 
     Args:
         values: The prepared input series.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A canonical polynomial representing only the known part.
@@ -1001,7 +1001,7 @@ def coefficients[k: Int](values: Array[k], mut budget: Budget) raises PolyError 
     return Values[_Scalar[k], k](result^, values.modulus(), budget)
 
 
-def coefficients[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[_Scalar[k], k]:
+def coefficients[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[_Scalar[k], k]:
     """Materialize every known coefficient, including implicit trailing zeros.
 
     Parameters:
@@ -1009,7 +1009,7 @@ def coefficients[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) ra
 
     Args:
         values: The prepared input series.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable scalar sequence of length order().
@@ -1041,7 +1041,7 @@ def to_core[k: Int](values: Array[k], mut budget: Budget, *, variable: Int64 = 0
     return TruncatedSeries[_Field[k]](_dense_copy(values._core[].polynomial, variable, budget), values.order())
 
 
-def to_core[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX, variable: Int64 = 0) raises PolyError -> TruncatedSeries[_Field[k]]:
+def to_core[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max, variable: Int64 = 0) raises PolyError -> TruncatedSeries[_Field[k]]:
     """Export independent mutable core storage.
 
     Parameters:
@@ -1049,7 +1049,7 @@ def to_core[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX, variabl
 
     Args:
         values: The prepared input series.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variable: The core variable ID assigned to the exported value.
 
     Returns:
@@ -1086,7 +1086,7 @@ def from_core[C: CoefficientField](values: TruncatedSeries[C], mut budget: Budge
     return _wrap_series[k](TruncatedSeries[_Field[k]](rebind_var[DensePoly[_Field[k]]](p^), values.order), budget)
 
 
-def from_core[C: CoefficientField](values: TruncatedSeries[C], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[_CoreKind[C]]:
+def from_core[C: CoefficientField](values: TruncatedSeries[C], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[_CoreKind[C]]:
     """Validate and copy a core series into immutable array storage.
 
     Parameters:
@@ -1094,7 +1094,7 @@ def from_core[C: CoefficientField](values: TruncatedSeries[C], *, max_steps: UIn
 
     Args:
         values: The core series to import.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An independent series using array axis zero.
@@ -1230,7 +1230,7 @@ def asarray[I: Iterable, Context: Copyable & Deinitable](values: I, mut budget: 
         return _numeric_wrap(core^, rebind[D.Context](context), budget)
 
 
-def asarray[I: Iterable, Context: Copyable & Deinitable](values: I, *, context: Context, order: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[_num._Domain[Context, _Element[I]]]:
+def asarray[I: Iterable, Context: Copyable & Deinitable](values: I, *, context: Context, order: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[_num._Domain[Context, _Element[I]]]:
     """Construct numerical formal coefficients with an explicit unknown-tail order.
 
     Parameters:
@@ -1279,7 +1279,7 @@ def add[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budget: Bu
     return _numeric_wrap(result^, context, budget)
 
 
-def add[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def add[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Add numerical series at a common formal order.
 
     Parameters:
@@ -1328,7 +1328,7 @@ def subtract[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budge
     return _numeric_wrap(result^, context, budget)
 
 
-def subtract[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def subtract[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Subtract numerical series at a common formal order.
 
     Parameters:
@@ -1377,7 +1377,7 @@ def multiply[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budge
     return _numeric_wrap(result^, context, budget)
 
 
-def multiply[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def multiply[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Multiply numerical series at a common formal order.
 
     Parameters:
@@ -1426,7 +1426,7 @@ def divide[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budget:
     return _numeric_wrap(result^, context, budget)
 
 
-def divide[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def divide[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Divide numerical series at a common formal order.
 
     Parameters:
@@ -1475,7 +1475,7 @@ def compose[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budget
     return _numeric_wrap(result^, context, budget)
 
 
-def compose[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def compose[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, order: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Compose numerical series at a common formal order.
 
     Parameters:
@@ -1519,7 +1519,7 @@ def reciprocal[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *,
     return _numeric_wrap(result^, context, budget)
 
 
-def reciprocal[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def reciprocal[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Compute the numerical formal reciprocal with explicit precision.
 
     Parameters:
@@ -1561,7 +1561,7 @@ def derivative[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *,
     return _numeric_wrap(result^, context, budget)
 
 
-def derivative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def derivative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Compute the numerical formal derivative with explicit precision.
 
     Parameters:
@@ -1603,7 +1603,7 @@ def integral[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, c
     return _numeric_wrap(result^, context, budget)
 
 
-def integral[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def integral[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Compute the numerical formal integral with explicit precision.
 
     Parameters:
@@ -1645,7 +1645,7 @@ def log[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, contex
     return _numeric_wrap(result^, context, budget)
 
 
-def log[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def log[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Compute the formal logarithm at the requested precision.
 
     Parameters:
@@ -1687,7 +1687,7 @@ def exp[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, contex
     return _numeric_wrap(result^, context, budget)
 
 
-def exp[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def exp[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Compute the formal exponential at the requested precision.
 
     Parameters:
@@ -1729,7 +1729,7 @@ def revert[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, con
     return _numeric_wrap(result^, context, budget)
 
 
-def revert[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def revert[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Compute the inverse under formal composition at the requested precision.
 
     Parameters:
@@ -1772,7 +1772,7 @@ def negative[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, c
     return _numeric_wrap(NumericSeries[D](_num._copy_dense(result._core[], budget), values.order()), context, budget)
 
 
-def negative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def negative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Negate every known numerical coefficient.
 
     Parameters:
@@ -1815,7 +1815,7 @@ def truncate[D: NumericDomain](values: NumericArray[D], order: Int, mut budget: 
     return _numeric_wrap(result^, context, budget)
 
 
-def truncate[D: NumericDomain](values: NumericArray[D], order: Int, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def truncate[D: NumericDomain](values: NumericArray[D], order: Int, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Lower the formal order without inventing unknown coefficients.
 
     Parameters:
@@ -1856,7 +1856,7 @@ def to_polynomial[D: NumericDomain](values: NumericArray[D], mut budget: Budget)
     return dense.NumericArray[D](_num._copy_dense(values._core[].polynomial, budget), budget)
 
 
-def to_polynomial[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> dense.NumericArray[D]:
+def to_polynomial[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> dense.NumericArray[D]:
     """Copy the known numerical polynomial, dropping the unknown-tail metadata.
 
     Parameters:
@@ -1901,7 +1901,7 @@ def coefficients[D: NumericDomain](values: NumericArray[D], mut budget: Budget) 
     return _num.Values[D](result^, budget)
 
 
-def coefficients[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _num.Values[D]:
+def coefficients[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _num.Values[D]:
     """Materialize all known coefficients, including implicit zeros.
 
     Parameters:
@@ -1941,7 +1941,7 @@ def to_core[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, va
     return NumericSeries[D](_ni._dense(values._core[].polynomial, variable, budget), values.order())
 
 
-def to_core[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.MAX, variable: Int64 = 0) raises PolyError -> NumericSeries[D]:
+def to_core[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.max, variable: Int64 = 0) raises PolyError -> NumericSeries[D]:
     """Copy numerical series into independent mutable core storage.
 
     Parameters:
@@ -1986,7 +1986,7 @@ def from_core[D: NumericDomain](values: NumericSeries[D], mut budget: Budget, *,
     return _numeric_wrap(result^, context, budget)
 
 
-def from_core[D: NumericDomain](values: NumericSeries[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def from_core[D: NumericDomain](values: NumericSeries[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Validate and copy a numerical core series.
 
     Parameters:

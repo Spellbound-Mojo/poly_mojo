@@ -95,9 +95,9 @@ def main() raises:
                 continue
             var text = String(line[byte=3:])
             var space = text.find(" ")
-            if space < 0:
+            if not space:
                 continue
-            var body = String(text[byte=space + 1:])
+            var body = String(text[byte=space.value() + 1:])
             var f: DensePoly[QQ]
             try:
                 f = DensePoly[QQ].from_sparse(parse_polynomial(body, MonomialOrder(), work), work)

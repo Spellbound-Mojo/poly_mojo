@@ -26,7 +26,7 @@ def main() raises:
     var primes: List[UInt64] = [2, 3, 101, 4611686018427387847]
     for prime in primes:
         var boundary_ctx = Modulus(prime, work)
-        var values: List[UInt64] = [0, 1, 2, prime - 1, prime, prime + 1, UInt64.MAX]
+        var values: List[UInt64] = [0, 1, 2, prime - 1, prime, prime + 1, UInt64.max]
         for raw_a in values:
             for raw_b in values:
                 var x = ModInt(raw_a, boundary_ctx)

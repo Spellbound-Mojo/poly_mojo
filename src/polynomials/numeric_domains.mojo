@@ -51,7 +51,7 @@ def _float_cost(value: Float) raises PolyError -> Int:
         exponent = value.exponent() if not value.is_zero() else 0
     except e:
         raise PolyError(PolyErrorKind.CAPACITY, String(e))
-    if exponent == Int.MIN:
+    if exponent == Int.min:
         raise PolyError(PolyErrorKind.CAPACITY, "exponent magnitude exceeds capacity")
     return _sum(value.precision(), abs(exponent))
 

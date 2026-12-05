@@ -57,7 +57,7 @@ def small_arrays(mut c: Checker):
             for i in range(n):
                 c.check(multiply(values[i], vector[i], p) == 1, "each batched inverse has exact multiplicative identity")
             for alias in range(2):
-                var a = List[UInt64](length=n + 2, fill=UInt64.MAX)
+                var a = List[UInt64](length=n + 2, fill=UInt64.max)
                 var b = a.copy()
                 for i in range(n):
                     a[i + 1] = rng.next() % p
@@ -65,7 +65,7 @@ def small_arrays(mut c: Checker):
                 var old = a.copy()
                 var source = b.unsafe_ptr().unsafe_offset(1) if alias == 0 else a.unsafe_ptr().unsafe_offset(1)
                 _subtract32(a.unsafe_ptr().unsafe_offset(1).unsafe_origin_cast[MutUntrackedOrigin](), source, n, p - 1, field)
-                c.check(a[0] == UInt64.MAX and a[n + 1] == UInt64.MAX, "small subtract guards")
+                c.check(a[0] == UInt64.max and a[n + 1] == UInt64.max, "small subtract guards")
                 for i in range(n):
                     c.check(a[i + 1] == (old[i + 1] + p - multiply(b[i + 1], p - 1, p)) % p, "small subtract agrees with UInt128 including alias and tail")
 

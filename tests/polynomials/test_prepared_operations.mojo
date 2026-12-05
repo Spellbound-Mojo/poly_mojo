@@ -98,7 +98,7 @@ def prepared_helpers(mut c: Checker, mut work: Budget) raises:
             except e:
                 c.check(e.kind == PolyErrorKind.LIMIT, "fused merge fails closed")
             c.check(f == saved, "fused merge preserves input")
-        var high = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(0), UInt32.MAX)], work), QQ.one(NoContext()))], order, NoContext(), work)
+        var high = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(0), UInt32.max)], work), QQ.one(NoContext()))], order, NoContext(), work)
         try:
             _ = _subtract_multiple(f, high, term, work)
             c.check(False, "fused exponent overflow accepted")
@@ -166,7 +166,7 @@ def interpolation(mut c: Checker, mut work: Budget) raises:
     var repeated_images: List[SparsePoly[ModInt]] = [images[0].copy(), images[0].copy(), images[0].copy()]
     c.check(not _support_interpolate(support, 1, repeated, repeated_images, work), "singular sampling is inconclusive")
     try:
-        var missing = _SamplingPlan(f.terms, 0, [Int64(0)], work)
+        _ = _SamplingPlan(f.terms, 0, [Int64(0)], work)
         c.check(False, "incomplete sampling coordinates accepted")
     except e:
         c.check(e.kind == PolyErrorKind.DOMAIN, "missing sampling coordinate is DOMAIN")

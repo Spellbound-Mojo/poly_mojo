@@ -14,7 +14,7 @@ def main() raises:
     proof = result.evidence().copy()
     proof.multiplicities[0] = 0
     assert_false(roots.check_complex(p, proof))
-    proof.multiplicities[0] = Int.MAX
+    proof.multiplicities[0] = Int.max
     assert_false(roots.check_complex(p, proof))
     proof = result.evidence().copy()
     proof.roots[1] = proof.roots[0].copy()
@@ -42,7 +42,7 @@ def main() raises:
         assert_equal(p[0], 1)
     var measured = Budget()
     _ = dense.complex_roots(p, measured)
-    var used = UInt64.MAX - measured.remaining()
+    var used = UInt64.max - measured.remaining()
     var exact_budget = Budget(used)
     _ = dense.complex_roots(p, exact_budget)
     assert_equal(exact_budget.remaining(), UInt64(0))

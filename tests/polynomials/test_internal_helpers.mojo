@@ -111,7 +111,7 @@ def builders(mut c: Checker) raises:
     c.check(len(grouped[0]) == 1 and len(grouped[0][0].pairs) == 0 and grouped[1][0] == interleaved, "complete assignment forms one coefficient group")
     var zero = SparsePoly[QQ].zero(order, NoContext(), work)
     c.check(len(_groups(zero, point, work)[0]) == 0, "zero has no specialization groups")
-    var overflowing = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(1), UInt32.MAX)], work), QQ.one(NoContext()))], order, NoContext(), work)
+    var overflowing = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(1), UInt32.max)], work), QQ.one(NoContext()))], order, NoContext(), work)
     var values: List[SparsePoly[QQ]] = [zero.copy(), overflowing.copy()]
     try:
         _ = _join(values, 1, zero, work)

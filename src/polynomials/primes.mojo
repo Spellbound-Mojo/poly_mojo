@@ -17,7 +17,7 @@ comptime _Context = Optional[Pointer[NoneType, MutUntrackedOrigin]]
 
 
 def _start_cache() -> _Context:
-    var block = alloc(Layout[_PrimeCache](count=1))
+    var block = alloc(Layout[_PrimeCache](length=1))
     block.unsafe_ptr().unsafe_write(_PrimeCache(Atomic(Int64(0)), List[UInt64]()))
     return block^.unsafe_leak().unsafe_bitcast[NoneType]()
 
@@ -26,7 +26,7 @@ def _stop_cache(ctx: _Context):
     if ctx:
         var pointer = ctx.value().unsafe_bitcast[_PrimeCache]()
         _ = pointer.unsafe_take_pointee()
-        dealloc(ThinAllocation(unsafe_owned_ptr=pointer).unsafe_with_layout(Layout[_PrimeCache](count=1)))
+        dealloc(ThinAllocation(unsafe_owned_ptr=pointer).unsafe_with_layout(Layout[_PrimeCache](length=1)))
 
 
 comptime _PRIME_WORK = UInt64(128)
@@ -77,7 +77,7 @@ def prime(i: Int, mut budget: Budget) raises PolyError -> UInt64:
     _allocation[_PrimeCache](1, budget)
     var cache = _get_global["polynomials.primes.v1", _start_cache, _stop_cache]().value().unsafe_bitcast[_PrimeCache]()
     var expected = Int64(0)
-    if not cache[].busy.compare_exchange[success_ordering=Ordering.ACQUIRE, failure_ordering=Ordering.RELAXED](expected, 1):
+    if not cache[].busy.compare_exchange[success_ordering=Ordering.acquire, failure_ordering=Ordering.relaxed](expected, 1):
         # Contention does not spin or spend an unpredictable wait budget.
         var local = List[UInt64]()
         return _extend(local, i)
@@ -85,9 +85,9 @@ def prime(i: Int, mut budget: Budget) raises PolyError -> UInt64:
     try:
         result = _extend(cache[].values, i)
     except e:
-        cache[].busy.store[ordering=Ordering.RELEASE](0)
+        cache[].busy.store[ordering=Ordering.release](0)
         raise e^
-    cache[].busy.store[ordering=Ordering.RELEASE](0)
+    cache[].busy.store[ordering=Ordering.release](0)
     return result
 
 

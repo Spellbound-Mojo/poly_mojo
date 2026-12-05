@@ -42,7 +42,7 @@ def _integer_coefficients(p: DensePoly[QQ], mut budget: Budget) raises PolyError
 
 
 def _native(x: Integer) raises PolyError -> Optional[Int64]:
-    # Deliberately exclude Int64.MIN so abs(x) is representable too.
+    # Deliberately exclude Int64.min so abs(x) is representable too.
     if x.magnitude_bit_length() > 63:
         return None
     try:
@@ -60,7 +60,7 @@ def _fits(c: List[Int64], a: UInt64, b: UInt64, mut budget: Budget) raises PolyE
     """Bound power, each product, and each sum in homogeneous Horner."""
     if len(c) == 0:
         return True
-    var limit = UInt64(Int64.MAX)
+    var limit = UInt64(Int64.max)
     var value = _abs_word(c[len(c) - 1])
     var power = UInt64(1)
     for i in range(len(c) - 2, -1, -1):

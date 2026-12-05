@@ -7,7 +7,7 @@ from polynomials import Budget, PolyErrorKind
 def boundaries[T: Copyable & Deinitable](value: T) raises:
     var work = Budget()
     var text = io.dumps(value, work)
-    var spent = UInt64.MAX - work.remaining()
+    var spent = UInt64.max - work.remaining()
     var exact = Budget(spent)
     assert_equal(io.dumps(value, exact), text)
     assert_equal(exact.remaining(), UInt64(0))
@@ -19,7 +19,7 @@ def boundaries[T: Copyable & Deinitable](value: T) raises:
     assert_true(failed)
     work = Budget()
     _ = io.loads[T](text, work)
-    spent = UInt64.MAX - work.remaining()
+    spent = UInt64.max - work.remaining()
     exact = Budget(spent)
     _ = io.loads[T](text, exact)
     assert_equal(exact.remaining(), UInt64(0))

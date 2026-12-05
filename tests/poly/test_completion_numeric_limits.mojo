@@ -17,7 +17,7 @@ def main() raises:
     var normal = rational.asarray([1], [1, 1], context=balls)
     var budget = Budget()
     _ = rational.evaluate(normal, 1, budget, context=balls)
-    var spent = UInt64.MAX - budget.remaining()
+    var spent = UInt64.max - budget.remaining()
     var enough = Budget(spent)
     _ = rational.evaluate(normal, 1, enough, context=balls)
     assert_equal(enough.remaining(), UInt64(0))

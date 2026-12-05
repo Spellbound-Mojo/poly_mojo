@@ -53,7 +53,7 @@ from .sparse import SparsePoly
 from ._packed_groebner import _Engine, _Packed, _Term, _compare, _div, _divides, _equal, _mul, _pack, _packed, _priorities, _unpack
 
 comptime _F4_PRIME_LIMIT = UInt64(1) << 31
-comptime _COLUMN_LIMIT = Int(Int32.MAX)
+comptime _COLUMN_LIMIT = Int(Int32.max)
 comptime _TAG = UInt64(0xFFFFFFFF00000000)
 """The bits of a hash slot that hold the high half of the monomial's mixed hash."""
 comptime _WIDE = UInt64(0x80000000)
@@ -501,15 +501,15 @@ struct _Matrix[W: Int](Movable):
         var thresholds = List[SIMD[DType.uint32, Self.W]](capacity=B)
         for k in range(B):
             var t = SIMD[DType.uint32, Self.W](1) + (top * UInt32(k)) // UInt32(B)
-            thresholds.append(top.eq(0).select(SIMD[DType.uint32, Self.W](UInt32.MAX), t))
+            thresholds.append(top.eq(0).select(SIMD[DType.uint32, Self.W](UInt32.max), t))
         var masks = List[UInt64](capacity=count + 8)
         for i in range(count):
             masks.append(_divisibility_mask[Self.W, B](leads[i].exponents(), thresholds))
         # Padding no monomial's mask contains.
         for _ in range(8):
-            masks.append(UInt64.MAX)
+            masks.append(UInt64.max)
         # The leading monomials of degree at most `degree` are the first `limit`.
-        var degree = UInt64.MAX
+        var degree = UInt64.max
         var limit = 0
         var next = 0
         while next < len(self.columns.monomials):
@@ -1511,7 +1511,7 @@ struct _Primes(Movable):
         """All ones in the lanes that follow the run, zero in the others."""
         var mask = _Lanes(0)
         for l in range(self.live):
-            mask[l] = UInt64.MAX
+            mask[l] = UInt64.max
         return mask
 
     def depart(mut self, lane: Int):
@@ -1660,8 +1660,8 @@ def _eliminate_lanes[W: Int](step: _Step[W], mut dense: List[UInt64], mut pivot:
             j -= 1
         created[j] = i
     var results = List[Int](capacity=len(created))
-    var data = dense.unsafe_ptr()
     for i in created:
+        var data = dense.unsafe_ptr()
         var lead = Int(found.columns[found.starts[i]])
         for k in range(found.starts[i] + 1, found.starts[i + 1]):
             data.unsafe_offset(_LANES * Int(found.columns[k])).unsafe_store[width=_LANES](found.values.unsafe_ptr().unsafe_offset(_LANES * k).unsafe_load[width=_LANES]().cast[DType.uint64]())

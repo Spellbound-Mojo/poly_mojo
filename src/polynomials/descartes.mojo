@@ -264,12 +264,12 @@ def _halve(c: List[Integer]) raises -> List[Integer]:
     # 2^n c(x / 2) without the powers of two common to every coefficient.
     var n = len(c) - 1
     var out = List[Integer](capacity=n + 1)
-    var common = Int.MAX
+    var common = Int.max
     for i in range(n + 1):
         out.append(c[i] << (n - i))
         if out[i]:
             common = min(common, _twos(out[i]))
-    if common != Int.MAX and common > 0:
+    if common != Int.max and common > 0:
         for i in range(n + 1):
             out[i] = out[i] >> common
     return out^
@@ -336,13 +336,13 @@ def _window(p: List[Integer], start: Integer, m: Int) raises -> List[Integer]:
         c.append(p[i] << ((m + 1) * (n - i)))
     if start:
         _shift(c, start)
-    var common = Int.MAX
+    var common = Int.max
     for i in range(n + 1):
         if i:
             c[i] = c[i] << (2 * i)
         if c[i]:
             common = min(common, _twos(c[i]))
-    if common != Int.MAX and common > 0:
+    if common != Int.max and common > 0:
         for i in range(n + 1):
             c[i] = c[i] >> common
     return c^
@@ -377,11 +377,11 @@ def _local_signs(c: List[Integer], log: Int, points: List[UInt64]) -> List[Int]:
         for i in range(n - 1, -1, -1):
             # Sign-extend, multiply by a modulo 2^(64 (w + 1)), and shift
             # right arithmetically: floor(t a / 2^l) fits w limbs again.
-            p.unsafe_offset(w).unsafe_store(UInt64.MAX if (p.unsafe_offset(w - 1).unsafe_load() >> 63) != 0 else UInt64(0))
+            p.unsafe_offset(w).unsafe_store(UInt64.max if (p.unsafe_offset(w - 1).unsafe_load() >> 63) != 0 else UInt64(0))
             var carry = UInt128(0)
             for k in range(w + 1):
                 var product = UInt128(p.unsafe_offset(k).unsafe_load()) * UInt128(a) + carry
-                p.unsafe_offset(k).unsafe_store(UInt64(product & UInt128(UInt64.MAX)))
+                p.unsafe_offset(k).unsafe_store(UInt64(product & UInt128(UInt64.max)))
                 carry = product >> 64
             for k in range(w):
                 p.unsafe_offset(k).unsafe_store((p.unsafe_offset(k).unsafe_load() >> UInt64(l)) | (p.unsafe_offset(k + 1).unsafe_load() << UInt64(64 - l)))
@@ -406,7 +406,7 @@ def _beyond(p: Pointer[mut=True, UInt64, _], w: Int, sign: Int, bound: Int) -> B
     # Whether the w-limb two's complement value exceeds bound in magnitude.
     if sign == 0:
         return False
-    var flip = UInt64.MAX if sign < 0 else UInt64(0)
+    var flip = UInt64.max if sign < 0 else UInt64(0)
     for k in range(1, w):
         if (p.unsafe_offset(k).unsafe_load() ^ flip) != 0:
             return True
@@ -445,14 +445,14 @@ def _exact_signs(c: List[Integer], log: Int, points: List[UInt64]) -> List[Int]:
         for i in range(n - 1, -1, -1):
             var wider = used[i]
             if wider > active:
-                var fill = UInt64.MAX if (p.unsafe_offset(active - 1).unsafe_load() >> 63) != 0 else UInt64(0)
+                var fill = UInt64.max if (p.unsafe_offset(active - 1).unsafe_load() >> 63) != 0 else UInt64(0)
                 for k in range(active, wider):
                     p.unsafe_offset(k).unsafe_store(fill)
                 active = wider
             var carry = UInt128(0)
             for k in range(active):
                 var product = UInt128(p.unsafe_offset(k).unsafe_load()) * UInt128(a) + carry
-                p.unsafe_offset(k).unsafe_store(UInt64(product & UInt128(UInt64.MAX)))
+                p.unsafe_offset(k).unsafe_store(UInt64(product & UInt128(UInt64.max)))
                 carry = product >> 64
             _add_shifted(p, active, words, i, l * (n - i))
         signs.append(_limb_sign(p, 0, active))

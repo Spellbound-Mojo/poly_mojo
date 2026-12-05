@@ -246,7 +246,7 @@ def gcd[C: CoefficientRing](f: SparsePoly[C], h: SparsePoly[C], mut budget: Budg
             if len(variables) <= 1:
                 var variable = variables[0] if len(variables) else Int64(0)
                 var triple = _extended(DensePoly[C].from_sparse(f, budget, variable=variable), DensePoly[C].from_sparse(h, budget, variable=variable), budget)
-                bezout = (triple[1].to_sparse(f.order, budget), triple[2].to_sparse(f.order, budget))
+                bezout = Optional((triple[1].to_sparse(f.order, budget), triple[2].to_sparse(f.order, budget)))
         if not bezout and not common.is_zero():
             proof = coprimality_certificate(a, b, budget)
             if not proof:

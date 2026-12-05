@@ -34,7 +34,7 @@ def coordinate_factors() raises:
     assert_equal(rational_factors[1][0].to_list(), normalized.to_list())
     assert_equal(rational_factors[1][1], 2)
     # Coordinate multiplicities need no dense image or repeated trial division.
-    var maximum = Int(UInt32.MAX)
+    var maximum = Int(UInt32.max)
     var monomial = poly.sparse.asarray([((maximum, 4000000000), -7)])
     var large = poly.sparse.factor_checked(monomial, max_steps=100000)
     assert_true(poly.exact.check(large, max_steps=100000))

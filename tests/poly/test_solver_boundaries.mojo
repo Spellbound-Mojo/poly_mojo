@@ -22,7 +22,7 @@ def workflow(mut budget: Budget) raises PolyError:
 def main() raises:
     var meter = Budget()
     workflow(meter)
-    var cost = UInt64.MAX - meter.remaining()
+    var cost = UInt64.max - meter.remaining()
     var exact = Budget(cost)
     workflow(exact)
     assert_equal(exact.remaining(), UInt64(0))

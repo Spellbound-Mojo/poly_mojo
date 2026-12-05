@@ -94,7 +94,7 @@ def _extract_monomial[C: CoefficientRing](mut f: SparsePoly[C], mut factors: Lis
         return
     var variables = f.variables(budget)
     _allocation[Int](len(variables), budget)
-    var tops = List[Int](length=len(variables), fill=Int(UInt32.MAX))
+    var tops = List[Int](length=len(variables), fill=Int(UInt32.max))
     var minimum = _minimum_degrees(f, variables, tops, budget)
     _allocation[Tuple[Int64, UInt32]](len(variables), budget)
     var pairs = List[Tuple[Int64, UInt32]](capacity=len(variables))

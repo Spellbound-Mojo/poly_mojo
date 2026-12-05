@@ -1,6 +1,7 @@
 # Source compatibility and certificates
 
-Poly Mojo targets Mojo 1.2.0. Its compatibility contract covers public source
+Poly Mojo's `nightly` branch targets Mojo 1.3.0.dev2026120405; stable 1.0.2
+targets Mojo 1.2.0. Its compatibility contract covers public source
 declarations and the mathematical meaning of their results. It does not promise
 a stable native ABI or a universal certificate wire format.
 

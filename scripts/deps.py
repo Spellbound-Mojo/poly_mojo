@@ -32,7 +32,7 @@ from packages import test_dependencies
 
 ROOT = Path(__file__).resolve().parent.parent
 DEPS = {
-    'apn_mojo': dict(url='https://github.com/Spellbound-Mojo/apn_mojo.git', commit='71d54e0f3c6bb1139f51db12885a6cd6a8cc2886', packages=['src/apn_mojo']),
+    'apn_mojo': dict(url='https://github.com/Spellbound-Mojo/apn_mojo.git', commit='d0366951f77732d7a82f2ecf00d7ad413cb4e996', packages=['src/apn_mojo']),
 }
 DEPS.update(test_dependencies())
 

@@ -341,7 +341,7 @@ def _fixed_limbs(c: List[Integer], p: Integer, shift: Int, scale: Int) raises ->
     var part = shift % 64
     for i in range(n - 1, -1, -1):
         # product = t |p| over used + r limbs, t sign-extended.
-        var fill = UInt64.MAX if (a.unsafe_offset(used - 1).unsafe_load() >> 63) != 0 else UInt64(0)
+        var fill = UInt64.max if (a.unsafe_offset(used - 1).unsafe_load() >> 63) != 0 else UInt64(0)
         var span = used + r
         for k in range(used, span):
             a.unsafe_offset(k).unsafe_store(fill)
@@ -354,7 +354,7 @@ def _fixed_limbs(c: List[Integer], p: Integer, shift: Int, scale: Int) raises ->
             var carry = UInt128(0)
             for k in range(span - j):
                 var x = UInt128(a.unsafe_offset(k).unsafe_load()) * f + UInt128(b.unsafe_offset(j + k).unsafe_load()) + carry
-                b.unsafe_offset(j + k).unsafe_store(UInt64(x & UInt128(UInt64.MAX)))
+                b.unsafe_offset(j + k).unsafe_store(UInt64(x & UInt128(UInt64.max)))
                 carry = x >> 64
         if negative:
             var borrow = UInt64(1)
@@ -363,7 +363,7 @@ def _fixed_limbs(c: List[Integer], p: Integer, shift: Int, scale: Int) raises ->
                 borrow = UInt64(1) if borrow == 1 and x == 0 else UInt64(0)
                 b.unsafe_offset(k).unsafe_store(x)
         # t = floor(product / 2^shift): an arithmetic shift right.
-        var sign_fill = UInt64.MAX if (b.unsafe_offset(span - 1).unsafe_load() >> 63) != 0 else UInt64(0)
+        var sign_fill = UInt64.max if (b.unsafe_offset(span - 1).unsafe_load() >> 63) != 0 else UInt64(0)
         var kept = max(1, span - whole)
         for k in range(kept):
             var lo = b.unsafe_offset(k + whole).unsafe_load() if k + whole < span else sign_fill
@@ -378,7 +378,7 @@ def _fixed_limbs(c: List[Integer], p: Integer, shift: Int, scale: Int) raises ->
         while used > 1:
             var high = a.unsafe_offset(used - 1).unsafe_load()
             var below = a.unsafe_offset(used - 2).unsafe_load()
-            if high != (UInt64.MAX if (below >> 63) != 0 else UInt64(0)):
+            if high != (UInt64.max if (below >> 63) != 0 else UInt64(0)):
                 break
             used -= 1
     w = used

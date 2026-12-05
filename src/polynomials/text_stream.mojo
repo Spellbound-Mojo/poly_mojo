@@ -81,7 +81,7 @@ struct _ChunkReader[S: PolynomialTextSource](Movable):
         return _identifier(self.line(budget), budget)
 
     def count(mut self, mut budget: Budget) raises PolyError -> Int:
-        return Int(self.number(UInt64(Int.MAX), budget))
+        return Int(self.number(UInt64(Int.max), budget))
 
     def finish(mut self, mut budget: Budget) raises PolyError:
         while self.position == self.chunk.byte_length():
@@ -106,7 +106,7 @@ struct _ChunkRecord[S: PolynomialTextSource](Movable):
         var pairs = List[Tuple[Int64, UInt32]]()
         for i in range(count):
             var identifier = self.reader.identifier(budget)
-            var exponent = UInt32(self.reader.number(UInt64(UInt32.MAX), budget))
+            var exponent = UInt32(self.reader.number(UInt64(UInt32.max), budget))
             if exponent == 0 or (i and identifier <= pairs[i - 1][0]):
                 raise PolyError(PolyErrorKind.ENCODING, "noncanonical serialized monomial")
             _allocation[Tuple[Int64, UInt32]](1, budget)

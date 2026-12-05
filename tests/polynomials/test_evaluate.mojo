@@ -61,7 +61,7 @@ def word_blocks(mut c: Checker) raises:
     """Integer points: the word-level block Horner under the balanced halves agrees with plain Horner at sign and size extremes."""
     var work = Budget()
     var rng = SplitMix64(977)
-    var top = Integer(Int64.MAX)
+    var top = Integer(Int64.max)
     var points = [Integer(0), Integer(1), Integer(-1), Integer(3), Integer(-7), Integer(2147483647), Integer(-2147483000), Integer(1) << Integer(62), -(Integer(1) << Integer(62)), top, -top, top + Integer(1)]
     for length in [31, 32, 33, 63, 64, 65, 100, 257]:
         var coefficients = List[ZZ]()

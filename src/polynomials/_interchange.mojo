@@ -87,7 +87,7 @@ struct _RecordReader(Movable):
         var result = Monomial()
         for j in range(pairs):
             var identifier = self.reader.identifier(budget)
-            var exponent = UInt32(self.reader.number(UInt64(UInt32.MAX), budget))
+            var exponent = UInt32(self.reader.number(UInt64(UInt32.max), budget))
             if exponent == 0 or (j > 0 and identifier <= result.pairs[j - 1][0]):
                 raise PolyError(PolyErrorKind.ENCODING, "noncanonical serialized monomial")
             result.pairs.append((identifier, exponent))
@@ -167,9 +167,9 @@ def _identifier(text: String, mut budget: Budget) raises PolyError -> Int64:
     var value: Int64
     if text.startswith("-"):
         var magnitude = _unsigned(String(text[byte=1:]), UInt64(1) << 63, budget)
-        value = Int64.MIN if magnitude == UInt64(1) << 63 else -Int64(magnitude)
+        value = Int64.min if magnitude == UInt64(1) << 63 else -Int64(magnitude)
     else:
-        value = Int64(_unsigned(text, UInt64(Int64.MAX), budget))
+        value = Int64(_unsigned(text, UInt64(Int64.max), budget))
     if text != String(value):
         raise PolyError(PolyErrorKind.ENCODING, "noncanonical variable identifier")
     return value

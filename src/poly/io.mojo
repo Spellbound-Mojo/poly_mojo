@@ -31,7 +31,7 @@ def dump[T: Copyable & Deinitable, S: PolynomialTextSink](value: T, mut sink: S,
     writer.flush(sink, budget)
 
 
-def dump[T: Copyable & Deinitable, S: PolynomialTextSink](value: T, mut sink: S, *, max_steps: UInt64 = UInt64.MAX) raises PolyError:
+def dump[T: Copyable & Deinitable, S: PolynomialTextSink](value: T, mut sink: S, *, max_steps: UInt64 = UInt64.max) raises PolyError:
     """Stream a complete value, including its representation metadata.
 
     Parameters:
@@ -73,7 +73,7 @@ def dumps[T: Copyable & Deinitable](value: T, mut budget: Budget) raises PolyErr
     return result^
 
 
-def dumps[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> String:
+def dumps[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> String:
     """Serialize a complete value to versioned text.
 
     Parameters:
@@ -126,7 +126,7 @@ def load[T: Copyable & Deinitable, S: PolynomialTextSource](var source: S, mut b
         raise e^
 
 
-def load[T: Copyable & Deinitable, S: PolynomialTextSource](var source: S, *, max_field_bytes: Int = 16777216, max_steps: UInt64 = UInt64.MAX) raises PolyError -> T:
+def load[T: Copyable & Deinitable, S: PolynomialTextSource](var source: S, *, max_field_bytes: Int = 16777216, max_steps: UInt64 = UInt64.max) raises PolyError -> T:
     """Validate and restore a value from arbitrary text chunks.
 
     Parameters:
@@ -169,7 +169,7 @@ def loads[T: Copyable & Deinitable](text: String, mut budget: Budget, *, max_fie
     return load[T](_Source(Optional(text.copy())), budget, max_field_bytes=max_field_bytes)
 
 
-def loads[T: Copyable & Deinitable](text: String, *, max_field_bytes: Int = 16777216, max_steps: UInt64 = UInt64.MAX) raises PolyError -> T:
+def loads[T: Copyable & Deinitable](text: String, *, max_field_bytes: Int = 16777216, max_steps: UInt64 = UInt64.max) raises PolyError -> T:
     """Validate and restore a value from versioned text.
 
     Parameters:

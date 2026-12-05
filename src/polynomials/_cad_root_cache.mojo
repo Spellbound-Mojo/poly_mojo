@@ -40,7 +40,7 @@ struct _RootCountCache(Movable):
     var stats: _SignStats
     var valid: Bool
 
-    def __init__(out self, capacity: Int = 128, batch_points: Int = 64, key_mask: Int = Int.MAX):
+    def __init__(out self, capacity: Int = 128, batch_points: Int = 64, key_mask: Int = Int.max):
         self.heads = Dict[Int, Int]()
         self.next = List[Int]()
         self.entries = List[_RootCountEntry]()

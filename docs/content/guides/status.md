@@ -1,8 +1,9 @@
 # Support and limitations
 
 Poly Mojo implements exact symbolic algebra, arbitrary-precision numerical
-operations, and independently checkable certificates. It targets Mojo 1.2.0 on
-Linux (x86-64 and ARM64) and macOS with Apple silicon; the
+operations, and independently checkable certificates. The `nightly` branch
+targets Mojo 1.3.0.dev2026120405; the stable 1.0.2 release targets Mojo 1.2.0.
+The locked platforms are Linux (x86-64 and ARM64) and macOS with Apple silicon; the
 [installation guide](../start/installation.md) covers the package and a checkout.
 
 ## What is available

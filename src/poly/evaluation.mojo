@@ -77,7 +77,7 @@ struct Enclosure[C: AnyType, D: NumericDomain, numerical: Bool, sparse: Bool](_A
         """
         return self._data[].proof.evaluation.value(budget)
 
-    def value(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Self.D.Scalar:
+    def value(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Self.D.Scalar:
         """Copy the enclosing scalar with a work limit.
 
         Args:
@@ -341,7 +341,7 @@ def check[C: AnyType, D: NumericDomain, numerical: Bool, sparse: Bool](result: E
     return check_numeric_accuracy(data.proof, data.options.value(), budget) if data.options else True
 
 
-def check[C: AnyType, D: NumericDomain, numerical: Bool, sparse: Bool](result: Enclosure[C, D, numerical, sparse], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[C: AnyType, D: NumericDomain, numerical: Bool, sparse: Bool](result: Enclosure[C, D, numerical, sparse], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify every enclosure step and any retained accuracy claim.
 
     An inconclusive adaptive result can pass this check. Inspect accurate() or outcome() to learn whether the requested width was reached.
@@ -403,7 +403,7 @@ def _raw_stream[C: AnyType, D: NumericDomain, numerical: Bool, sparse: Bool, che
                 return rebind_var[_RawStream[D, checking]](EnclosureStream[D].from_dense(rebind[DensePoly[downcast[C, CoefficientRing]]](p), points[0][1], rebind[D.Context](context), budget))
 
 comptime _IsAlgebraic[T: AnyType] = T == Real or T == Complex
-comptime _AlgebraicMember[previous: Bool, T: Movable] = previous or _IsAlgebraic[T]
+comptime _AlgebraicMember[previous: Bool, T: AnyType] = previous or _IsAlgebraic[T]
 comptime _AlgebraicTuple[T: type_of(Tuple)] = T.Ts.reduce[False, _AlgebraicMember]
 comptime _Stream[C: AnyType, D: NumericDomain, numerical: Bool, sparse: Bool, checking: Bool, algebraic_points: Bool] = AlgebraicEnclosureStream[C, D, numerical, sparse, checking] if _IsAlgebraic[C] or algebraic_points else _RawStream[D, checking]
 
@@ -702,11 +702,11 @@ def _stream[C: AnyType, D: NumericDomain, numerical: Bool, sparse: Bool, checkin
             comptime if sparse:
                 var value = NumericSparsePoly[D](MonomialOrder())
                 swap(value, rebind[NumericSparsePoly[D]](coarse.value))
-                converted = rebind_var[_algnum._Numeric[D, sparse]](value^)
+                rebind[Optional[NumericSparsePoly[D]]](converted) = Optional(value^)
             else:
                 var value = NumericDensePoly[D]()
                 swap(value, rebind[NumericDensePoly[D]](coarse.value))
-                converted = rebind_var[_algnum._Numeric[D, sparse]](value^)
+                rebind[Optional[NumericDensePoly[D]]](converted) = Optional(value^)
             comptime if sparse:
                 count = len(rebind[SparsePoly[downcast[C, CoefficientRing]]](p).terms)
             else:

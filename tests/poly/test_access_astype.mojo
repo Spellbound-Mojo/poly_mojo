@@ -63,7 +63,7 @@ def main() raises:
         assert_true(rejected)
     var budget = Budget()
     _ = dense.astype[ComplexBall]([1, 2], budget, context=bc)
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     var exact = Budget(used)
     _ = dense.astype[ComplexBall]([1, 2], exact, context=bc)
     assert_equal(exact.remaining(), UInt64(0))

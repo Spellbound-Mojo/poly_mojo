@@ -1064,8 +1064,8 @@ def _lanes_trace[W: Int](replay: _Replay[W], run: _TracedBasis[W], generators: L
             pivot[Int(lead)] = _FOUND + len(found.starts) - 1
             found.starts.append(len(found.columns))
         # The new pivots by decreasing leading column, each reduced by those right of it.
-        var data = dense.unsafe_ptr()
         for j in range(len(round.created)):
+            var data = dense.unsafe_ptr()
             var i = round.created[j]
             var op = kept + j
             var lead = Int(found.columns[found.starts[i]])

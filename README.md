@@ -17,7 +17,7 @@ domains. Numerical algorithms let you choose precision explicitly, and `astype`
 converts coefficients to a chosen floating-point or ball type. Optional work
 limits bound calculations.
 
-![Mojo 1.2](https://img.shields.io/badge/Mojo-1.2-orange)
+![Mojo 1.3 dev](https://img.shields.io/badge/Mojo-1.3_dev-orange)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 
 **Documentation:** https://spellbound-mojo.github.io/poly_mojo/
@@ -75,10 +75,12 @@ division orders are available through the same array interface.
 
 ## Install
 
-Poly Mojo 1.0.2 targets Mojo 1.2.0 on Linux (x86-64 and ARM64) and on macOS with
-Apple silicon. Install version 1.0.2 from the Modular community channel. If that
-version is not yet available in the channel, build from a checkout as described
-below.
+The `nightly` branch targets **Mojo 1.3.0.dev2026120405**. Build from a checkout
+using the instructions below. The locked environment covers Linux (x86-64 and
+ARM64) and macOS with Apple silicon.
+
+The released Poly Mojo 1.0.2 package targets Mojo 1.2.0. To use that stable
+version, install it from the Modular community channel:
 
 Add the channels to your project's `pixi.toml`:
 
@@ -96,15 +98,17 @@ pixi add "poly_mojo==1.0.2"
 ### Build from a checkout
 
 ```sh
-git clone https://github.com/Spellbound-Mojo/poly_mojo.git
+git clone --branch nightly https://github.com/Spellbound-Mojo/poly_mojo.git
 cd poly_mojo
 pixi install --locked
 pixi run --locked build
 pixi run --locked mojo run -I build docs/examples/tutorial_first.mojo
 ```
 
-The build fetches and precompiles the pinned apn_mojo 1.0.2 dependency, and all three
-compiled packages are ready to import from `build/`. See
+The build fetches and precompiles the Mojo 1.3 port of apn_mojo at commit
+`d0366951f77732d7a82f2ecf00d7ad413cb4e996`, and all three compiled packages
+are ready to import from `build/`. The release recipe still describes stable
+1.0.2; a Mojo 1.3 channel package has not been published. See
 [installation](docs/content/start/installation.md) for details.
 
 ## A first calculation

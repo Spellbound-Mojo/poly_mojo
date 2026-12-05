@@ -116,7 +116,7 @@ def main() raises:
             c.check(e.kind == PolyErrorKind.LIMIT, String("LIMIT scenario ", scenario))
         c.check(p == original, "exhaustion preserves operands")
     var near_limit = Monomial()
-    near_limit.pairs.append((Int64(0), UInt32.MAX))
+    near_limit.pairs.append((Int64(0), UInt32.max))
     var huge = SparsePoly[ZZ].from_terms([Term[ZZ](near_limit.copy(), ZZ(Integer(1)))], kernel, NoContext(), work)
     var small = Budget(100)
     try:

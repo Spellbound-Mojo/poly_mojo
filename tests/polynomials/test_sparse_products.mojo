@@ -58,7 +58,7 @@ def products[C: CoefficientRing](base: C, mut c: Checker) raises:
         c.check(left.mul(right, work) == expected and _heap_product(left, right, work) == expected, "changing order commutes with multiplication on generated multivariate inputs")
     var overflow_order = MonomialOrder(MonomialOrder.LEX, [Int64(0)], work)
     var large = geometric(8, 0, False, base, overflow_order, work)
-    large.terms[len(large.terms) - 1].monomial.pairs[0] = (Int64(0), UInt32.MAX)
+    large.terms[len(large.terms) - 1].monomial.pairs[0] = (Int64(0), UInt32.max)
     var saved = large.copy()
     try:
         _ = _heap_product(large, large, work)

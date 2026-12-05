@@ -37,11 +37,11 @@ def test_dense_lists() raises:
     values[0] = Rational(4, 3)
     assert_equal(before[0], Rational(2, 3))
     assert_equal(dense.add(values, values)[0], Rational(8, 3))
-    assert_equal(dense.add([UInt64.MAX], [Int64.MIN])[0], Integer(UInt64.MAX) + Integer(Int64.MIN))
-    var unsigned: List[UInt64] = [UInt64.MAX, UInt64(0)]
-    var signed: List[Int64] = [Int64.MIN, Int64(0)]
-    assert_equal(dense.asarray(unsigned).to_list(), [Integer(UInt64.MAX)])
-    assert_equal(dense.asarray(signed).to_list(), [Integer(Int64.MIN)])
+    assert_equal(dense.add([UInt64.max], [Int64.min])[0], Integer(UInt64.max) + Integer(Int64.min))
+    var unsigned: List[UInt64] = [UInt64.max, UInt64(0)]
+    var signed: List[Int64] = [Int64.min, Int64(0)]
+    assert_equal(dense.asarray(unsigned).to_list(), [Integer(UInt64.max)])
+    assert_equal(dense.asarray(signed).to_list(), [Integer(Int64.min)])
     var fixed = [Rational(1, 3), Rational(0)]
     var converted = dense.asarray(fixed)
     fixed[0] = Rational(2)
@@ -109,7 +109,7 @@ def test_failure_and_ownership() raises:
     for scenario in range(8):
         var measured = Budget()
         workflow(scenario, a, b, measured)
-        var spent = UInt64.MAX - measured.remaining()
+        var spent = UInt64.max - measured.remaining()
         var exact = Budget(spent)
         workflow(scenario, a, b, exact)
         assert_equal(exact.remaining(), UInt64(0))

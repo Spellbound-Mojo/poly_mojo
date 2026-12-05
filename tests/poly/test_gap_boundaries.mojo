@@ -93,7 +93,7 @@ def main() raises:
     assert_equal(source.state[].calls, 4)
     var meter = Budget()
     workflow(ctx, meter)
-    var cost = UInt64.MAX - meter.remaining()
+    var cost = UInt64.max - meter.remaining()
     var exact = Budget(cost)
     workflow(ctx, exact)
     assert_equal(exact.remaining(), UInt64(0))

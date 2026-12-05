@@ -436,7 +436,7 @@ struct _Row(Movable):
         if c >= self.ncols:
             return self.ncols
         var w = c // 64
-        var word = self.marks.unsafe_get(w) & (UInt64.MAX << UInt64(c % 64))
+        var word = self.marks.unsafe_get(w) & (UInt64.max << UInt64(c % 64))
         while word == 0:
             w += 1
             if w >= len(self.marks):
@@ -464,7 +464,7 @@ struct _Row(Movable):
         var v = size // 64 + 1
         if v > u:
             var base = c * self.width
-            var fill = UInt64.MAX if u > 0 and (self.data.unsafe_get(base + u - 1) >> 63) != 0 else UInt64(0)
+            var fill = UInt64.max if u > 0 and (self.data.unsafe_get(base + u - 1) >> 63) != 0 else UInt64(0)
             for l in range(u, v):
                 self.data.unsafe_get(base + l) = fill
         self.sizes.unsafe_get(c) = size
@@ -625,7 +625,7 @@ struct _Row(Movable):
                     var e = entry.unsafe_offset(l).unsafe_load()
                     any |= e
                     var p = UInt128(f) * UInt128(e) + UInt128(carry)
-                    entry.unsafe_offset(l).unsafe_store(UInt64(p & UInt128(UInt64.MAX)))
+                    entry.unsafe_offset(l).unsafe_store(UInt64(p & UInt128(UInt64.max)))
                     carry = UInt64(p >> 64)
             if u < width:
                 # The sign limb B - 1 times f, plus the carry, is f B + carry - f.
@@ -692,7 +692,7 @@ def _add_mul_1[whole: Bool = False, extend: Bool = False](data: Pointer[mut=True
             carry = _adx_add_mul(data, f, other, l)
     while l < m:
         var p = g * UInt128(other.unsafe_offset(l).unsafe_load())
-        var low = UInt64(p & UInt128(UInt64.MAX))
+        var low = UInt64(p & UInt128(UInt64.max))
         var high = UInt64(p >> 64)
         var e = data.unsafe_offset(l).unsafe_load()
         comptime if extend:
@@ -723,7 +723,7 @@ def _sub_mul_1[whole: Bool = False, extend: Bool = False](data: Pointer[mut=True
             borrow = _adx_sub_mul(data, f, other, l)
     while l < m:
         var p = g * UInt128(other.unsafe_offset(l).unsafe_load())
-        var low = UInt64(p & UInt128(UInt64.MAX))
+        var low = UInt64(p & UInt128(UInt64.max))
         var high = UInt64(p >> 64)
         low += borrow
         high += UInt64(1) if low < borrow else UInt64(0)
@@ -992,8 +992,8 @@ def _add_mul_2[whole: Bool = False](data: Pointer[mut=True, UInt64, _], width: I
         var bl = b.unsafe_offset(l).unsafe_load()
         var x = UInt128(f0) * UInt128(bl)
         var y = UInt128(f1) * UInt128(previous)
-        var x0 = UInt64(x & UInt128(UInt64.MAX))
-        var y0 = UInt64(y & UInt128(UInt64.MAX))
+        var x0 = UInt64(x & UInt128(UInt64.max))
+        var y0 = UInt64(y & UInt128(UInt64.max))
         var e = data.unsafe_offset(l).unsafe_load()
         var s = x0 + y0
         var k = UInt64(1) if s < x0 else UInt64(0)
@@ -1016,7 +1016,7 @@ def _add_mul_2[whole: Bool = False](data: Pointer[mut=True, UInt64, _], width: I
         var t = UInt128(f1) * UInt128(previous) + UInt128(c0)
         var t3 = t + UInt128(data.unsafe_offset(l).unsafe_load())
         var over = UInt128(1) if t3 < t else UInt128(0)
-        data.unsafe_offset(l).unsafe_store(UInt64(t3 & UInt128(UInt64.MAX)))
+        data.unsafe_offset(l).unsafe_store(UInt64(t3 & UInt128(UInt64.max)))
         _carry[whole](data, width, l + 1, (t3 >> 64) + (over << 64) + UInt128(c1))
 
 
@@ -1032,8 +1032,8 @@ def _sub_mul_2[whole: Bool = False](data: Pointer[mut=True, UInt64, _], width: I
         var bl = b.unsafe_offset(l).unsafe_load()
         var x = UInt128(f0) * UInt128(bl)
         var y = UInt128(f1) * UInt128(previous)
-        var x0 = UInt64(x & UInt128(UInt64.MAX))
-        var y0 = UInt64(y & UInt128(UInt64.MAX))
+        var x0 = UInt64(x & UInt128(UInt64.max))
+        var y0 = UInt64(y & UInt128(UInt64.max))
         var s = x0 + y0
         var k = UInt64(1) if s < x0 else UInt64(0)
         s += c0
@@ -1052,7 +1052,7 @@ def _sub_mul_2[whole: Bool = False](data: Pointer[mut=True, UInt64, _], width: I
         l += 1
     if l == n and l < width:
         var t = UInt128(f1) * UInt128(previous) + UInt128(c0)
-        var low = UInt64(t & UInt128(UInt64.MAX))
+        var low = UInt64(t & UInt128(UInt64.max))
         var e = data.unsafe_offset(l).unsafe_load()
         data.unsafe_offset(l).unsafe_store(e - low)
         _borrow[whole](data, width, l + 1, (t >> 64) + (UInt128(1) if e < low else UInt128(0)) + UInt128(c1))
@@ -1215,7 +1215,7 @@ def _comba[subtract: Bool](data: Pointer[mut=True, UInt64, _], width: Int, a: Po
         l0 += carry
         h0 += UInt64(1) if l0 < carry else UInt64(0)
         comptime if subtract:
-            var low = UInt64(l0 & UInt128(UInt64.MAX))
+            var low = UInt64(l0 & UInt128(UInt64.max))
             var e = data.unsafe_offset(j).unsafe_load()
             data.unsafe_offset(j).unsafe_store(e - low)
             carry = ((l0 >> 64) | (UInt128(h0) << 64)) + (UInt128(1) if e < low else UInt128(0))
@@ -1223,7 +1223,7 @@ def _comba[subtract: Bool](data: Pointer[mut=True, UInt64, _], width: Int, a: Po
             var e = UInt128(data.unsafe_offset(j).unsafe_load())
             l0 += e
             h0 += UInt64(1) if l0 < e else UInt64(0)
-            data.unsafe_offset(j).unsafe_store(UInt64(l0 & UInt128(UInt64.MAX)))
+            data.unsafe_offset(j).unsafe_store(UInt64(l0 & UInt128(UInt64.max)))
             carry = (l0 >> 64) | (UInt128(h0) << 64)
     comptime if subtract:
         _borrow(data, width, columns, carry)
@@ -1267,8 +1267,8 @@ def _carry[whole: Bool = False](data: Pointer[mut=True, UInt64, _], width: Int, 
     """Add carry to data[start:width], two's complement; `whole` as for `_carry_word`."""
     var l = start
     while (whole or carry != 0) and l < width:
-        var x = UInt128(data.unsafe_offset(l).unsafe_load()) + (carry & UInt128(UInt64.MAX))
-        data.unsafe_offset(l).unsafe_store(UInt64(x & UInt128(UInt64.MAX)))
+        var x = UInt128(data.unsafe_offset(l).unsafe_load()) + (carry & UInt128(UInt64.max))
+        data.unsafe_offset(l).unsafe_store(UInt64(x & UInt128(UInt64.max)))
         carry = (carry >> 64) + (x >> 64)
         l += 1
 
@@ -1279,8 +1279,8 @@ def _borrow[whole: Bool = False](data: Pointer[mut=True, UInt64, _], width: Int,
     var l = start
     while (whole or borrow != 0) and l < width:
         var e = UInt128(data.unsafe_offset(l).unsafe_load())
-        var low = borrow & UInt128(UInt64.MAX)
-        data.unsafe_offset(l).unsafe_store(UInt64((e - low) & UInt128(UInt64.MAX)))
+        var low = borrow & UInt128(UInt64.max)
+        data.unsafe_offset(l).unsafe_store(UInt64((e - low) & UInt128(UInt64.max)))
         borrow = (borrow >> 64) + (UInt128(1) if e < low else UInt128(0))
         l += 1
 
@@ -1413,10 +1413,10 @@ def _add_columns[subtract: Bool](data: Pointer[mut=True, UInt64, _], width: Int,
             var at = pos >> 6
             var x = UInt128(w) << UInt128(pos & 63)
             comptime if parity == 0:
-                elo.unsafe_offset(at).unsafe_store(UInt64(x & UInt128(UInt64.MAX)))
+                elo.unsafe_offset(at).unsafe_store(UInt64(x & UInt128(UInt64.max)))
                 ehi.unsafe_offset(at + 1).unsafe_store(UInt64(x >> 64))
             else:
-                olo.unsafe_offset(at).unsafe_store(UInt64(x & UInt128(UInt64.MAX)))
+                olo.unsafe_offset(at).unsafe_store(UInt64(x & UInt128(UInt64.max)))
                 ohi.unsafe_offset(at + 1).unsafe_store(UInt64(x >> 64))
         j += 2
     var m = min(nl, width)
@@ -1487,11 +1487,11 @@ def _remainder_limbs(u: Pointer[mut=True, UInt64, _], length: Int, d: Pointer[mu
         var window = u.unsafe_offset(j)
         var numerator = (UInt128(window.unsafe_offset(n).unsafe_load()) << 64) | UInt128(window.unsafe_offset(n - 1).unsafe_load())
         var q = numerator // top
-        if q > UInt128(UInt64.MAX):
-            q = UInt128(UInt64.MAX)
+        if q > UInt128(UInt64.max):
+            q = UInt128(UInt64.max)
         var r = numerator - q * top
         if n >= 2:
-            while r <= UInt128(UInt64.MAX) and q * second > ((r << 64) | UInt128(window.unsafe_offset(n - 2).unsafe_load())):
+            while r <= UInt128(UInt64.max) and q * second > ((r << 64) | UInt128(window.unsafe_offset(n - 2).unsafe_load())):
                 q -= 1
                 r += top
         if q != 0:
@@ -1511,11 +1511,11 @@ def _divide_limbs(u: Pointer[mut=True, UInt64, _], length: Int, d: Pointer[mut=F
         var window = u.unsafe_offset(j)
         var numerator = (UInt128(window.unsafe_offset(n).unsafe_load()) << 64) | UInt128(window.unsafe_offset(n - 1).unsafe_load())
         var digit = numerator // top
-        if digit > UInt128(UInt64.MAX):
-            digit = UInt128(UInt64.MAX)
+        if digit > UInt128(UInt64.max):
+            digit = UInt128(UInt64.max)
         var r = numerator - digit * top
         if n >= 2:
-            while r <= UInt128(UInt64.MAX) and digit * second > ((r << 64) | UInt128(window.unsafe_offset(n - 2).unsafe_load())):
+            while r <= UInt128(UInt64.max) and digit * second > ((r << 64) | UInt128(window.unsafe_offset(n - 2).unsafe_load())):
                 digit -= 1
                 r += top
         if digit != 0:
@@ -2054,7 +2054,7 @@ def _long_terms[W: Int, minus: Bool](mut row: _Row, matrix: _Matrix[W], coeffici
         var v = size // 64 + 1
         var entry = data.unsafe_offset(c * width)
         if v > u:
-            var fill = UInt64.MAX if u > 0 and (entry.unsafe_offset(u - 1).unsafe_load() >> 63) != 0 else UInt64(0)
+            var fill = UInt64.max if u > 0 and (entry.unsafe_offset(u - 1).unsafe_load() >> 63) != 0 else UInt64(0)
             for l in range(u, v):
                 entry.unsafe_offset(l).unsafe_store(fill)
         sizes.unsafe_offset(c).unsafe_store(size)
@@ -2233,7 +2233,7 @@ struct _Basis(Movable):
             var carry = UInt128(0)
             for l in range(len(self.product)):
                 var x = UInt128(self.product[l]) * UInt128(primes[i]) + carry
-                self.product[l] = UInt64(x & UInt128(UInt64.MAX))
+                self.product[l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
             if carry:
                 self.product.append(UInt64(carry))
@@ -2251,7 +2251,7 @@ struct _Basis(Movable):
             var carry = UInt128(0)
             for l in range(self.limbs):
                 var x = (UInt128(cofactor[l]) if l < len(cofactor) else UInt128(0)) * UInt128(c) + carry
-                self.basis[i * self.limbs + l] = UInt64(x & UInt128(UInt64.MAX))
+                self.basis[i * self.limbs + l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
             self.weights.append(Float64(c) / Float64(prime))
         _allocation[UInt64](_product(2 * k, self.limbs), budget)
@@ -2534,7 +2534,7 @@ struct _LaneRow(Movable):
         if c >= self.ncols:
             return self.ncols
         var w = c // 64
-        var word = self.marks.unsafe_get(w) & (UInt64.MAX << UInt64(c % 64))
+        var word = self.marks.unsafe_get(w) & (UInt64.max << UInt64(c % 64))
         while word == 0:
             w += 1
             if w >= len(self.marks):
@@ -2661,6 +2661,8 @@ def _lane_sweep[B: Int, dense: Bool, W: Int](mut lanes: _LaneRow, matrix: _Matri
                     lanes.clear(S, c + 1)
                 return False
             var slot = lanes.slot_of(c)
+            data = lanes.data.unsafe_ptr()
+            marks = lanes.marks.unsafe_ptr()
             comptime for i in range(B):
                 lanes.residues[batch + i].unsafe_ptr().unsafe_offset(_CERT_LANES * slot).unsafe_store[width=_CERT_LANES](v.slice[_CERT_LANES, offset=_CERT_LANES * i]().cast[DType.uint32]())
             var s = matrix.starts.unsafe_get(q)

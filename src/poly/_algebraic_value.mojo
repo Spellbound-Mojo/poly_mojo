@@ -14,12 +14,12 @@ def _charge_size(n: Int, mut budget: Budget) raises PolyError:
     budget.charge(UInt64(n))
 
 def _sum(a: Int, b: Int) raises PolyError -> Int:
-    if a < 0 or b < 0 or a > Int.MAX - b:
+    if a < 0 or b < 0 or a > Int.max - b:
         raise PolyError(PolyErrorKind.CAPACITY, "algebraic witness size overflow")
     return a + b
 
 def _allocation[T: AnyType](count: Int, mut budget: Budget) raises PolyError:
-    if count < 0 or count > Int.MAX // size_of[T]():
+    if count < 0 or count > Int.max // size_of[T]():
         raise PolyError(PolyErrorKind.CAPACITY, "algebraic allocation size overflow")
     _charge_size(count, budget)
 

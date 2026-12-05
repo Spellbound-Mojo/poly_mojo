@@ -56,7 +56,7 @@ def coefficients(mut c: Checker) raises:
     for op in range(5):
         var measured = Budget()
         var expected = scalar_op(op, a, b, measured)
-        var cost = UInt64.MAX - measured.remaining()
+        var cost = UInt64.max - measured.remaining()
         var exact = Budget(cost)
         c.check(scalar_op(op, a, b, exact) == expected and exact.remaining() == 0, "exact work allowance")
         var allowances: List[UInt64] = [0, cost - 1]

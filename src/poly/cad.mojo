@@ -60,7 +60,7 @@ def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
         return Constraint[P](sparse._promote[1](p, NoContext(), budget), UInt8(1), None)
 
 
-def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
+def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
     """Require a polynomial value to be less than zero.
 
     Parameters:
@@ -70,7 +70,7 @@ def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
 
     Args:
         values: An integer, rational, or real-algebraic sparse term iterable or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A reusable constraint for solve; inputs remain unchanged.
@@ -110,7 +110,7 @@ def zero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values
         return Constraint[P](sparse._promote[1](p, NoContext(), budget), UInt8(2), None)
 
 
-def zero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
+def zero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
     """Require a polynomial value to be equal to zero.
 
     Parameters:
@@ -120,7 +120,7 @@ def zero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values
 
     Args:
         values: An integer, rational, or real-algebraic sparse term iterable or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A reusable constraint for solve; inputs remain unchanged.
@@ -160,7 +160,7 @@ def positive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
         return Constraint[P](sparse._promote[1](p, NoContext(), budget), UInt8(4), None)
 
 
-def positive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
+def positive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
     """Require a polynomial value to be greater than zero.
 
     Parameters:
@@ -170,7 +170,7 @@ def positive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
 
     Args:
         values: An integer, rational, or real-algebraic sparse term iterable or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A reusable constraint for solve; inputs remain unchanged.
@@ -210,7 +210,7 @@ def nonpositive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable]
         return Constraint[P](sparse._promote[1](p, NoContext(), budget), UInt8(3), None)
 
 
-def nonpositive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
+def nonpositive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
     """Require a polynomial value to be less than or equal to zero.
 
     Parameters:
@@ -220,7 +220,7 @@ def nonpositive[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable]
 
     Args:
         values: An integer, rational, or real-algebraic sparse term iterable or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A reusable constraint for solve; inputs remain unchanged.
@@ -260,7 +260,7 @@ def nonnegative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable]
         return Constraint[P](sparse._promote[1](p, NoContext(), budget), UInt8(6), None)
 
 
-def nonnegative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
+def nonnegative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
     """Require a polynomial value to be greater than or equal to zero.
 
     Parameters:
@@ -270,7 +270,7 @@ def nonnegative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable]
 
     Args:
         values: An integer, rational, or real-algebraic sparse term iterable or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A reusable constraint for solve; inputs remain unchanged.
@@ -310,7 +310,7 @@ def nonzero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
         return Constraint[P](sparse._promote[1](p, NoContext(), budget), UInt8(5), None)
 
 
-def nonzero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
+def nonzero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Constraint[P] where _Element[I] == Tuple[P, C]:
     """Require a polynomial value to be different from zero.
 
     Parameters:
@@ -320,7 +320,7 @@ def nonzero[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
 
     Args:
         values: An integer, rational, or real-algebraic sparse term iterable or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A reusable constraint for solve; inputs remain unchanged.
@@ -535,7 +535,7 @@ def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](p
     return decompose[I, P, C, List[Tuple[Int, Int]]](polynomials, budget, axes=axes, lazard=lazard, fixed=List[Tuple[Int, Int]]())
 
 
-def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](polynomials: I, *, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Decomposition[P] where _Element[_Nested[I]] == Tuple[P, C]:
+def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](polynomials: I, *, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Decomposition[P] where _Element[_Nested[I]] == Tuple[P, C]:
     """Decompose real space into cells where every input has a constant sign.
 
     Parameters:
@@ -545,7 +545,7 @@ def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](p
 
     Args:
         polynomials: A finite iterable of integer, rational, or real-algebraic sparse polynomials.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order; defaults to increasing axis order.
         lazard: None selects Revision 15 with interval lifting and complete final verification; True requests plain Lazard, False uses the checked legacy McCallum backend.
 
@@ -584,7 +584,7 @@ def solve[I: Iterable, P: Copyable & Deinitable](constraints: I, mut budget: Bud
     return solve[I, P, List[Tuple[Int, Int]]](constraints, budget, axes=axes, lazard=lazard, fixed=List[Tuple[Int, Int]]())
 
 
-def solve[I: Iterable, P: Copyable & Deinitable](constraints: I, *, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> Solution[P] where _Element[I] == Constraint[P]:
+def solve[I: Iterable, P: Copyable & Deinitable](constraints: I, *, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> Solution[P] where _Element[I] == Constraint[P]:
     """Find a point satisfying every sign constraint, or prove none exists.
 
     The constraints form a conjunction. Budget exhaustion raises and never
@@ -596,7 +596,7 @@ def solve[I: Iterable, P: Copyable & Deinitable](constraints: I, *, max_steps: U
 
     Args:
         constraints: A finite iterable of constraints sharing one power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order; defaults to increasing axis order.
         lazard: Use Lazard projection; False selects McCallum projection.
 
@@ -633,7 +633,7 @@ def check[P: Copyable & Deinitable](result: Decomposition[P], mut budget: Budget
     return check_cad_final(data.inputs, variables, List[UInt8](), data.proof, budget, fixed=_cf._prefix(data.embedding, data.fixed, budget))
 
 
-def check[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained geometric claim independently.
 
     Parameters:
@@ -641,7 +641,7 @@ def check[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt
 
     Args:
         result: The original result with its input and certificate.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the complete certificate supports the stated result.
@@ -675,7 +675,7 @@ def check[P: Copyable & Deinitable](result: Solution[P], mut budget: Budget) rai
     return _cf._fiber(data.embedding, data.fixed, budget).check(data.inputs, data.masks, data.proof, budget)
 
 
-def check[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained geometric claim independently.
 
     Parameters:
@@ -683,7 +683,7 @@ def check[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 = 
 
     Args:
         result: The original result with its input and certificate.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the complete certificate supports the stated result.
@@ -961,7 +961,7 @@ def sample[P: Copyable & Deinitable](result: Solution[P], mut budget: Budget) ra
     return Optional(point^)
 
 
-def sample[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Optional[List[Real]]:
+def sample[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Optional[List[Real]]:
     """Extract a satisfying point in polynomial axis order.
 
     Parameters:
@@ -969,7 +969,7 @@ def sample[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 =
 
     Args:
         result: A selective sign-solving result.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Exact real coordinates, or None when the conjunction is unsatisfiable.
@@ -1013,7 +1013,7 @@ def cells[P: Copyable & Deinitable](result: Decomposition[P], mut budget: Budget
     return _describe_cells[P](result._data[].proof, result._data[].embedding, result._data[].fixed, budget)
 
 
-def cells[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Cell]:
+def cells[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Cell]:
     """Describe every terminal cell using its dimension, sample, and signs.
 
     Parameters:
@@ -1021,7 +1021,7 @@ def cells[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt
 
     Args:
         result: A full decomposition.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Cells in certificate order. Samples name cells; the full certificate proves their geometry.
@@ -1058,7 +1058,7 @@ def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     return decompose_to[I, P, C, S, List[Tuple[Int, Int]]](polynomials, sink, budget, axes=axes, lazard=lazard, fixed=List[Tuple[Int, Int]]())
 
 
-def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: CADSink](polynomials: I, mut sink: S, *, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> CADStreamReceipt where _Element[_Nested[I]] == Tuple[P, C]:
+def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: CADSink](polynomials: I, mut sink: S, *, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> CADStreamReceipt where _Element[_Nested[I]] == Tuple[P, C]:
     """Stream projection and cell witnesses without retaining their full history.
 
     Parameters:
@@ -1070,7 +1070,7 @@ def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     Args:
         polynomials: The integer, rational, or real-algebraic sparse polynomial inputs.
         sink: The consumer of projection and depth-first witness events.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order.
         lazard: Use Lazard projection by default.
 
@@ -1110,7 +1110,7 @@ def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](pol
         return rebind_var[_Checker[_Kind[C]]](core^)
 
 
-def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](polynomials: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Checker[_Kind[C]] where _Element[_Nested[I]] == Tuple[P, C]:
+def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](polynomials: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Checker[_Kind[C]] where _Element[_Nested[I]] == Tuple[P, C]:
     """Prepare independent incremental checking of a decomposition stream.
 
     Parameters:
@@ -1120,7 +1120,7 @@ def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](pol
 
     Args:
         polynomials: The original input polynomials.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A checker accepting streamed events; finish(receipt, budget) verifies complete traversal.
@@ -1401,7 +1401,7 @@ def project[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](pol
     return Projection[P, _FieldKind[_Kind[C]]](ArcPointer(_ProjectionData(inputs^, variables^, proof^, prepared.embedding.copy())))
 
 
-def project[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](polynomials: I, *, axes: List[Int] = List[Int](), lazard: Bool = True, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Projection[P, _FieldKind[_Kind[C]]] where _Element[_Nested[I]] == Tuple[P, C]:
+def project[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](polynomials: I, *, axes: List[Int] = List[Int](), lazard: Bool = True, max_steps: UInt64 = UInt64.max) raises PolyError -> Projection[P, _FieldKind[_Kind[C]]] where _Element[_Nested[I]] == Tuple[P, C]:
     """Compute a CAD projection closure without constructing lifted cells.
 
     Parameters:
@@ -1484,7 +1484,7 @@ def cell_at[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, A: 
     return CellAt[P](ArcPointer(_CellAtData(inputs^, variables^, query^, proof^, prepared.embedding.copy())))
 
 
-def cell_at[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, A: Iterable](polynomials: I, point: A, *, axes: List[Int] = List[Int](), lazard: Bool = True, max_steps: UInt64 = UInt64.MAX) raises PolyError -> CellAt[P] where _Element[_Nested[I]] == Tuple[P, C]:
+def cell_at[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, A: Iterable](polynomials: I, point: A, *, axes: List[Int] = List[Int](), lazard: Bool = True, max_steps: UInt64 = UInt64.max) raises PolyError -> CellAt[P] where _Element[_Nested[I]] == Tuple[P, C]:
     """Construct only the CAD cell path containing an exact query point.
 
     Coordinates use original polynomial axis order, even when axes changes the CAD traversal order.
@@ -1544,7 +1544,7 @@ def cell_at[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts
     return cell_at[I, P, C, List[Real]](polynomials, coordinates, budget, axes=axes, lazard=lazard)
 
 
-def cell_at[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](polynomials: I, point: Tuple[*Ts], *, axes: List[Int] = List[Int](), lazard: Bool = True, max_steps: UInt64 = UInt64.MAX) raises PolyError -> CellAt[P] where _Element[_Nested[I]] == Tuple[P, C]:
+def cell_at[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](polynomials: I, point: Tuple[*Ts], *, axes: List[Int] = List[Int](), lazard: Bool = True, max_steps: UInt64 = UInt64.max) raises PolyError -> CellAt[P] where _Element[_Nested[I]] == Tuple[P, C]:
     """Construct the CAD cell containing a coordinate tuple.
 
     Tuple positions use original polynomial axis order.
@@ -1610,7 +1610,7 @@ def lazard_evaluate[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copya
     return Lazard[P](ArcPointer(_LazardData(polynomial^, extended^, Int64(axis), proof^, prepared.embedding.copy())))
 
 
-def lazard_evaluate[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, assignments: A, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Lazard[P] where _Element[I] == Tuple[P, C] and _Element[A] == Tuple[Int, X]:
+def lazard_evaluate[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, assignments: A, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> Lazard[P] where _Element[I] == Tuple[P, C] and _Element[A] == Tuple[Int, X]:
     """Remove vanishing factors before ordered algebraic substitutions.
 
     Assignments follow base-to-top cylindrical order and must leave the lifting axis unassigned.
@@ -1667,7 +1667,7 @@ def check[P: Copyable & Deinitable, k: Int](result: Projection[P, k], mut budget
     return check_cad_projection(data.inputs, data.proof, budget)
 
 
-def check[P: Copyable & Deinitable, k: Int](result: Projection[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable, k: Int](result: Projection[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained projection evidence against its original inputs.
 
     Parameters:
@@ -1718,7 +1718,7 @@ def check[P: Copyable & Deinitable](result: CellAt[P], mut budget: Budget) raise
     return check_cad_cell(data.inputs, data.point, data.proof, budget)
 
 
-def check[P: Copyable & Deinitable](result: CellAt[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable](result: CellAt[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained cellat evidence against its original inputs.
 
     Parameters:
@@ -1770,7 +1770,7 @@ def check[P: Copyable & Deinitable](result: Lazard[P], mut budget: Budget) raise
     return check_lazard_evaluation(data.polynomial, data.axis, data.point, data.proof, budget)
 
 
-def check[P: Copyable & Deinitable](result: Lazard[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable](result: Lazard[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained lazard evidence against its original inputs.
 
     Parameters:
@@ -1813,7 +1813,7 @@ def check[P: Copyable & Deinitable](result: Covering[P], mut budget: Budget) rai
     return check_cad_final(data.inputs, variables, data.masks, data.proof, budget, fixed=_cf._prefix(data.embedding, data.fixed, budget), query=True)
 
 
-def check[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained covering evidence against its original inputs.
 
     Parameters:
@@ -1870,7 +1870,7 @@ def projection_polynomials[P: Copyable & Deinitable, k: Int](result: Projection[
     return values^
 
 
-def projection_polynomials[P: Copyable & Deinitable, k: Int](result: Projection[P, k], *, axis: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[sparse.Array[P, k]]:
+def projection_polynomials[P: Copyable & Deinitable, k: Int](result: Projection[P, k], *, axis: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> List[sparse.Array[P, k]]:
     """Copy projection basis polynomials for one axis or the complete closure.
 
     Parameters:
@@ -1919,7 +1919,7 @@ def sample[P: Copyable & Deinitable](result: CellAt[P], mut budget: Budget) rais
     return output^
 
 
-def sample[P: Copyable & Deinitable](result: CellAt[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Real]:
+def sample[P: Copyable & Deinitable](result: CellAt[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Real]:
     """Copy the retained query point in original polynomial axis order.
 
     Parameters:
@@ -1968,7 +1968,7 @@ def signs[P: Copyable & Deinitable](result: CellAt[P], mut budget: Budget) raise
     return values^
 
 
-def signs[P: Copyable & Deinitable](result: CellAt[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Int]:
+def signs[P: Copyable & Deinitable](result: CellAt[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Int]:
     """Return the constant input-polynomial signs on the selected cell.
 
     Parameters:
@@ -2016,7 +2016,7 @@ def vanishing_orders[P: Copyable & Deinitable](result: Lazard[P], mut budget: Bu
     return values^
 
 
-def vanishing_orders[P: Copyable & Deinitable](result: Lazard[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Int, Int]]:
+def vanishing_orders[P: Copyable & Deinitable](result: Lazard[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Int, Int]]:
     """Copy the minimal vanishing order for each assigned variable.
 
     Parameters:
@@ -2080,7 +2080,7 @@ def lifting_coefficients[P: Copyable & Deinitable](result: Lazard[P], mut budget
     return values^
 
 
-def lifting_coefficients[P: Copyable & Deinitable](result: Lazard[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Real]:
+def lifting_coefficients[P: Copyable & Deinitable](result: Lazard[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Real]:
     """Copy ascending exact-real coefficients of the Lazard lifting polynomial.
 
     Parameters:
@@ -2124,7 +2124,7 @@ def cover[I: Iterable, P: Copyable & Deinitable](constraints: I, mut budget: Bud
     return cover[I, P, List[Tuple[Int, Int]]](constraints, budget, axes=axes, lazard=lazard, fixed=List[Tuple[Int, Int]]())
 
 
-def cover[I: Iterable, P: Copyable & Deinitable](constraints: I, *, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Covering[P] where _Element[I] == Constraint[P]:
+def cover[I: Iterable, P: Copyable & Deinitable](constraints: I, *, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Covering[P] where _Element[I] == Constraint[P]:
     """Decide sign constraints using a complete CAD decomposition.
 
     The result retains the full decomposition and a witness or conflict covering. Use solve when a selective search is sufficient.
@@ -2135,7 +2135,7 @@ def cover[I: Iterable, P: Copyable & Deinitable](constraints: I, *, max_steps: U
 
     Args:
         constraints: A finite iterable of constraints sharing one power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order; defaults to increasing axis order.
         lazard: None selects Revision 15 with interval lifting and complete final verification; True requests plain Lazard, False uses the checked legacy McCallum backend.
 
@@ -2185,7 +2185,7 @@ def sample[P: Copyable & Deinitable](result: Covering[P], mut budget: Budget) ra
     return Optional(output^)
 
 
-def sample[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Optional[List[Real]]:
+def sample[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Optional[List[Real]]:
     """Copy a satisfying sample from a full-decomposition covering.
 
     Parameters:
@@ -2267,7 +2267,7 @@ def cells[P: Copyable & Deinitable](result: Covering[P], mut budget: Budget) rai
     return _describe_cells[P](result._data[].proof, result._data[].embedding, result._data[].fixed, budget)
 
 
-def cells[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Cell]:
+def cells[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Cell]:
     """Copy every terminal cell from a full-decomposition covering.
 
     Parameters:
@@ -2324,7 +2324,7 @@ def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F
     return Decomposition[P](ArcPointer(_DecompositionData(inputs^, proof^, prepared.embedding.copy(), bindings^)))
 
 
-def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F: AnyType](polynomials: I, *, fixed: F, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Decomposition[P] where _Element[_Nested[I]] == Tuple[P, C]:
+def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F: AnyType](polynomials: I, *, fixed: F, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Decomposition[P] where _Element[_Nested[I]] == Tuple[P, C]:
     """Decompose the requested coordinate slice into sign-invariant cells.
 
     Parameters:
@@ -2336,7 +2336,7 @@ def decompose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F
     Args:
         polynomials: A finite iterable of integer, rational, or real-algebraic sparse polynomials.
         fixed: Distinct axis/value pairs with integer, rational, or exact real-algebraic values.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order, fixed axes first; empty puts increasing fixed axes first.
         lazard: None selects Revision 15 with interval lifting and complete final verification; True requests plain Lazard, False uses the checked legacy McCallum backend.
 
@@ -2389,7 +2389,7 @@ def solve[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, mut
     return Solution[P](ArcPointer(_SolutionData(inputs^, masks^, proof^, prepared.problem.embedding.copy(), bindings^)))
 
 
-def solve[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, *, fixed: F, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> Solution[P] where _Element[I] == Constraint[P]:
+def solve[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, *, fixed: F, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> Solution[P] where _Element[I] == Constraint[P]:
     """Find a satisfying point on the requested slice, or prove none exists there.
 
     The constraints form a conjunction. Budget exhaustion raises and never
@@ -2403,7 +2403,7 @@ def solve[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, *, 
     Args:
         constraints: A finite iterable of constraints sharing one power shape.
         fixed: Distinct axis/value pairs with integer, rational, or exact real-algebraic values.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order, fixed axes first; empty puts increasing fixed axes first.
         lazard: Use Lazard projection; False selects McCallum projection.
 
@@ -2457,7 +2457,7 @@ def cover[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, mut
     return Covering[P](ArcPointer(_CoveringData(inputs^, masks^, proof^, prepared.problem.embedding.copy(), bindings^)))
 
 
-def cover[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, *, fixed: F, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Covering[P] where _Element[I] == Constraint[P]:
+def cover[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, *, fixed: F, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Optional[Bool] = None) raises PolyError -> Covering[P] where _Element[I] == Constraint[P]:
     """Decide sign constraints using a complete decomposition of the requested slice.
 
     The result retains the full decomposition and a witness or conflict covering. Use solve when a selective search is sufficient.
@@ -2470,7 +2470,7 @@ def cover[I: Iterable, P: Copyable & Deinitable, F: AnyType](constraints: I, *, 
     Args:
         constraints: A finite iterable of constraints sharing one power shape.
         fixed: Distinct axis/value pairs with integer, rational, or exact real-algebraic values.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order, fixed axes first; empty puts increasing fixed axes first.
         lazard: None selects Revision 15 with interval lifting and complete final verification; True requests plain Lazard, False uses the checked legacy McCallum backend.
 
@@ -2518,7 +2518,7 @@ def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     return _cf._fiber(prepared.embedding, bindings, budget).decompose_to(inputs, variables, sink, budget, lazard=lazard)
 
 
-def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: CADSink, F: AnyType](polynomials: I, mut sink: S, *, fixed: F, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> CADStreamReceipt where _Element[_Nested[I]] == Tuple[P, C]:
+def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: CADSink, F: AnyType](polynomials: I, mut sink: S, *, fixed: F, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int](), lazard: Bool = True) raises PolyError -> CADStreamReceipt where _Element[_Nested[I]] == Tuple[P, C]:
     """Stream a decomposition of the requested slice without retaining its full history.
 
     Parameters:
@@ -2532,7 +2532,7 @@ def decompose_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
         polynomials: The integer, rational, or real-algebraic sparse polynomial inputs.
         sink: The consumer of projection and depth-first witness events.
         fixed: Distinct axis/value pairs with integer, rational, or exact real-algebraic values.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: All axes in base-to-top order, fixed axes first; empty chooses their order.
         lazard: Use Lazard projection by default.
 
@@ -2576,7 +2576,7 @@ def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F: 
     return _cf._Checker(core^, variables^, False)
 
 
-def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F: AnyType](polynomials: I, *, fixed: F, axes: List[Int] = List[Int](), max_steps: UInt64 = UInt64.MAX) raises PolyError -> _cf._Checker where _Element[_Nested[I]] == Tuple[P, C]:
+def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F: AnyType](polynomials: I, *, fixed: F, axes: List[Int] = List[Int](), max_steps: UInt64 = UInt64.max) raises PolyError -> _cf._Checker where _Element[_Nested[I]] == Tuple[P, C]:
     """Prepare independent incremental checking for the requested coordinate slice.
 
     Parameters:
@@ -2589,7 +2589,7 @@ def checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, F: 
         polynomials: The original input polynomials.
         fixed: Distinct axis/value pairs with integer, rational, or exact real-algebraic values.
         axes: The producer's complete traversal order; empty uses the same default.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A checker accepting streamed events; finish(receipt, budget) verifies complete traversal.
@@ -2626,7 +2626,7 @@ def fixed_coordinates[P: Copyable & Deinitable](result: Decomposition[P], mut bu
     return output^
 
 
-def fixed_coordinates[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Int, Real]]:
+def fixed_coordinates[P: Copyable & Deinitable](result: Decomposition[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Int, Real]]:
     """Copy the user-fixed axes and exact values in traversal order.
 
     Parameters:
@@ -2671,7 +2671,7 @@ def fixed_coordinates[P: Copyable & Deinitable](result: Solution[P], mut budget:
     return output^
 
 
-def fixed_coordinates[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Int, Real]]:
+def fixed_coordinates[P: Copyable & Deinitable](result: Solution[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Int, Real]]:
     """Copy the user-fixed axes and exact values in traversal order.
 
     Parameters:
@@ -2716,7 +2716,7 @@ def fixed_coordinates[P: Copyable & Deinitable](result: Covering[P], mut budget:
     return output^
 
 
-def fixed_coordinates[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Int, Real]]:
+def fixed_coordinates[P: Copyable & Deinitable](result: Covering[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Int, Real]]:
     """Copy the user-fixed axes and exact values in traversal order.
 
     Parameters:

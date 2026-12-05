@@ -13,7 +13,7 @@ comptime _Kind[T: AnyType] = 5 if T == Complex else 4 if T == Real else 3 if T =
 comptime _CoreKind[C: AnyType] = 5 if C == Complex else 4 if C == Real else 0 if C == ZZ else 1 if C == QQ else 2 if C == QQi else 3 if C == ModInt else -1
 comptime _Scalar[k: Int] = Complex if k == 5 else Real if k == 4 else ModInt if k == 3 else ExactComplex if k == 2 else Rational if k == 1 else Integer
 comptime _Ring[k: Int] = Complex if k == 5 else Real if k == 4 else ModInt if k == 3 else QQi if k == 2 else QQ if k == 1 else ZZ
-comptime _Element[I: Iterable] = I.IteratorType[ImmutAnyOrigin].Element
+comptime _Element[I: Iterable] = I.IteratorType[ImmAnyOrigin].Element
 
 
 trait _FixedInput:
@@ -41,7 +41,7 @@ def _input_view[I: Iterable](ref values: I) -> Span[downcast[_Element[I], Copyab
 
 comptime _FieldKind[k: Int] = 1 if k == 0 else k
 comptime _Join[a: Int, b: Int] = 3 if a == 3 or b == 3 else 5 if (a == 4 and b == 2) or (a == 2 and b == 4) else a if a >= b else b
-comptime _JoinRank[previous: Int, T: Movable] = _Join[previous, _Kind[T]]
+comptime _JoinRank[previous: Int, T: AnyType] = _Join[previous, _Kind[T]]
 comptime _TupleKind[T: type_of(Tuple)] = T.Ts.reduce[0, _JoinRank]
 comptime _OwnedElement[I: IterableOwned & Deinitable] = downcast[I.IteratorOwnedType.Element, Copyable & Deinitable]
 
@@ -91,7 +91,7 @@ struct _Context[k: Int](Movable):
             if self._value:
                 _ = _merge_modulus(rebind[Modulus](self._value.value()).value, modulus)
             else:
-                self._value = rebind_var[_Ring[Self.k].Context](Modulus(modulus, budget))
+                rebind[Optional[Modulus]](self._value) = Optional(Modulus(modulus, budget))
 
     def get(self) raises PolyError -> _Ring[Self.k].Context:
         if not self._value:
@@ -363,11 +363,11 @@ struct Values[T: Copyable & Deinitable, kind: Int](Copyable, Movable, Iterable, 
             result.append(self[index])
         return result^
 
-    def to_list(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Self.T]:
+    def to_list(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Self.T]:
         """Return an independent mutable list, charging allocation and coefficient work.
 
         Args:
-            max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+            max_steps: The complete call's work allowance; defaults to UInt64.max.
 
         Returns:
             An independent mutable list in the current entry order.
@@ -446,7 +446,7 @@ def coefficients[*Ts: Copyable & Deinitable](values: Tuple[*Ts], mut budget: Bud
     return Values[_Scalar[k], k](result^, modulus, budget)
 
 
-def coefficients[*Ts: Copyable & Deinitable](values: Tuple[*Ts], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[_Scalar[_TupleKind[Tuple[*Ts]]], _TupleKind[Tuple[*Ts]]]:
+def coefficients[*Ts: Copyable & Deinitable](values: Tuple[*Ts], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[_Scalar[_TupleKind[Tuple[*Ts]]], _TupleKind[Tuple[*Ts]]]:
     """Promote mixed tuple entries to one exact domain with an optional work limit.
 
     Parameters:
@@ -454,7 +454,7 @@ def coefficients[*Ts: Copyable & Deinitable](values: Tuple[*Ts], *, max_steps: U
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable sequence in the common exact domain, with zeros retained.
@@ -487,7 +487,7 @@ def modint[T: Movable](value: T, modulus: UInt64, mut budget: Budget) raises Pol
     return _convert[3](value, ctx, budget)
 
 
-def modint[T: Movable](value: T, modulus: UInt64, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> ModInt:
+def modint[T: Movable](value: T, modulus: UInt64, *, max_steps: UInt64 = UInt64.max) raises PolyError -> ModInt:
     """Reduce an exact integer into a prime field with an optional work limit.
 
     Parameters:
@@ -496,7 +496,7 @@ def modint[T: Movable](value: T, modulus: UInt64, *, max_steps: UInt64 = UInt64.
     Args:
         value: An exact integer to reduce modulo the prime.
         modulus: The prime modulus; supported primes are below 2**62.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A canonical ModInt residue in the validated prime field.
@@ -509,13 +509,13 @@ def modint[T: Movable](value: T, modulus: UInt64, *, max_steps: UInt64 = UInt64.
 
 
 def _sum(a: Int, b: Int) raises PolyError -> Int:
-    if a < 0 or b < 0 or a > Int.MAX - b:
+    if a < 0 or b < 0 or a > Int.max - b:
         raise PolyError(PolyErrorKind.CAPACITY, "size addition overflow")
     return a + b
 
 
 def _product(a: Int, b: Int) raises PolyError -> Int:
-    if a < 0 or b < 0 or (b != 0 and a > Int.MAX // b):
+    if a < 0 or b < 0 or (b != 0 and a > Int.max // b):
         raise PolyError(PolyErrorKind.CAPACITY, "size multiplication overflow")
     return a * b
 

@@ -88,7 +88,7 @@ def main() raises:
         assert_true(rejected)
     var meter = Budget()
     _ = series.from_core(core, meter, context=lower)
-    var used = UInt64.MAX - meter.remaining()
+    var used = UInt64.max - meter.remaining()
     var exact = Budget(used)
     _ = series.from_core(core, exact, context=lower)
     assert_equal(exact.remaining(), UInt64(0))

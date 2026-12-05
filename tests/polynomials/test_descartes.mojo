@@ -195,7 +195,7 @@ def fixed_horner(mut c: Checker) raises:
     # points and values, shifts across limb boundaries, wide coefficients.
     var rng = SplitMix64(20261021)
     var same = True
-    for trial in range(400):
+    for _ in range(400):
         var n = 1 + rng.below(30)
         var bits = 1 + rng.below(300)
         var coefficients = List[Integer]()

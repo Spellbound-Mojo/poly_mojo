@@ -178,7 +178,7 @@ def asarray[I: Iterable, N: Iterable](values: I, mut budget: Budget, *, basis: S
     return _wrap_basis[k](BasisPolynomial[_Field[k]](0, kind, rebind[_Field[k].Context](ctx).copy(), c^, n^), budget)
 
 
-def asarray[I: Iterable, N: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, basis: String, nodes: N) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[I]], _Kind[_Element[N]]]]]:
+def asarray[I: Iterable, N: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, basis: String, nodes: N) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[I]], _Kind[_Element[N]]]]]:
     """Interpret the supplied values as basis coefficients, preserving every trailing zero.
 
     Parameters:
@@ -187,7 +187,7 @@ def asarray[I: Iterable, N: Iterable](values: I, *, max_steps: UInt64 = UInt64.M
 
     Args:
         values: Ascending coefficients in the named basis.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         basis: The name newton, chebyshev, or bernstein.
         nodes: Newton nodes; empty for other bases.
 
@@ -222,7 +222,7 @@ def asarray[I: Iterable](values: I, mut budget: Budget, *, basis: String) raises
     return rebind_var[Array[_FieldKind[_Kind[_Element[I]]]]](asarray(values, budget, basis=basis, nodes=List[Int]()))
 
 
-def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, basis: String) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, basis: String) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Interpret the supplied values as basis coefficients, preserving every trailing zero.
 
     Parameters:
@@ -230,7 +230,7 @@ def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, basis: St
 
     Args:
         values: The coefficient iterable.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         basis: The name newton, chebyshev, or bernstein.
 
     Returns:
@@ -286,7 +286,7 @@ def from_polynomial[I: Iterable, N: Iterable](values: I, mut budget: Budget, *, 
     return _wrap_basis[k](BasisPolynomial[_Field[k]].bernstein(p, max(0, p.degree()) if degree == -1 else degree, budget), budget)
 
 
-def from_polynomial[I: Iterable, N: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, basis: String, nodes: N, degree: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[I]], _Kind[_Element[N]]]]]:
+def from_polynomial[I: Iterable, N: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, basis: String, nodes: N, degree: Int = -1) raises PolyError -> Array[_FieldKind[_Join[_Kind[_Element[I]], _Kind[_Element[N]]]]]:
     """Convert ascending monomial coefficients to the requested basis.
 
     Parameters:
@@ -295,7 +295,7 @@ def from_polynomial[I: Iterable, N: Iterable](values: I, *, max_steps: UInt64 = 
 
     Args:
         values: Ascending monomial coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         basis: The name newton, chebyshev, or bernstein.
         nodes: Newton nodes; empty for other bases.
         degree: The retained Bernstein degree; -1 chooses the polynomial degree, at least zero.
@@ -332,7 +332,7 @@ def from_polynomial[I: Iterable](values: I, mut budget: Budget, *, basis: String
     return rebind_var[Array[_FieldKind[_Kind[_Element[I]]]]](from_polynomial(values, budget, basis=basis, nodes=List[Int](), degree=degree))
 
 
-def from_polynomial[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, basis: String, degree: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
+def from_polynomial[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max, basis: String, degree: Int = -1) raises PolyError -> Array[_FieldKind[_Kind[_Element[I]]]]:
     """Convert ascending monomial coefficients to the requested basis.
 
     Parameters:
@@ -340,7 +340,7 @@ def from_polynomial[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX, b
 
     Args:
         values: The coefficient iterable.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         basis: The name newton, chebyshev, or bernstein.
         degree: The retained Bernstein degree; -1 chooses the polynomial degree, at least zero.
 
@@ -373,7 +373,7 @@ def to_polynomial[k: Int](values: Array[k], mut budget: Budget) raises PolyError
     return dense.Array[k](rebind_var[DensePoly[_Ring[k]]](values._core[].to_polynomial(budget)), budget)
 
 
-def to_polynomial[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> dense.Array[k]:
+def to_polynomial[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> dense.Array[k]:
     """Expand a basis representation into ascending monomial coefficients.
 
     Parameters:
@@ -381,7 +381,7 @@ def to_polynomial[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) r
 
     Args:
         values: The prepared basis coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A canonical dense polynomial in the same field.
@@ -413,7 +413,7 @@ def coefficients[k: Int](values: Array[k], mut budget: Budget) raises PolyError 
     return _values_from_core[k](rebind_var[List[_Ring[k]]](copied^), rebind[_Ring[k].Context](values._core[].ring), budget)
 
 
-def coefficients[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[_Scalar[k], k]:
+def coefficients[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[_Scalar[k], k]:
     """Copy the retained coefficients without dropping trailing zeros.
 
     Parameters:
@@ -421,7 +421,7 @@ def coefficients[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) ra
 
     Args:
         values: The prepared basis representation.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable sequence retaining its field metadata.
@@ -453,7 +453,7 @@ def nodes[k: Int](values: Array[k], mut budget: Budget) raises PolyError -> Valu
     return _values_from_core[k](rebind_var[List[_Ring[k]]](copied^), rebind[_Ring[k].Context](values._core[].ring), budget)
 
 
-def nodes[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[_Scalar[k], k]:
+def nodes[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[_Scalar[k], k]:
     """Copy the retained nodes without dropping trailing zeros.
 
     Parameters:
@@ -461,7 +461,7 @@ def nodes[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises Po
 
     Args:
         values: The prepared basis representation.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable sequence retaining its field metadata.
@@ -501,7 +501,7 @@ def evaluate[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, mut b
     return _unwrap[target](rebind_var[_Ring[target]](p._core[].evaluate(x, budget)))
 
 
-def evaluate[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Scalar[_Join[k, _Kind[T]]]:
+def evaluate[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Scalar[_Join[k, _Kind[T]]]:
     """Evaluate directly in the retained basis, promoting the point and coefficients together.
 
     Parameters:
@@ -511,7 +511,7 @@ def evaluate[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, *, ma
     Args:
         values: The prepared basis representation.
         point: An exact scalar in a compatible domain.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The exact value from nested Newton, Clenshaw, or de Casteljau evaluation.
@@ -556,7 +556,7 @@ def subdivide[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, mut 
     return _wrap_basis[target](left^, budget), _wrap_basis[target](right^, budget)
 
 
-def subdivide[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[Array[_Join[k, _Kind[T]]], Array[_Join[k, _Kind[T]]]]:
+def subdivide[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[Array[_Join[k, _Kind[T]]], Array[_Join[k, _Kind[T]]]]:
     """Subdivide a Bernstein representation at an exact parameter.
 
     Parameters:
@@ -566,7 +566,7 @@ def subdivide[k: Int, T: Copyable & Deinitable](values: Array[k], point: T, *, m
     Args:
         values: Bernstein coefficients.
         point: The split parameter; values outside [0,1] give affine extrapolations.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Representations of p(point*x) and p(point+(1-point)*x), retaining degree.
@@ -600,7 +600,7 @@ def to_core[k: Int](values: Array[k], mut budget: Budget, *, variable: Int64 = 0
     return BasisPolynomial[_Field[k]](variable, p.kind, p.ring.copy(), _copy_values[k, k](p.coefficients, ctx, budget), _copy_values[k, k](p.nodes, ctx, budget))
 
 
-def to_core[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX, variable: Int64 = 0) raises PolyError -> BasisPolynomial[_Field[k]]:
+def to_core[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max, variable: Int64 = 0) raises PolyError -> BasisPolynomial[_Field[k]]:
     """Export independent mutable core coefficients and nodes.
 
     Parameters:
@@ -608,7 +608,7 @@ def to_core[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX, variabl
 
     Args:
         values: The prepared representation.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variable: The core variable ID assigned to the exported value.
 
     Returns:
@@ -649,7 +649,7 @@ def from_core[C: CoefficientField](values: BasisPolynomial[C], mut budget: Budge
     return _wrap_basis[k](BasisPolynomial[_Field[k]](0, values.kind, rebind[_Field[k].Context](ctx).copy(), _copy_values[k, k](rebind[List[_Field[k]]](values.coefficients), ctx, budget), _copy_values[k, k](rebind[List[_Field[k]]](values.nodes), ctx, budget)), budget)
 
 
-def from_core[C: CoefficientField](values: BasisPolynomial[C], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[_CoreKind[C]]:
+def from_core[C: CoefficientField](values: BasisPolynomial[C], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[_CoreKind[C]]:
     """Validate and copy a core basis representation, preserving coefficient extent.
 
     Parameters:
@@ -657,7 +657,7 @@ def from_core[C: CoefficientField](values: BasisPolynomial[C], *, max_steps: UIn
 
     Args:
         values: A mutable core basis representation.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An independent representation using array axis zero.
@@ -706,7 +706,7 @@ def add[ka: Int, kb: Int](a: Array[ka], b: Array[kb], mut budget: Budget) raises
     return _rebuild[k](result, model, max(0, max(len(a), len(b)) - 1), budget)
 
 
-def add[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[_Join[ka, kb]]:
+def add[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[_Join[ka, kb]]:
     """Add representations of the same basis kind. The result retains the left Newton nodes.
 
     Parameters:
@@ -716,7 +716,7 @@ def add[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 = UIn
     Args:
         a: The left basis representation.
         b: The right representation with a compatible field and matching basis kind.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new basis array; insufficient retained Newton nodes raise DOMAIN.
@@ -756,7 +756,7 @@ def subtract[ka: Int, kb: Int](a: Array[ka], b: Array[kb], mut budget: Budget) r
     return _rebuild[k](result, model, max(0, max(len(a), len(b)) - 1), budget)
 
 
-def subtract[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[_Join[ka, kb]]:
+def subtract[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[_Join[ka, kb]]:
     """Subtract representations of the same basis kind. The result retains the left Newton nodes.
 
     Parameters:
@@ -766,7 +766,7 @@ def subtract[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 
     Args:
         a: The left basis representation.
         b: The right representation with a compatible field and matching basis kind.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new basis array; insufficient retained Newton nodes raise DOMAIN.
@@ -806,7 +806,7 @@ def multiply[ka: Int, kb: Int](a: Array[ka], b: Array[kb], mut budget: Budget) r
     return _rebuild[k](result, model, max(0, _sum(max(0, len(a) - 1), max(0, len(b) - 1))), budget)
 
 
-def multiply[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[_Join[ka, kb]]:
+def multiply[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[_Join[ka, kb]]:
     """Multiply representations of the same basis kind. The result retains the left Newton nodes.
 
     Parameters:
@@ -816,7 +816,7 @@ def multiply[ka: Int, kb: Int](a: Array[ka], b: Array[kb], *, max_steps: UInt64 
     Args:
         a: The left basis representation.
         b: The right representation with a compatible field and matching basis kind.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new basis array; insufficient retained Newton nodes raise DOMAIN.
@@ -849,7 +849,7 @@ def negative[k: Int](values: Array[k], mut budget: Budget) raises PolyError -> A
     return _rebuild[k](rebind[dense.Array[k]](result), values, max(0, len(values) - 1), budget)
 
 
-def negative[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[k]:
+def negative[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[k]:
     """Negate the represented polynomial and return coefficients in the same basis.
 
     Parameters:
@@ -857,7 +857,7 @@ def negative[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises
 
     Args:
         values: The basis representation; integration uses a zero constant.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new representation; Newton nodes are retained and must cover the resulting degree.
@@ -890,7 +890,7 @@ def derivative[k: Int](values: Array[k], mut budget: Budget) raises PolyError ->
     return _rebuild[k](rebind[dense.Array[k]](result), values, max(0, len(values) - 2), budget)
 
 
-def derivative[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[k]:
+def derivative[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[k]:
     """Differentiate the represented polynomial and return coefficients in the same basis.
 
     Parameters:
@@ -898,7 +898,7 @@ def derivative[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) rais
 
     Args:
         values: The basis representation; integration uses a zero constant.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new representation; Newton nodes are retained and must cover the resulting degree.
@@ -931,7 +931,7 @@ def integral[k: Int](values: Array[k], mut budget: Budget) raises PolyError -> A
     return _rebuild[k](rebind[dense.Array[k]](result), values, len(values), budget)
 
 
-def integral[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[k]:
+def integral[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[k]:
     """Integrate the represented polynomial and return coefficients in the same basis.
 
     Parameters:
@@ -939,7 +939,7 @@ def integral[k: Int](values: Array[k], *, max_steps: UInt64 = UInt64.MAX) raises
 
     Args:
         values: The basis representation; integration uses a zero constant.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new representation; Newton nodes are retained and must cover the resulting degree.
@@ -1063,7 +1063,7 @@ def asarray[I: Iterable, Context: Copyable & Deinitable, N: Iterable](values: I,
     return _numeric_wrap(NumericBasisPolynomial[D](0, kind, c^, sites^), rebind[D.Context](context), budget)
 
 
-def asarray[I: Iterable, Context: Copyable & Deinitable, N: Iterable](values: I, *, context: Context, basis: String, nodes: N, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[_num._Domain[Context, _num._CombinedScalar[_Element[I], _Element[N]]]]:
+def asarray[I: Iterable, Context: Copyable & Deinitable, N: Iterable](values: I, *, context: Context, basis: String, nodes: N, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[_num._Domain[Context, _num._CombinedScalar[_Element[I], _Element[N]]]]:
     """Construct a numerical basis representation with explicit precision.
 
     Parameters:
@@ -1110,7 +1110,7 @@ def asarray[I: Iterable, Context: Copyable & Deinitable](values: I, mut budget: 
     return rebind_var[NumericArray[_num._Domain[Context, _Element[I]]]](asarray(values, budget, context=context, basis=basis, nodes=List[Int]()))
 
 
-def asarray[I: Iterable, Context: Copyable & Deinitable](values: I, *, context: Context, basis: String, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[_num._Domain[Context, _Element[I]]]:
+def asarray[I: Iterable, Context: Copyable & Deinitable](values: I, *, context: Context, basis: String, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[_num._Domain[Context, _Element[I]]]:
     """Construct a numerical basis representation with explicit precision.
 
     Parameters:
@@ -1175,7 +1175,7 @@ def from_polynomial[I: Iterable, Context: Copyable & Deinitable, N: Iterable](va
     return _numeric_wrap(NumericBasisPolynomial[D].bernstein(p._core[], n, rebind[D.Context](context), budget), rebind[D.Context](context), budget)
 
 
-def from_polynomial[I: Iterable, Context: Copyable & Deinitable, N: Iterable](values: I, *, context: Context, basis: String, nodes: N, degree: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[_num._Domain[Context, _num._CombinedScalar[_Element[I], _Element[N]]]]:
+def from_polynomial[I: Iterable, Context: Copyable & Deinitable, N: Iterable](values: I, *, context: Context, basis: String, nodes: N, degree: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[_num._Domain[Context, _num._CombinedScalar[_Element[I], _Element[N]]]]:
     """Convert numerical monomial coefficients to a named basis.
 
     Parameters:
@@ -1224,7 +1224,7 @@ def from_polynomial[I: Iterable, Context: Copyable & Deinitable](values: I, mut 
     return rebind_var[NumericArray[_num._Domain[Context, _Element[I]]]](from_polynomial(values, budget, context=context, basis=basis, nodes=List[Int](), degree=degree))
 
 
-def from_polynomial[I: Iterable, Context: Copyable & Deinitable](values: I, *, context: Context, basis: String, degree: Int = -1, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[_num._Domain[Context, _Element[I]]]:
+def from_polynomial[I: Iterable, Context: Copyable & Deinitable](values: I, *, context: Context, basis: String, degree: Int = -1, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[_num._Domain[Context, _Element[I]]]:
     """Convert numerical monomial coefficients to a named basis.
 
     Parameters:
@@ -1269,7 +1269,7 @@ def to_polynomial[D: NumericDomain](values: NumericArray[D], mut budget: Budget,
     return dense.NumericArray[D](result^, budget)
 
 
-def to_polynomial[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> dense.NumericArray[D]:
+def to_polynomial[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> dense.NumericArray[D]:
     """Expand numerical basis coefficients into monomial coefficients.
 
     Parameters:
@@ -1313,7 +1313,7 @@ def coefficients[D: NumericDomain](values: NumericArray[D], mut budget: Budget) 
     return _num.Values[D](stored.copy(), budget)
 
 
-def coefficients[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _num.Values[D]:
+def coefficients[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _num.Values[D]:
     """Copy the numerical coefficients without trimming zeros.
 
     Parameters:
@@ -1356,7 +1356,7 @@ def nodes[D: NumericDomain](values: NumericArray[D], mut budget: Budget) raises 
     return _num.Values[D](stored.copy(), budget)
 
 
-def nodes[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _num.Values[D]:
+def nodes[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _num.Values[D]:
     """Copy the numerical nodes without trimming zeros.
 
     Parameters:
@@ -1398,7 +1398,7 @@ def evaluate[D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[D]
     return values._core[].evaluate(_num._value[D](point, context, budget), context, budget)
 
 
-def evaluate[D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> D.Scalar:
+def evaluate[D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> D.Scalar:
     """Evaluate using the recurrence for the retained numerical basis.
 
     Parameters:
@@ -1448,7 +1448,7 @@ def subdivide[D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[D
     return _numeric_wrap(left^, context, budget), _numeric_wrap(right^, context, budget)
 
 
-def subdivide[D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[NumericArray[D], NumericArray[D]]:
+def subdivide[D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[NumericArray[D], NumericArray[D]]:
     """Subdivide a numerical Bernstein representation at a parameter.
 
     Parameters:
@@ -1505,7 +1505,7 @@ def add[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budget: Bu
     return _numeric_rebuild(result, a, max(len(a), len(b))-1, context, budget)
 
 
-def add[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def add[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Add numerical polynomials, retaining the left operand's basis.
 
     Newton results retain the left nodes and raise if those nodes cannot represent the result.
@@ -1555,7 +1555,7 @@ def subtract[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budge
     return _numeric_rebuild(result, a, max(len(a), len(b))-1, context, budget)
 
 
-def subtract[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def subtract[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Subtract numerical polynomials, retaining the left operand's basis.
 
     Newton results retain the left nodes and raise if those nodes cannot represent the result.
@@ -1605,7 +1605,7 @@ def multiply[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], mut budge
     return _numeric_rebuild(result, a, _sum(max(0, len(a)-1), max(0, len(b)-1)), context, budget)
 
 
-def multiply[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def multiply[D: NumericDomain](a: NumericArray[D], b: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Multiply numerical polynomials, retaining the left operand's basis.
 
     Newton results retain the left nodes and raise if those nodes cannot represent the result.
@@ -1651,7 +1651,7 @@ def negative[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, c
     return _numeric_rebuild(result, values, len(values)-1, context, budget)
 
 
-def negative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def negative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Negate the numerical polynomial, retaining its basis.
 
     Parameters:
@@ -1694,7 +1694,7 @@ def derivative[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *,
     return _numeric_rebuild(result, values, max(0, len(values)-2), context, budget)
 
 
-def derivative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def derivative[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Return the numerical derivative in the retained basis.
 
     Parameters:
@@ -1737,7 +1737,7 @@ def integral[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, c
     return _numeric_rebuild(result, values, _sum(len(values), 0), context, budget)
 
 
-def integral[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def integral[D: NumericDomain](values: NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Return the numerical integral in the retained basis.
 
     Parameters:
@@ -1780,7 +1780,7 @@ def to_core[D: NumericDomain](values: NumericArray[D], mut budget: Budget, *, va
     return NumericBasisPolynomial[D](variable, values._core[].kind, c^, n^)
 
 
-def to_core[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.MAX, variable: Int64 = 0) raises PolyError -> NumericBasisPolynomial[D]:
+def to_core[D: NumericDomain](values: NumericArray[D], *, max_steps: UInt64 = UInt64.max, variable: Int64 = 0) raises PolyError -> NumericBasisPolynomial[D]:
     """Copy a numerical basis into independent mutable core storage.
 
     Parameters:
@@ -1831,7 +1831,7 @@ def from_core[D: NumericDomain](values: NumericBasisPolynomial[D], mut budget: B
     return _numeric_wrap(NumericBasisPolynomial[D](0, values.kind, values.coefficients.copy(), values.nodes.copy()), context, budget)
 
 
-def from_core[D: NumericDomain](values: NumericBasisPolynomial[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[D]:
+def from_core[D: NumericDomain](values: NumericBasisPolynomial[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[D]:
     """Validate and copy a numerical core basis representation.
 
     Parameters:

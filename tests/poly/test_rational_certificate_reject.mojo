@@ -53,7 +53,7 @@ def main() raises:
     _ = missing.terms._values[].pop()
     assert_false(rational.check(missing))
     var multiplicity = rational.partial_fractions(rational.asarray([1], [0, 0, 1]))
-    multiplicity._factors[].value.factors[0][1] = Int.MAX
+    multiplicity._factors[].value.factors[0][1] = Int.max
     assert_false(rational.check(multiplicity))
     var extra = rational.partial_fractions(rational.asarray([1], [1]))
     extra._factors[].certificates.append(_Irreducibility(3, 0))

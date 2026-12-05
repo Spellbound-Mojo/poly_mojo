@@ -363,7 +363,7 @@ def main() raises:
         # Measure a warm deterministic call, then stop one work unit short.
         var measured = Budget()
         _ = factor_integer(input, measured)
-        var late = Budget(UInt64.MAX - measured.remaining() - 1)
+        var late = Budget(UInt64.max - measured.remaining() - 1)
         var original = input.copy()
         try:
             _ = factor_integer(input, late)

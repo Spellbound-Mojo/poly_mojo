@@ -126,11 +126,11 @@ def _wider(enclosure: _Enclosure, target: Rational) raises PolyError -> Bool:
         raise PolyError(PolyErrorKind.CAPACITY, String(e))
 
 
-def _tighten(oracle: _RootOracle, mut enclosure: _Enclosure, cell_width: QQ, guard: Int, mut budget: Budget) raises PolyError:
-    """Shrink the enclosure below cell_width / 2**guard."""
+def _tighten(oracle: _RootOracle, mut enclosure: _Enclosure, cell_width: QQ, guard_bits: Int, mut budget: Budget) raises PolyError:
+    """Shrink the enclosure below cell_width / 2**guard_bits."""
     var target: Rational
     try:
-        target = cell_width.value / Rational(Integer(1) << guard)
+        target = cell_width.value / Rational(Integer(1) << guard_bits)
     except e:
         raise PolyError(PolyErrorKind.CAPACITY, String(e))
     while not enclosure.exact and _wider(enclosure, target):

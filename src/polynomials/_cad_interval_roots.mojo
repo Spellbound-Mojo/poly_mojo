@@ -227,7 +227,7 @@ def _isolate_intervals(f: List[DensePoly[QQ]], field: _SampleField, precision: I
     var n = len(f) - 1
     _allocation[Tuple[Integer, Integer, Int]](len(f), budget)
     var mantissas = List[Tuple[Integer, Integer, Int]]()
-    var exponent = Int.MAX
+    var exponent = Int.max
     for coefficient in f:
         var low = QQ.zero(NoContext())
         var high = QQ.zero(NoContext())

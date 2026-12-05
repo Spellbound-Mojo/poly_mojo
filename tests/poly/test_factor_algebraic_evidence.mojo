@@ -14,7 +14,7 @@ def main() raises:
     result._data[].proof = good.copy()
     result._data[].proof.factors[0][1] = 0
     assert_false(exact.check(result))
-    result._data[].proof.factors[0][1] = Int.MAX
+    result._data[].proof.factors[0][1] = Int.max
     assert_false(exact.check(result))
     result._data[].proof = good.copy()
     result._data[].proof.factors.swap_elements(0, 1)

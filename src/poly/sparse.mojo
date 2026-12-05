@@ -78,6 +78,7 @@ __extension Tuple(_Powers):
             if position < len(monomial.pairs) and monomial.pairs[position][0] == Int64(i):
                 result[i] = Int(UInt64(monomial.pairs[position][1]))
                 position += 1
+        comptime assert conforms_to(Self, Movable), "each power must be Int"
         return rebind_var[Self](result^)
 
 
@@ -89,8 +90,8 @@ def _width[P: AnyType]() -> Int:
 
 
 def _power(value: Int) raises PolyError -> UInt32:
-    if value < 0 or UInt64(value) > UInt64(UInt32.MAX):
-        raise PolyError(PolyErrorKind.DOMAIN, String("powers must be nonnegative integers no larger than UInt32.MAX: ", value))
+    if value < 0 or UInt64(value) > UInt64(UInt32.max):
+        raise PolyError(PolyErrorKind.DOMAIN, String("powers must be nonnegative integers no larger than UInt32.max: ", value))
     return UInt32(value)
 
 
@@ -223,11 +224,11 @@ struct Array[P: Copyable & Deinitable, k: Int](Copyable, Movable, Iterable, Size
             result.append(self[index])
         return result^
 
-    def to_list(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Self.P, _Scalar[Self.k]]]:
+    def to_list(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Self.P, _Scalar[Self.k]]]:
         """Return an independent mutable list, charging allocation and coefficient work.
 
         Args:
-            max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+            max_steps: The complete call's work allowance; defaults to UInt64.max.
 
         Returns:
             An independent mutable list in the current entry order.
@@ -369,7 +370,7 @@ def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
     return _prepare[I, P, C](values, budget)
 
 
-def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
+def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
     """Normalize exact inputs with an optional work limit; prepared arrays share storage.
 
     Parameters:
@@ -379,7 +380,7 @@ def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable canonical polynomial that retains its exact domain and modulus.
@@ -419,7 +420,7 @@ def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
     return _collect[P, C, 3](iter(values), context^, budget)
 
 
-def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, modulus: UInt64, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, 3] where _Element[I] == Tuple[P, C]:
+def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, modulus: UInt64, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, 3] where _Element[I] == Tuple[P, C]:
     """Normalize exact inputs with an optional work limit; prepared arrays share storage.
 
     Parameters:
@@ -430,7 +431,7 @@ def asarray[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         modulus: The prime modulus; supported primes are below 2**62.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable canonical polynomial that retains its exact domain and modulus.
@@ -548,7 +549,7 @@ def add[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
         return Array[P, k](pair[0]._core[].add(pair[1]._core[], budget), budget)
 
 
-def add[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
+def add[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
     """Add polynomials with an optional work limit and exact coefficient promotion.
 
     Parameters:
@@ -561,7 +562,7 @@ def add[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The canonical sum in the common exact domain.
@@ -599,7 +600,7 @@ def multiply[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & D
     return Array[P, k](pair[0]._core[].mul(pair[1]._core[], budget), budget)
 
 
-def multiply[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
+def multiply[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
     """Multiply polynomials with an optional work limit and exact coefficient promotion.
 
     Parameters:
@@ -612,7 +613,7 @@ def multiply[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & D
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The canonical product in the common exact domain.
@@ -649,7 +650,7 @@ def derivative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](
     return Array[P, _Kind[C]](_derivative(p._core[], Int64(axis), budget), budget)
 
 
-def derivative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
+def derivative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
     """Differentiate with an optional work limit, retaining the coefficient domain.
 
     Parameters:
@@ -660,7 +661,7 @@ def derivative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         axis: The zero-based variable index.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The derivative, retaining the exact coefficient domain.
@@ -716,7 +717,7 @@ def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *T
         return rebind_var[_Evaluation[C, Tuple[*Ts]]](_unwrap[k](result))
 
 
-def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Evaluation[C, Tuple[*Ts]] where _Element[I] == Tuple[P, C]:
+def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Evaluation[C, Tuple[*Ts]] where _Element[I] == Tuple[P, C]:
     """Evaluate at an exact point with an optional work limit.
 
     Parameters:
@@ -728,7 +729,7 @@ def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *T
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         point: An exact scalar for one variable, or a coordinate tuple in variable order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The exact scalar after joint promotion, or an algebraic Real for algebraic coordinates.
@@ -765,7 +766,7 @@ def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X:
     return rebind_var[_Scalar[_Join[_Kind[C], _Kind[X]]]](evaluate[I, P, C, X](values, (point.copy(),), budget))
 
 
-def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Scalar[_Join[_Kind[C], _Kind[X]]] where (_Element[I] == Tuple[P, C] and _Kind[X] >= 0):
+def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Scalar[_Join[_Kind[C], _Kind[X]]] where (_Element[I] == Tuple[P, C] and _Kind[X] >= 0):
     """Evaluate at an exact point with an optional work limit.
 
     Parameters:
@@ -777,7 +778,7 @@ def evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X:
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         point: An exact scalar for one variable, or a coordinate tuple in variable order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The exact scalar after joint promotion, or an algebraic Real for algebraic coordinates.
@@ -810,7 +811,7 @@ def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable
     return _collect[P, C, _Kind[C]](iter(values^), _Context[_Kind[C]](), budget)
 
 
-def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](var values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Kind[C]] where _OwnedElement[I] == Tuple[P, C]:
+def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](var values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Kind[C]] where _OwnedElement[I] == Tuple[P, C]:
     """Normalize exact inputs with an optional work limit; prepared arrays share storage.
 
     Parameters:
@@ -820,7 +821,7 @@ def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable canonical polynomial that retains its exact domain and modulus.
@@ -856,7 +857,7 @@ def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable
     return _collect[P, C, 3](iter(values^), context^, budget)
 
 
-def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](var values: I, *, modulus: UInt64, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, 3] where _OwnedElement[I] == Tuple[P, C]:
+def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](var values: I, *, modulus: UInt64, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, 3] where _OwnedElement[I] == Tuple[P, C]:
     """Normalize exact inputs with an optional work limit; prepared arrays share storage.
 
     Parameters:
@@ -867,7 +868,7 @@ def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         modulus: The prime modulus; supported primes are below 2**62.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable canonical polynomial that retains its exact domain and modulus.
@@ -881,8 +882,8 @@ def asarray[I: IterableOwned & Deinitable, P: Copyable & Deinitable, C: Copyable
 
 # Mojo 1.1 cannot project Ts from a Tuple after an AnyType downcast.
 # Match accepted scalar types while keeping P available to the type solver.
-comptime _TermScalar[P: Movable, T: Movable] = _alg.Complex if T == Tuple[P, _alg.Complex] else _alg.Real if T == Tuple[P, _alg.Real] else ModInt if T == Tuple[P, ModInt] else ExactComplex if T == Tuple[P, ExactComplex] else Rational if T == Tuple[P, Rational] else Integer if T == Tuple[P, Integer] else Int8 if T == Tuple[P, Int8] else UInt8 if T == Tuple[P, UInt8] else Int16 if T == Tuple[P, Int16] else UInt16 if T == Tuple[P, UInt16] else Int32 if T == Tuple[P, Int32] else UInt32 if T == Tuple[P, UInt32] else Int64 if T == Tuple[P, Int64] else UInt64 if T == Tuple[P, UInt64] else Int
-comptime _TermKind[P: Movable, T: Movable] = (
+comptime _TermScalar[P: Movable, T: AnyType] = _alg.Complex if T == Tuple[P, _alg.Complex] else _alg.Real if T == Tuple[P, _alg.Real] else ModInt if T == Tuple[P, ModInt] else ExactComplex if T == Tuple[P, ExactComplex] else Rational if T == Tuple[P, Rational] else Integer if T == Tuple[P, Integer] else Int8 if T == Tuple[P, Int8] else UInt8 if T == Tuple[P, UInt8] else Int16 if T == Tuple[P, Int16] else UInt16 if T == Tuple[P, UInt16] else Int32 if T == Tuple[P, Int32] else UInt32 if T == Tuple[P, UInt32] else Int64 if T == Tuple[P, Int64] else UInt64 if T == Tuple[P, UInt64] else Int
+comptime _TermKind[P: Movable, T: AnyType] = (
     5 if T == Tuple[P, _alg.Complex] else
     4 if T == Tuple[P, _alg.Real] else
     3 if T == Tuple[P, ModInt] else
@@ -890,7 +891,7 @@ comptime _TermKind[P: Movable, T: Movable] = (
     1 if T == Tuple[P, Rational] else
     0 if T == Tuple[P, Int] or T == Tuple[P, Integer] or T == Tuple[P, Int8] or T == Tuple[P, UInt8] or T == Tuple[P, Int16] or T == Tuple[P, UInt16] or T == Tuple[P, Int32] or T == Tuple[P, UInt32] or T == Tuple[P, Int64] or T == Tuple[P, UInt64] else -1
 )
-comptime _TermRank[P: Movable, previous: Int, T: Movable] = _Join[previous, _TermKind[P, T]]
+comptime _TermRank[P: Movable, previous: Int, T: AnyType] = _Join[previous, _TermKind[P, T]]
 comptime _TermsKind[P: Movable, T: type_of(Tuple)] = T.Ts.reduce[0, _TermRank[P, ...]]
 
 
@@ -932,7 +933,7 @@ def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & 
     return _mixed[k, P, C, *Ts](values, _Context[k](), budget)
 
 
-def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: Tuple[*Ts], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _TermsKind[P, Tuple[*Ts]]] where Tuple[*Ts].Ts[0] == Tuple[P, C]:
+def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: Tuple[*Ts], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _TermsKind[P, Tuple[*Ts]]] where Tuple[*Ts].Ts[0] == Tuple[P, C]:
     """Normalize exact inputs with an optional work limit; prepared arrays share storage.
 
     Parameters:
@@ -942,7 +943,7 @@ def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & 
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable canonical polynomial that retains its exact domain and modulus.
@@ -978,7 +979,7 @@ def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & 
     return _mixed[3, P, C, *Ts](values, context^, budget)
 
 
-def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: Tuple[*Ts], *, modulus: UInt64, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, 3] where Tuple[*Ts].Ts[0] == Tuple[P, C]:
+def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: Tuple[*Ts], *, modulus: UInt64, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, 3] where Tuple[*Ts].Ts[0] == Tuple[P, C]:
     """Normalize exact inputs with an optional work limit; prepared arrays share storage.
 
     Parameters:
@@ -989,7 +990,7 @@ def asarray[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         modulus: The prime modulus; supported primes are below 2**62.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable canonical polynomial that retains its exact domain and modulus.
@@ -1030,7 +1031,7 @@ def subtract[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & D
         return Array[P, k](pair[0]._core[].sub(pair[1]._core[], budget), budget)
 
 
-def subtract[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
+def subtract[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
     """Subtract the second polynomial from the first with an optional work limit.
 
     Parameters:
@@ -1043,7 +1044,7 @@ def subtract[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & D
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The canonical first polynomial minus the second.
@@ -1138,13 +1139,14 @@ def integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
         raise PolyError(PolyErrorKind.DOMAIN, "integral axis is outside the polynomial's variables")
     comptime k = _FieldKind[_Kind[C]]
     var p = _prepare[I, P, C](values, budget)
-    var ctx: _Ring[k].Context
     comptime if k == 3:
-        ctx = rebind_var[_Ring[k].Context](p._core[].ring.copy())
+        var ctx = rebind[Modulus](p._core[].ring).copy()
+        var promoted = _promote[3](p, ctx, budget)
+        return rebind_var[Array[P, k]](Array[P, 3](integrate_sparse(promoted._core[], Int64(axis), budget), budget))
     else:
-        ctx = rebind_var[_Ring[k].Context](NoContext())
-    var promoted = _promote[k](p, ctx, budget)
-    return Array[P, k](integrate_sparse(promoted._core[], Int64(axis), budget), budget)
+        var ctx = rebind_var[_Ring[k].Context](NoContext())
+        var promoted = _promote[k](p, ctx, budget)
+        return Array[P, k](integrate_sparse(promoted._core[], Int64(axis), budget), budget)
 
 
 def divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, mut budget: Budget, *, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
@@ -1228,7 +1230,7 @@ def degree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](valu
     return result
 
 
-def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
+def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
     """Compute with an optional work limit; see the shared-budget overload.
 
     Parameters:
@@ -1238,7 +1240,7 @@ def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The polynomial with every coefficient negated.
@@ -1250,7 +1252,7 @@ def negative[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
     return negative[I, P, C](values, budget)
 
 
-def power[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, exponent: Int, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
+def power[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, exponent: Int, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
     """Compute with an optional work limit; see the shared-budget overload.
 
     Parameters:
@@ -1261,7 +1263,7 @@ def power[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](value
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         exponent: A nonnegative integer exponent; zero returns one, including for a zero input.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The canonical power in the input domain.
@@ -1273,7 +1275,7 @@ def power[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](value
     return power[I, P, C](values, exponent, budget)
 
 
-def integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Array[P, _FieldKind[_Kind[C]]] where _Element[I] == Tuple[P, C]:
+def integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Array[P, _FieldKind[_Kind[C]]] where _Element[I] == Tuple[P, C]:
     """Compute with an optional work limit; see the shared-budget overload.
 
     Parameters:
@@ -1283,7 +1285,7 @@ def integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -1296,7 +1298,7 @@ def integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
     return integral[I, P, C](values, budget, axis=axis)
 
 
-def divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
+def divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]] where (_Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]):
     """Divide with an optional work limit; see the shared-budget overload.
 
     Parameters:
@@ -1309,7 +1311,7 @@ def divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Dei
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: One of lex, grlex, or grevlex; defaults to lex.
         axes: All axes in descending priority; empty uses tuple order.
 
@@ -1323,7 +1325,7 @@ def divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Dei
     return divmod[A, B, P, C, D](a, b, budget, order=order, axes=axes)
 
 
-def degree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, axis: Int = -1) raises PolyError -> Int where _Element[I] == Tuple[P, C]:
+def degree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, axis: Int = -1) raises PolyError -> Int where _Element[I] == Tuple[P, C]:
     """Compute with an optional work limit; see the shared-budget overload.
 
     Parameters:
@@ -1333,7 +1335,7 @@ def degree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](valu
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index; -1 selects total degree.
 
     Returns:
@@ -1408,7 +1410,7 @@ def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyabl
     return Values[_Scalar[k], k](output^, modulus, budget)
 
 
-def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, points: X, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[_Scalar[_Join[_Kind[C], _Kind[_Element[X]]]], _Join[_Kind[C], _Kind[_Element[X]]]] where (_Element[I] == Tuple[P, C] and _Kind[_Element[X]] >= 0):
+def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, points: X, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[_Scalar[_Join[_Kind[C], _Kind[_Element[X]]]], _Join[_Kind[C], _Kind[_Element[X]]]] where (_Element[I] == Tuple[P, C] and _Kind[_Element[X]] >= 0):
     """Evaluate a sequence of points with an optional work limit.
 
     Parameters:
@@ -1420,7 +1422,7 @@ def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyabl
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         points: A one-dimensional sequence of exact points, in output order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable Values sequence, preserving every input point and returned zero.
@@ -1499,7 +1501,7 @@ def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyabl
     return Values[_Scalar[k], k](output^, modulus, budget)
 
 
-def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, points: X, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[_Scalar[_Join[_Kind[C], _TupleKind[Tuple[*Ts]]]], _Join[_Kind[C], _TupleKind[Tuple[*Ts]]]] where (_Element[I] == Tuple[P, C] and _Element[X] == Tuple[*Ts]):
+def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, points: X, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[_Scalar[_Join[_Kind[C], _TupleKind[Tuple[*Ts]]]], _Join[_Kind[C], _TupleKind[Tuple[*Ts]]]] where (_Element[I] == Tuple[P, C] and _Element[X] == Tuple[*Ts]):
     """Evaluate a sequence of points with an optional work limit.
 
     Parameters:
@@ -1512,7 +1514,7 @@ def evaluate_many[I: Iterable, X: Iterable, P: Copyable & Deinitable, C: Copyabl
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         points: A one-dimensional sequence of exact points, in output order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable Values sequence, preserving every input point and returned zero.
@@ -1585,7 +1587,7 @@ def from_core[C: CoefficientRing, *, ndim: Int = 1](values: SparsePoly[C], mut b
     return Array[_Shape[ndim], k](rebind_var[SparsePoly[_Ring[k]]](_sparse_copy(values, mapping, False, budget)), budget)
 
 
-def to_core[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> SparsePoly[_Ring[_Kind[C]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
+def to_core[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> SparsePoly[_Ring[_Kind[C]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
     """Copy between array and core representations with an optional work limit.
 
     Changing the returned core storage cannot affect a prepared input. Sparse export uses lexicographic order with the supplied IDs in axis-priority order.
@@ -1597,7 +1599,7 @@ def to_core[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variables: Core variable IDs in array-axis order. An empty list selects 0, 1, and so on.
 
     Returns:
@@ -1610,7 +1612,7 @@ def to_core[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
     return to_core[I, P, C](values, budget, variables=variables)
 
 
-def from_core[C: CoefficientRing, *, ndim: Int = 1](values: SparsePoly[C], *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> Array[_Shape[ndim], _CoreKind[C]]:
+def from_core[C: CoefficientRing, *, ndim: Int = 1](values: SparsePoly[C], *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> Array[_Shape[ndim], _CoreKind[C]]:
     """Copy between array and core representations with an optional work limit.
 
     Checks core invariants and modular residues, then copies storage. Mutating the core afterwards cannot affect the result. Dense import normalizes the sole variable to zero. Sparse import rejects used IDs absent from the map and normalizes term order to lexicographic.
@@ -1621,7 +1623,7 @@ def from_core[C: CoefficientRing, *, ndim: Int = 1](values: SparsePoly[C], *, ma
 
     Args:
         values: The mutable core SparsePoly to validate and copy.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variables: Core variable IDs in array-axis order. An empty list selects 0, 1, and so on.
 
     Returns:
@@ -1661,7 +1663,7 @@ def content[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
     var p = _prepare[I, P, C](values, budget)
     return Array[P, k](_content(p._core[], Int64(axis), budget), budget)
 
-def content[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
+def content[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
     """Return the coefficient content in the other axes.
 
     Integer content is nonnegative. Field content is monic; a nonzero univariate field polynomial has content one. Zero has content zero.
@@ -1673,7 +1675,7 @@ def content[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](val
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -1710,7 +1712,7 @@ def primitive_part[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitab
     var p = _prepare[I, P, C](values, budget)
     return Array[P, k](_primitive_part(p._core[], Int64(axis), budget), budget)
 
-def primitive_part[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
+def primitive_part[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Array[P, _Kind[C]] where _Element[I] == Tuple[P, C]:
     """Remove the content with respect to one axis.
 
     Parameters:
@@ -1720,7 +1722,7 @@ def primitive_part[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitab
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -1763,7 +1765,7 @@ def gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
     var result = _gcd_dispatch(pair[0]._core[], pair[1]._core[], method, budget)
     return Array[P, k](_take_sparse(result.gcd), budget)
 
-def gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, method: String = "auto") raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, method: String = "auto") raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Return a positive-leading integer GCD or a monic field GCD.
 
     Parameters:
@@ -1776,7 +1778,7 @@ def gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         method: Use auto for existing dispatch or modular for sparse reconstruction over ZZ or QQ.
 
     Returns:
@@ -1819,7 +1821,7 @@ def divide_exact[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable
         return None
     return Optional(Array[P, k](result.take(), budget))
 
-def divide_exact[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Optional[Array[P, _Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def divide_exact[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Optional[Array[P, _Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Return a quotient in the inferred ring, or None when division is not exact.
 
     Integer inputs stay in ZZ unless another operand widens the domain. Use divmod for field division or an explicit Rational coefficient to request QQ.
@@ -1834,7 +1836,7 @@ def divide_exact[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A quotient in the inferred coefficient ring, or None if that ring contains no exact quotient.
@@ -1876,7 +1878,7 @@ def resultant[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & 
     var value = _resultant_value(pair[0]._core[], pair[1]._core[], Int64(axis), budget)
     return Array[P, k](_take_sparse(value), budget)
 
-def resultant[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def resultant[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Eliminate the variable using the Sylvester sign convention.
 
     Two nonzero constants in the elimination variable raise DOMAIN; a zero operand returns zero. Sparse output retains the eliminated axis with exponent zero.
@@ -1891,7 +1893,7 @@ def resultant[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & 
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -1936,7 +1938,7 @@ def subresultants[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyabl
         arrays.append(Array[P, k](_take_sparse(result[i]), budget))
     return arrays^
 
-def subresultants[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> List[Array[P, _Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def subresultants[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> List[Array[P, _Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Return the indexed subresultants, retaining zero entries.
 
     Parameters:
@@ -1949,7 +1951,7 @@ def subresultants[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyabl
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -2042,7 +2044,7 @@ def _factor_evidence[P: Copyable & Deinitable, k: Int](p: Array[P, k], mut budge
         else:
             comptime assert False, "unsupported factorization coefficient domain"
 
-def factor[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, seed: UInt64 = 0) raises PolyError -> Tuple[_Scalar[_Kind[C]], List[Tuple[Array[P, _Kind[C]], Int]]] where _Element[I] == Tuple[P, C]:
+def factor[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, seed: UInt64 = 0) raises PolyError -> Tuple[_Scalar[_Kind[C]], List[Tuple[Array[P, _Kind[C]], Int]]] where _Element[I] == Tuple[P, C]:
     """Return a scalar and irreducible factors in the inferred exact domain.
 
     ZZ factors are primitive with positive leading coefficient; factors over fields are monic. Zero and constants have no factors. Repeated factors retain their exact multiplicities, including inseparable prime-field inputs. Factors retain deterministic ordering. AA and QQbar support any number of active variables and preserve the full power shape. In one variable, AA factors have degree one or two and QQbar factors are linear; multivariate irreducibles can have higher degree. Multivariate algebraic factors sort by total degree, then compare term lists from greatest monomial to least, comparing each monomial before its coefficient (real component before imaginary component). Their greatest stored coefficient is one. Multivariable QQi, prime-field, AA and QQbar factorization uses budgeted dense Kronecker images and potentially exponential recombination. Algebraic inputs first remove coordinate factors, repeated factors, and coefficient content; dense storage is charged before allocation.
@@ -2054,7 +2056,7 @@ def factor[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](valu
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         seed: The deterministic finite-field splitting seed; defaults to zero and is ignored outside finite fields.
 
     Returns:
@@ -2097,7 +2099,7 @@ def squarefree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](
     _charge_size(result.unit.size(), budget)
     return _unwrap[k](rebind[_Ring[k]](result.unit)), factors^
 
-def squarefree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[_Scalar[_FieldKind[_Kind[C]]], List[Tuple[Array[P, _FieldKind[_Kind[C]]], Int]]] where _Element[I] == Tuple[P, C]:
+def squarefree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[_Scalar[_FieldKind[_Kind[C]]], List[Tuple[Array[P, _FieldKind[_Kind[C]]], Int]]] where _Element[I] == Tuple[P, C]:
     """Return monic multiplicity blocks for a sparse polynomial in any number of variables.
 
     Blocks group irreducible factors with the same multiplicity and need not themselves be irreducible. ZZ inputs promote to QQ; QQ, QQi and prime fields retain their domains. Zero and constants have no blocks. Prime-field decomposition includes inverse Frobenius when derivatives vanish. All power shapes are supported; ordinary decomposition operates directly on sparse terms.
@@ -2109,7 +2111,7 @@ def squarefree[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The tuple (leading scalar, blocks), where each entry is (monic block, positive multiplicity), ordered by multiplicity.
@@ -2149,7 +2151,7 @@ def extended_gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable
     var result = _dense._extended_gcd_arrays(_univariate(pair[0], budget), _univariate(pair[1], budget), budget)
     return _from_dense[P](result[0], budget), _from_dense[P](result[1], budget), _from_dense[P](result[2], budget)
 
-def extended_gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def extended_gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Return univariate (g, u, v) with u*a + v*b = g; integers promote to QQ.
 
     Sparse input must have one axis and is converted to dense storage. For several variables, use gcd or the core certificate API.
@@ -2164,7 +2166,7 @@ def extended_gcd[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The tuple (g, u, v) with u*a + v*b = g and monic nonzero g; integers promote to QQ.
@@ -2205,7 +2207,7 @@ def pseudo_divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyabl
     _charge_size(_size(result[0]), budget)
     return result[0].copy(), _from_dense[P](result[1], budget), _from_dense[P](result[2], budget)
 
-def pseudo_divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[_Scalar[_Join[_Kind[C], _Kind[D]]], Array[P, _Join[_Kind[C], _Kind[D]]], Array[P, _Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def pseudo_divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[_Scalar[_Join[_Kind[C], _Kind[D]]], Array[P, _Join[_Kind[C], _Kind[D]]], Array[P, _Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Return univariate (scale, q, r) with scale*a = q*b + r in the inferred ring.
 
     The remainder has smaller degree than the divisor. Sparse input must have one axis and is converted to dense storage; use a finite work limit for large sparse powers.
@@ -2220,7 +2222,7 @@ def pseudo_divmod[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyabl
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The tuple (scale, q, r), where scale = lc(b)**max(deg(a)-deg(b)+1, 0) and scale*a = q*b + r.
@@ -2260,7 +2262,7 @@ def compose[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & De
     var result = _dense.Array[k](compose_dense(left._core[], right._core[], budget), budget)
     return _from_dense[P](result, budget)
 
-def compose[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def compose[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Compose univariate polynomials as a(b(x)); use substitute for several axes.
 
     Parameters:
@@ -2273,7 +2275,7 @@ def compose[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & De
     Args:
         a: The first polynomial.
         b: The second polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The outer polynomial evaluated at the inner polynomial.
@@ -2354,7 +2356,7 @@ def divide_many[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable 
     var remainder = _division_output[P, k](rebind_var[SparsePoly[_Ring[k]]](_take_sparse(result.remainder)), budget)
     return quotients^, remainder^
 
-def divide_many[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](values: A, divisors: B, *, max_steps: UInt64 = UInt64.MAX, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[List[Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[_Nested[B]] == Tuple[P, D]:
+def divide_many[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](values: A, divisors: B, *, max_steps: UInt64 = UInt64.max, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[List[Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]], Array[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[_Nested[B]] == Tuple[P, D]:
     """Return ordered quotients and a remainder; integer coefficients promote to QQ.
 
     Sparse reduction uses the requested monomial order; lex with axis zero first is the default. Returned arrays keep canonical storage order. Changing divisor order can change quotients and remainder; this is not a Groebner-basis computation. An empty divisor collection returns no quotients and the promoted input as remainder. A zero divisor raises DOMAIN.
@@ -2369,7 +2371,7 @@ def divide_many[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         divisors: A finite iterable of polynomials of one Mojo input type, tried in the supplied order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: One of lex, grlex, or grevlex; defaults to lex.
         axes: All axes in descending priority; empty uses tuple order.
 
@@ -2426,7 +2428,7 @@ def substitute[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable &
         assignments.append((Int64(axis), q.reorder(q.order, budget)))
     return Array[P, k](_substitute_many(prepared[0]._core[], assignments, budget), budget)
 
-def substitute[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](values: A, replacements: B, *, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int]()) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[_Nested[B]] == Tuple[P, D]:
+def substitute[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](values: A, replacements: B, *, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int]()) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[D]]] where _Element[A] == Tuple[P, C] and _Element[_Nested[B]] == Tuple[P, D]:
     """Replace axes simultaneously; replacements retain the same power shape.
 
     Replacements are evaluated in the original variables; they are not recursively substituted into one another. By default there must be one replacement per axis. Explicit axes select a subset; duplicates and invalid axes raise DOMAIN.
@@ -2441,7 +2443,7 @@ def substitute[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable &
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         replacements: A finite iterable of replacement polynomials of one Mojo input type and the same power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: Distinct zero-based axes to replace; an empty list assigns every axis in order.
 
     Returns:
@@ -2504,7 +2506,7 @@ def affine_transform[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
     var c_shift = _wrap[k](_convert[k](shift, ctx, budget))
     return _replace_axis(promoted, c_scale, c_shift, axis, budget)
 
-def affine_transform[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, T: Copyable & Deinitable, U: Copyable & Deinitable](values: I, scale: T, shift: U, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Array[P, _Join[_Kind[C], _Join[_Kind[T], _Kind[U]]]] where _Element[I] == Tuple[P, C]:
+def affine_transform[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, T: Copyable & Deinitable, U: Copyable & Deinitable](values: I, scale: T, shift: U, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Array[P, _Join[_Kind[C], _Join[_Kind[T], _Kind[U]]]] where _Element[I] == Tuple[P, C]:
     """Substitute scale*x + shift along one axis, retaining the power shape.
 
     Parameters:
@@ -2518,7 +2520,7 @@ def affine_transform[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
         values: The coefficient sequence, sparse terms, or prepared array.
         scale: The exact multiplier of the selected variable.
         shift: The exact constant added to the scaled variable.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -2565,7 +2567,7 @@ def taylor_shift[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     var c_point = _wrap[k](_convert[k](point, ctx, budget))
     return _replace_axis(promoted, _Ring[k].one(ctx), c_point, axis, budget)
 
-def taylor_shift[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, T: Copyable & Deinitable](values: I, point: T, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[T]]] where _Element[I] == Tuple[P, C]:
+def taylor_shift[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, T: Copyable & Deinitable](values: I, point: T, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[T]]] where _Element[I] == Tuple[P, C]:
     """Shift one axis by an exact scalar, retaining the power shape.
 
     Parameters:
@@ -2577,7 +2579,7 @@ def taylor_shift[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         point: An exact scalar for one variable, or a coordinate tuple in variable order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -2634,7 +2636,7 @@ def definite_integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deini
     var lower = _replace_axis(integrated, _Ring[k].zero(ctx), c_low, axis, budget)
     return Array[P, k](upper._core[].sub(lower._core[], budget), budget)
 
-def definite_integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, T: Copyable & Deinitable, U: Copyable & Deinitable](values: I, low: T, high: U, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Array[P, _FieldKind[_Join[_Kind[C], _Join[_Kind[T], _Kind[U]]]]] where _Element[I] == Tuple[P, C]:
+def definite_integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, T: Copyable & Deinitable, U: Copyable & Deinitable](values: I, low: T, high: U, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Array[P, _FieldKind[_Join[_Kind[C], _Join[_Kind[T], _Kind[U]]]]] where _Element[I] == Tuple[P, C]:
     """Integrate out one axis between exact scalar endpoints; integers promote to QQ.
 
     Integer coefficients and endpoints promote to QQ. In a prime field, a nonzero term needing a noninvertible antiderivative denominator raises DOMAIN. Sparse integration retains all axes, with exponent zero on the integrated axis.
@@ -2650,7 +2652,7 @@ def definite_integral[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deini
         values: The coefficient sequence, sparse terms, or prepared array.
         low: The exact lower integration endpoint.
         high: The exact upper integration endpoint.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based variable index.
 
     Returns:
@@ -2688,7 +2690,7 @@ def real_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](
     return _dense.real_roots(_univariate(_prepare[I, P, C](values, budget), budget), budget)
 
 
-def real_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _roots.ExactRoots where _Element[I] == Tuple[P, C]:
+def real_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _roots.ExactRoots where _Element[I] == Tuple[P, C]:
     """Find every distinct real root of a univariate sparse polynomial.
 
     Parameters:
@@ -2698,7 +2700,7 @@ def real_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](
 
     Args:
         values: Univariate integer or rational sparse terms, or a prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -2735,7 +2737,7 @@ def count_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable,
     return rebind_var[_dense._Count[C, L, H]](_dense.count_roots(_univariate(_prepare[I, P, C](values, budget), budget), low, high, budget))
 
 
-def count_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, L: Copyable & Deinitable, H: Copyable & Deinitable](values: I, low: L, high: H, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _dense._Count[C, L, H] where _Element[I] == Tuple[P, C]:
+def count_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, L: Copyable & Deinitable, H: Copyable & Deinitable](values: I, low: L, high: H, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _dense._Count[C, L, H] where _Element[I] == Tuple[P, C]:
     """Count or select roots between exact endpoints.
 
     Parameters:
@@ -2749,7 +2751,7 @@ def count_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable,
         values: Univariate integer or rational terms.
         low: The lower exact endpoint.
         high: The upper exact endpoint.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -2786,7 +2788,7 @@ def root_between[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     return _dense.root_between(_univariate(_prepare[I, P, C](values, budget), budget), low, high, budget)
 
 
-def root_between[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, L: Copyable & Deinitable, H: Copyable & Deinitable](values: I, low: L, high: H, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _algebraic.Real where _Element[I] == Tuple[P, C]:
+def root_between[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, L: Copyable & Deinitable, H: Copyable & Deinitable](values: I, low: L, high: H, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _algebraic.Real where _Element[I] == Tuple[P, C]:
     """Count or select roots between exact endpoints.
 
     Parameters:
@@ -2800,7 +2802,7 @@ def root_between[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
         values: Univariate integer or rational terms.
         low: The lower exact endpoint.
         high: The upper exact endpoint.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -2839,7 +2841,7 @@ def real_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinita
     return rebind_var[_dense._RealCover[_Kind[C]]](_dense.real_root_cover(_univariate(_prepare[I, P, C](values, budget), budget), budget, options=options, complete_only=complete_only))
 
 
-def real_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> _dense._RealCover[_Kind[C]] where _Element[I] == Tuple[P, C]:
+def real_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> _dense._RealCover[_Kind[C]] where _Element[I] == Tuple[P, C]:
     """Prepare a real root cover.
 
     The sparse polynomial is converted to dense storage under the shared budget.
@@ -2852,7 +2854,7 @@ def real_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinita
 
     Args:
         values: A univariate sparse polynomial with exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         options: The precision and root-cover settings.
         complete_only: Raise unless all requested properties succeed.
 
@@ -2895,7 +2897,7 @@ def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     return _dense.real_root_cover_to(_univariate(_prepare[I, P, C](values, budget), budget), sink, budget, options=options, complete_only=complete_only)
 
 
-def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: RealRootSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.MAX, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> RootStreamReceipt where _Element[I] == Tuple[P, C]:
+def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: RealRootSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.max, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> RootStreamReceipt where _Element[I] == Tuple[P, C]:
     """Prepare a real root cover stream.
 
     The sparse polynomial is converted to dense storage under the shared budget.
@@ -2910,7 +2912,7 @@ def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     Args:
         values: A univariate sparse polynomial with exact coefficients.
         sink: The incremental witness consumer.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         options: The precision and root-cover settings.
         complete_only: Raise unless all requested properties succeed.
 
@@ -2953,7 +2955,7 @@ def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     return _dense.real_root_cover_to(_univariate(_prepare[I, P, C](values, budget), budget), sink, budget, options=options, complete_only=complete_only)
 
 
-def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: DescartesRootSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.MAX, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> RootStreamReceipt where _Element[I] == Tuple[P, C]:
+def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: DescartesRootSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.max, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> RootStreamReceipt where _Element[I] == Tuple[P, C]:
     """Prepare a real root cover stream.
 
     The sparse polynomial is converted to dense storage under the shared budget.
@@ -2968,7 +2970,7 @@ def real_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     Args:
         values: A univariate sparse polynomial with exact coefficients.
         sink: The consumer of the Descartes header and leaves.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         options: The precision and root-cover settings.
         complete_only: Raise unless all requested properties succeed.
 
@@ -3008,7 +3010,7 @@ def real_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deini
     return rebind_var[_dense._RealChecker[_Kind[C]]](_dense.real_root_checker(_univariate(_prepare[I, P, C](values, budget), budget), budget, options=options))
 
 
-def real_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, options: NumericOptions = NumericOptions()) raises PolyError -> _dense._RealChecker[_Kind[C]] where _Element[I] == Tuple[P, C]:
+def real_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, options: NumericOptions = NumericOptions()) raises PolyError -> _dense._RealChecker[_Kind[C]] where _Element[I] == Tuple[P, C]:
     """Prepare a real root stream checker.
 
     The sparse polynomial is converted to dense storage under the shared budget.
@@ -3021,7 +3023,7 @@ def real_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deini
 
     Args:
         values: A univariate sparse polynomial with exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         options: The precision and root-cover settings.
 
     Returns:
@@ -3061,7 +3063,7 @@ def complex_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     return rebind_var[_dense._ComplexCover[_Kind[C]]](rebind_var[_dense._ComplexCover[_Kind[C]]](_dense.complex_root_cover(_univariate(_prepare[I, P, C](values, budget), budget), budget, options=options, complete_only=complete_only)))
 
 
-def complex_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> _dense._ComplexCover[_Kind[C]] where _Element[I] == Tuple[P, C]:
+def complex_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> _dense._ComplexCover[_Kind[C]] where _Element[I] == Tuple[P, C]:
     """Prepare a complex root cover.
 
     The sparse polynomial is converted to dense storage under the shared budget.
@@ -3074,7 +3076,7 @@ def complex_root_cover[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
 
     Args:
         values: A univariate sparse polynomial with exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         options: The precision and root-cover settings.
         complete_only: Raise unless all requested properties succeed.
 
@@ -3117,7 +3119,7 @@ def complex_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & D
     return _dense.complex_root_cover_to(_univariate(_prepare[I, P, C](values, budget), budget), sink, budget, options=options, complete_only=complete_only)
 
 
-def complex_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: ComplexRootSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.MAX, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> RootStreamReceipt where _Element[I] == Tuple[P, C]:
+def complex_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: ComplexRootSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.max, options: NumericOptions = NumericOptions(), complete_only: Bool = False) raises PolyError -> RootStreamReceipt where _Element[I] == Tuple[P, C]:
     """Prepare a complex root cover stream.
 
     The sparse polynomial is converted to dense storage under the shared budget.
@@ -3132,7 +3134,7 @@ def complex_root_cover_to[I: Iterable, P: Copyable & Deinitable, C: Copyable & D
     Args:
         values: A univariate sparse polynomial with exact coefficients.
         sink: The incremental witness consumer.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         options: The precision and root-cover settings.
         complete_only: Raise unless all requested properties succeed.
 
@@ -3172,7 +3174,7 @@ def complex_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & De
     return rebind_var[_dense._ComplexChecker[_Kind[C]]](_dense.complex_root_checker(_univariate(_prepare[I, P, C](values, budget), budget), budget, options=options))
 
 
-def complex_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, options: NumericOptions = NumericOptions()) raises PolyError -> _dense._ComplexChecker[_Kind[C]] where _Element[I] == Tuple[P, C]:
+def complex_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, options: NumericOptions = NumericOptions()) raises PolyError -> _dense._ComplexChecker[_Kind[C]] where _Element[I] == Tuple[P, C]:
     """Prepare a complex root stream checker.
 
     The sparse polynomial is converted to dense storage under the shared budget.
@@ -3185,7 +3187,7 @@ def complex_root_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & De
 
     Args:
         values: A univariate sparse polynomial with exact coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         options: The precision and root-cover settings.
 
     Returns:
@@ -3419,7 +3421,7 @@ def groebner[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](ge
     return _basis(prepared[0], prepared[1], order, axes, witnesses, certify, budget)
 
 
-def groebner[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](generators: I, *, max_steps: UInt64 = UInt64.MAX, order: String = "grevlex", axes: List[Int] = List[Int](), witnesses: Bool = True, certify: Bool = True) raises PolyError -> Basis[P, _FieldKind[_Kind[C]]] where _Element[_Nested[I]] == Tuple[P, C]:
+def groebner[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](generators: I, *, max_steps: UInt64 = UInt64.max, order: String = "grevlex", axes: List[Int] = List[Int](), witnesses: Bool = True, certify: Bool = True) raises PolyError -> Basis[P, _FieldKind[_Kind[C]]] where _Element[_Nested[I]] == Tuple[P, C]:
     """Compute a reusable reduced monic Groebner basis from sparse polynomials.
 
     Integer coefficients promote to QQ. QQi and prime fields remain in their
@@ -3432,7 +3434,7 @@ def groebner[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](ge
 
     Args:
         generators: A finite iterable of sparse term iterables or prepared arrays with one power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: One of lex, grlex, or grevlex; defaults to grevlex.
         axes: Variable priority, highest first; defaults to increasing axis order.
         witnesses: Retain cofactor rows for membership witnesses and basis verification.
@@ -3481,7 +3483,7 @@ def reduce[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: I
     return Array[P, k](rebind_var[SparsePoly[_Ring[k]]](division.remainder.reorder(_order[P](budget), budget)), budget)
 
 
-def reduce[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: Int](values: I, basis: Basis[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, k] where _Element[I] == Tuple[P, C]:
+def reduce[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: Int](values: I, basis: Basis[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, k] where _Element[I] == Tuple[P, C]:
     """Return the unique normal form modulo a prepared Groebner basis.
 
     Parameters:
@@ -3493,7 +3495,7 @@ def reduce[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: I
     Args:
         values: The sparse polynomial to reduce.
         basis: A prepared basis in the same field and power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A canonical sparse polynomial array in the basis field.
@@ -3528,7 +3530,7 @@ def contains[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k:
     return len(reduce[I, P, C, k](values, basis, budget)) == 0
 
 
-def contains[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: Int](values: I, basis: Basis[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool where _Element[I] == Tuple[P, C]:
+def contains[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: Int](values: I, basis: Basis[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool where _Element[I] == Tuple[P, C]:
     """Test ideal membership using a prepared basis.
 
     Parameters:
@@ -3540,7 +3542,7 @@ def contains[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k:
     Args:
         values: The sparse polynomial to test.
         basis: The prepared basis; cofactor tracking is not required.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         True exactly when the normal form is zero. Exhausted work raises instead of returning False.
@@ -3641,7 +3643,7 @@ def membership[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, 
     return Membership[P, k](Values[Array[P, k], k](values_out^, basis._values.modulus(), budget), ArcPointer(_MembershipData[k](core^, MembershipCertificate[_Field[k]](row^), basis._data.copy())))
 
 
-def membership[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: Int](values: I, basis: Basis[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Optional[Membership[P, k]] where _Element[I] == Tuple[P, C]:
+def membership[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, k: Int](values: I, basis: Basis[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Optional[Membership[P, k]] where _Element[I] == Tuple[P, C]:
     """Express a polynomial as a combination of the original generators.
 
     Parameters:
@@ -3653,7 +3655,7 @@ def membership[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, 
     Args:
         values: The proposed ideal member.
         basis: A basis constructed with witnesses=True.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A membership witness, or None for a nonmember. Budget exhaustion raises.
@@ -3691,7 +3693,7 @@ def check_membership[P: Copyable & Deinitable, k: Int](result: Membership[P, k],
     return _check_membership(result._data[].polynomial, result._data[].basis[].generators, result._data[].certificate, budget)
 
 
-def check_membership[P: Copyable & Deinitable, k: Int](result: Membership[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check_membership[P: Copyable & Deinitable, k: Int](result: Membership[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained identity against the original generators.
 
     Parameters:
@@ -3700,7 +3702,7 @@ def check_membership[P: Copyable & Deinitable, k: Int](result: Membership[P, k],
 
     Args:
         result: The membership result, including its visible cofactor arrays.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the multipliers prove the original membership identity.
@@ -3763,7 +3765,7 @@ def check_groebner[P: Copyable & Deinitable, k: Int](basis: Basis[P, k], mut bud
     return _check_groebner_basis(data.generators, core, budget)
 
 
-def check_groebner[P: Copyable & Deinitable, k: Int](basis: Basis[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check_groebner[P: Copyable & Deinitable, k: Int](basis: Basis[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the Groebner property and equality with the original ideal.
 
     This checks ideal equality and the Groebner property independently of the
@@ -3775,7 +3777,7 @@ def check_groebner[P: Copyable & Deinitable, k: Int](basis: Basis[P, k], *, max_
 
     Args:
         basis: A basis produced with witnesses=True.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether both ideal containments and every Buchberger pair check succeed.
@@ -3788,7 +3790,7 @@ def check_groebner[P: Copyable & Deinitable, k: Int](basis: Basis[P, k], *, max_
 
 
 comptime _PolynomialElement[I: AnyType] = _Element[downcast[I, Iterable]]
-comptime _SystemRank[P: Copyable & Deinitable, previous: Int, I: Movable] = _Join[previous, _TermKind[P, _PolynomialElement[I]]]
+comptime _SystemRank[P: Copyable & Deinitable, previous: Int, I: AnyType] = _Join[previous, _TermKind[P, _PolynomialElement[I]]]
 comptime _SystemKind[P: Copyable & Deinitable, T: type_of(Tuple)] = _FieldKind[T.Ts.reduce[0, _SystemRank[P, ...]]]
 
 def _system_tuple[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](values: Tuple[*Ts], mut budget: Budget) raises PolyError -> Tuple[List[Array[P, k]], _Ring[k].Context]:
@@ -3852,7 +3854,7 @@ def groebner[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable &
     return _basis(prepared[0], prepared[1], order, axes, witnesses, certify, budget)
 
 
-def groebner[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](generators: Tuple[*Ts], *, max_steps: UInt64 = UInt64.MAX, order: String = "grevlex", axes: List[Int] = List[Int](), witnesses: Bool = True, certify: Bool = True) raises PolyError -> Basis[P, _SystemKind[P, Tuple[*Ts]]] where _PolynomialElement[Tuple[*Ts].Ts[0]] == Tuple[P, C]:
+def groebner[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](generators: Tuple[*Ts], *, max_steps: UInt64 = UInt64.max, order: String = "grevlex", axes: List[Int] = List[Int](), witnesses: Bool = True, certify: Bool = True) raises PolyError -> Basis[P, _SystemKind[P, Tuple[*Ts]]] where _PolynomialElement[Tuple[*Ts].Ts[0]] == Tuple[P, C]:
     """Infer a common field across a tuple of differently typed polynomials.
 
     Parameters:
@@ -3862,7 +3864,7 @@ def groebner[P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable &
 
     Args:
         generators: A nonempty tuple of sparse polynomials with one power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: One of lex, grlex, or grevlex.
         axes: Variable priority, highest first.
         witnesses: Retain original-generator cofactors for independent checking.
@@ -3909,7 +3911,7 @@ def asarray[I: Iterable, Context: Copyable & Deinitable, P: Copyable & Deinitabl
     return _num._sparse[D, I, P, T](values, rebind[D.Context](context), budget)
 
 
-def asarray[I: Iterable, Context: Copyable & Deinitable, P: Copyable & Deinitable, T: Copyable & Deinitable](values: I, *, context: Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, _num._Domain[Context, T]] where _Element[I] == Tuple[P, T]:
+def asarray[I: Iterable, Context: Copyable & Deinitable, P: Copyable & Deinitable, T: Copyable & Deinitable](values: I, *, context: Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, _num._Domain[Context, T]] where _Element[I] == Tuple[P, T]:
     """Construct finite numerical coefficients using an explicit precision context.
 
     Parameters:
@@ -3921,7 +3923,7 @@ def asarray[I: Iterable, Context: Copyable & Deinitable, P: Copyable & Deinitabl
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable prepared array in the selected domain or batch shape.
@@ -3959,7 +3961,7 @@ def add[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: Nu
     return NumericArray[P, D](result^, budget)
 
 
-def add[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def add[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Add numerical polynomials in a fixed accumulation order.
 
     Parameters:
@@ -3970,7 +3972,7 @@ def add[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: Nu
         a: The first input value.
         b: The second input value.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The coefficientwise sum in the selected output context.
@@ -4006,7 +4008,7 @@ def subtract[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
     return NumericArray[P, D](result^, budget)
 
 
-def subtract[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def subtract[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Subtract numerical polynomials with explicit rounding.
 
     Parameters:
@@ -4017,7 +4019,7 @@ def subtract[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
         a: The first input value.
         b: The second input value.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The coefficientwise difference in the selected output context.
@@ -4053,7 +4055,7 @@ def multiply[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
     return NumericArray[P, D](result^, budget)
 
 
-def multiply[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def multiply[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Multiply numerical polynomials with explicit rounding.
 
     Parameters:
@@ -4064,7 +4066,7 @@ def multiply[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
         a: The first input value.
         b: The second input value.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The polynomial product in the selected output context.
@@ -4099,7 +4101,7 @@ def negative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
     return NumericArray[P, D](result^, budget)
 
 
-def negative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def negative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Negate numerical coefficients.
 
     Parameters:
@@ -4109,7 +4111,7 @@ def negative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
     Args:
         a: The first input value.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The polynomial with negated coefficients.
@@ -4147,7 +4149,7 @@ def power[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], exp
     return NumericArray[P, D](result^, budget)
 
 
-def power[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], exponent: Int, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def power[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], exponent: Int, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Raise a numerical polynomial to a nonnegative integer power.
 
     Parameters:
@@ -4158,7 +4160,7 @@ def power[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], exp
         a: The first input value.
         exponent: A nonnegative integer exponent.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The requested nonnegative power.
@@ -4196,7 +4198,7 @@ def derivative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D]
     return NumericArray[P, D](result^, budget)
 
 
-def derivative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> NumericArray[P, D]:
+def derivative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> NumericArray[P, D]:
     """Differentiate using the requested output precision.
 
     Parameters:
@@ -4206,7 +4208,7 @@ def derivative[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D]
     Args:
         a: The first input value.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based polynomial axis; defaults to zero.
 
     Returns:
@@ -4245,7 +4247,7 @@ def integral[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
     return NumericArray[P, D](result^, budget)
 
 
-def integral[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> NumericArray[P, D]:
+def integral[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> NumericArray[P, D]:
     """Integrate with zero integration constant and explicit rounding.
 
     Parameters:
@@ -4255,7 +4257,7 @@ def integral[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], 
     Args:
         a: The first input value.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based polynomial axis; defaults to zero.
 
     Returns:
@@ -4300,7 +4302,7 @@ def dumps[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](value
         return serialize_sparse(p._core[], budget)
 
 
-def dumps[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> String where _Element[I] == Tuple[P, C]:
+def dumps[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> String where _Element[I] == Tuple[P, C]:
     """Write canonical versioned polynomial text.
 
     AA and QQbar retain their exact root witnesses, which are validated on load.
@@ -4313,7 +4315,7 @@ def dumps[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](value
 
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Canonical text including the final newline.
@@ -4353,7 +4355,7 @@ def dump[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: Pol
         serialize_sparse_to(p._core[], sink, budget)
 
 
-def dump[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: PolynomialTextSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.MAX) raises PolyError where _Element[I] == Tuple[P, C] and _Kind[C] >= 0:
+def dump[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: PolynomialTextSink](values: I, mut sink: S, *, max_steps: UInt64 = UInt64.max) raises PolyError where _Element[I] == Tuple[P, C] and _Kind[C] >= 0:
     """Write canonical versioned polynomial text.
 
     AA and QQbar retain their exact root witnesses, which are validated on load.
@@ -4368,7 +4370,7 @@ def dump[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, S: Pol
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         sink: The destination for ordered text chunks.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Raises:
         PolyError: ENCODING for malformed or incompatible records, DOMAIN for invalid settings, or LIMIT/CAPACITY on resource limits.
@@ -4414,7 +4416,7 @@ def loads[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, mut budget: 
     return rebind_var[Array[_Shape[ndim], k]](from_core[_Ring[k], ndim=ndim](core, budget))
 
 
-def loads[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, *, max_steps: UInt64 = UInt64.MAX, modulus: UInt64 = 0) raises PolyError -> Array[_Shape[ndim], _Kind[T]]:
+def loads[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, *, max_steps: UInt64 = UInt64.max, modulus: UInt64 = 0) raises PolyError -> Array[_Shape[ndim], _Kind[T]]:
     """Read canonical text into an exact array with one shared work limit.
 
     AA and QQbar retain their exact root witnesses, which are validated on load.
@@ -4426,7 +4428,7 @@ def loads[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, *, max_steps
 
     Args:
         text: One canonical versioned polynomial record.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         modulus: The expected prime modulus for ModInt records; zero outside that domain.
 
     Returns:
@@ -4478,7 +4480,7 @@ def load[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int = 1](va
     return rebind_var[Array[_Shape[ndim], k]](from_core[_Ring[k], ndim=ndim](core, budget))
 
 
-def load[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int = 1](var source: S, *, max_steps: UInt64 = UInt64.MAX, modulus: UInt64 = 0, max_field_bytes: Int = 16777216) raises PolyError -> Array[_Shape[ndim], _Kind[T]]:
+def load[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int = 1](var source: S, *, max_steps: UInt64 = UInt64.max, modulus: UInt64 = 0, max_field_bytes: Int = 16777216) raises PolyError -> Array[_Shape[ndim], _Kind[T]]:
     """Read canonical text into an exact array with one shared work limit.
 
     AA and QQbar retain their exact root witnesses, which are validated on load.
@@ -4491,7 +4493,7 @@ def load[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int = 1](va
 
     Args:
         source: An owned source of arbitrary text chunks.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         modulus: The expected prime modulus for ModInt records; zero outside that domain.
         max_field_bytes: Maximum bytes in one input field; defaults to 16 MiB.
 
@@ -4527,7 +4529,7 @@ def dumps[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D]
     return serialize_numeric_sparse(values._core[], budget)
 
 
-def dumps[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> String:
+def dumps[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> String:
     """Serialize numerical coefficients with their stored precision and enclosures.
 
     Parameters:
@@ -4536,7 +4538,7 @@ def dumps[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D]
 
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Canonical text including the final newline.
@@ -4573,7 +4575,7 @@ def loads_numeric[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, mut 
     return NumericArray[_Shape[ndim], _num._StoredDomain[T]](core^, budget)
 
 
-def loads_numeric[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[_Shape[ndim], _num._StoredDomain[T]]:
+def loads_numeric[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, *, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[_Shape[ndim], _num._StoredDomain[T]]:
     """Restore stored numerical values exactly; subsequent arithmetic takes an explicit context.
 
     Parameters:
@@ -4582,7 +4584,7 @@ def loads_numeric[T: Copyable & Deinitable, *, ndim: Int = 1](text: String, *, m
 
     Args:
         text: One canonical versioned polynomial record.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A numerical array preserving the encoded scalar precision and enclosures.
@@ -4676,7 +4678,7 @@ def specialize[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable &
         return rebind_var[_Specialized[P, C, X]](Array[P, k](_substitute_many(p._core[], replacements, budget), budget))
 
 
-def specialize[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, assignments: A, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Specialized[P, C, X] where (_Element[I] == Tuple[P, C] and _Element[A] == Tuple[Int, X]):
+def specialize[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, assignments: A, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Specialized[P, C, X] where (_Element[I] == Tuple[P, C] and _Element[A] == Tuple[Int, X]):
     """Specialize selected axes with one work allowance.
 
     Parameters:
@@ -4689,7 +4691,7 @@ def specialize[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable &
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         assignments: An iterable of (axis, exact real value) pairs; axes must be unique and in range.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         For rational or AA inputs and real assignments, retained coefficient-group proofs.
@@ -4733,7 +4735,7 @@ def evaluate_algebraic[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     return _alg._evaluate_sparse(_sparse_copy(p._core[], _variables(_width[P](), List[Int64](), budget), True, budget), assignments^, budget)
 
 
-def evaluate_algebraic[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _alg.Real where _Element[I] == Tuple[P, C]:
+def evaluate_algebraic[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _alg.Real where _Element[I] == Tuple[P, C]:
     """Evaluate a sparse polynomial at an exact real coordinate tuple.
 
     Parameters:
@@ -4745,7 +4747,7 @@ def evaluate_algebraic[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         point: The evaluation scalar or ordered coordinate tuple.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An exact real value retaining the sparse evaluation certificate.
@@ -4780,7 +4782,7 @@ def to_core[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, 
     return _ni._sparse(values._core[], mapping, True, budget)
 
 
-def to_core[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> NumericSparsePoly[D]:
+def to_core[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> NumericSparsePoly[D]:
     """Copy the numerical array into independently mutable core storage.
 
     Parameters:
@@ -4789,7 +4791,7 @@ def to_core[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, 
 
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variables: Core variable IDs in array-axis order; empty uses consecutive IDs.
 
     Returns:
@@ -4825,7 +4827,7 @@ def from_core[D: NumericDomain, *, ndim: Int = 1](values: NumericSparsePoly[D], 
     return NumericArray[_Shape[ndim], D](_ni._sparse(values, mapping, False, budget), budget)
 
 
-def from_core[D: NumericDomain, *, ndim: Int = 1](values: NumericSparsePoly[D], *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> NumericArray[_Shape[ndim], D]:
+def from_core[D: NumericDomain, *, ndim: Int = 1](values: NumericSparsePoly[D], *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> NumericArray[_Shape[ndim], D]:
     """Validate and copy a numerical core polynomial without rounding its stored values.
 
     Parameters:
@@ -4834,7 +4836,7 @@ def from_core[D: NumericDomain, *, ndim: Int = 1](values: NumericSparsePoly[D], 
 
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variables: Core variable IDs in array-axis order; empty uses consecutive IDs. Imports normalize any valid core monomial order.
 
     Returns:
@@ -4868,7 +4870,7 @@ def degree_bound[P: Copyable & Deinitable, D: NumericDomain](values: NumericArra
     return values._core[].degree_bound(budget)
 
 
-def degree_bound[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Int:
+def degree_bound[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Int:
     """Inspect the polynomial degree with a shared work allowance.
 
     Parameters:
@@ -4877,7 +4879,7 @@ def degree_bound[P: Copyable & Deinitable, D: NumericDomain](values: NumericArra
 
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The largest possible degree, or minus one for zero.
@@ -4910,7 +4912,7 @@ def certified_degree[P: Copyable & Deinitable, D: NumericDomain](values: Numeric
     return values._core[].certified_degree(budget)
 
 
-def certified_degree[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Optional[Int]:
+def certified_degree[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Optional[Int]:
     """Inspect the polynomial degree with a shared work allowance.
 
     Parameters:
@@ -4919,7 +4921,7 @@ def certified_degree[P: Copyable & Deinitable, D: NumericDomain](values: Numeric
 
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A common degree for every represented polynomial, or None if uncertain.
@@ -4960,7 +4962,7 @@ def evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinita
     return values._core[].evaluate(assignments, context, budget)
 
 
-def evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> D.Scalar:
+def evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> D.Scalar:
     """Evaluate using the supplied precision and rounding context.
 
     Parameters:
@@ -4972,7 +4974,7 @@ def evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinita
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         point: The evaluation scalar or ordered coordinate tuple.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The evaluated scalar; algebraic results retain the evaluation proof.
@@ -5009,7 +5011,7 @@ def evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitabl
     return evaluate[P, D, X](values, (point.copy(),), budget, context=context)
 
 
-def evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> D.Scalar where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> D.Scalar where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Evaluate a univariate numerical sparse polynomial at a scalar.
 
     Parameters:
@@ -5021,7 +5023,7 @@ def evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitabl
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         point: The evaluation scalar or ordered coordinate tuple.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The evaluated scalar; algebraic results retain the evaluation proof.
@@ -5077,7 +5079,7 @@ def substitute[P: Copyable & Deinitable, D: NumericDomain, I: Iterable](values: 
     return NumericArray[P, D](result^, budget)
 
 
-def substitute[P: Copyable & Deinitable, D: NumericDomain, I: Iterable](values: NumericArray[P, D], assignments: I, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where _Element[I] == Tuple[Int, NumericArray[P, D]]:
+def substitute[P: Copyable & Deinitable, D: NumericDomain, I: Iterable](values: NumericArray[P, D], assignments: I, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where _Element[I] == Tuple[Int, NumericArray[P, D]]:
     """Substitute numerical polynomials simultaneously, retaining the original axes.
 
     Parameters:
@@ -5132,7 +5134,7 @@ def divmod[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b:
     return NumericArray[P, D](_num._copy_sparse(q._core[], 1, budget), budget), NumericArray[P, D](_num._copy_sparse(r._core[], 1, budget), budget)
 
 
-def divmod[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[NumericArray[P, D], NumericArray[P, D]]:
+def divmod[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[NumericArray[P, D], NumericArray[P, D]]:
     """Divide univariate numerical sparse polynomials into quotient and remainder.
 
     Conversion charges the complete dense extent before allocation.
@@ -5187,7 +5189,7 @@ def compose[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b
     return NumericArray[P, D](_num._copy_sparse(converted._core[], 1, budget), budget)
 
 
-def compose[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def compose[P: Copyable & Deinitable, D: NumericDomain](a: NumericArray[P, D], b: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Compose univariate numerical sparse polynomials.
 
     Conversion charges the complete dense extent before allocation.
@@ -5242,7 +5244,7 @@ def jet_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deini
     return result^
 
 
-def jet_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, order: Int, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _num.Values[D]:
+def jet_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, order: Int, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> _num.Values[D]:
     """Return consecutive Taylor coefficients of a univariate sparse polynomial.
 
     Conversion charges the complete dense extent before allocation.
@@ -5306,7 +5308,7 @@ def evaluate_many[P: Copyable & Deinitable, D: NumericDomain, I: Iterable, *Ts: 
     return _num.Values[D](result^, budget)
 
 
-def evaluate_many[P: Copyable & Deinitable, D: NumericDomain, I: Iterable, *Ts: Copyable & Deinitable](values: NumericArray[P, D], points: I, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _num.Values[D] where _Element[I] == Tuple[*Ts]:
+def evaluate_many[P: Copyable & Deinitable, D: NumericDomain, I: Iterable, *Ts: Copyable & Deinitable](values: NumericArray[P, D], points: I, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> _num.Values[D] where _Element[I] == Tuple[*Ts]:
     """Evaluate numerical sparse arrays at a sequence of points.
 
     Parameters:
@@ -5368,7 +5370,7 @@ def evaluate_many[P: Copyable & Deinitable, D: NumericDomain, I: Iterable, X: Co
     return _num.Values[D](result^, budget)
 
 
-def evaluate_many[P: Copyable & Deinitable, D: NumericDomain, I: Iterable, X: Copyable & Deinitable](values: NumericArray[P, D], points: I, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _num.Values[D] where (_Element[I] == X and (_Kind[X] >= 0 or _num._IsNumeric[X])):
+def evaluate_many[P: Copyable & Deinitable, D: NumericDomain, I: Iterable, X: Copyable & Deinitable](values: NumericArray[P, D], points: I, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> _num.Values[D] where (_Element[I] == X and (_Kind[X] >= 0 or _num._IsNumeric[X])):
     """Evaluate numerical sparse arrays at a sequence of points.
 
     Parameters:
@@ -5421,7 +5423,7 @@ def real_roots[P: Copyable & Deinitable](values: _alg.Specialization[P], mut bud
     return _roots.SpecializedRoots[P](values.copy(), result^, axis)
 
 
-def real_roots[P: Copyable & Deinitable](values: _alg.Specialization[P], *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _roots.SpecializedRoots[P]:
+def real_roots[P: Copyable & Deinitable](values: _alg.Specialization[P], *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _roots.SpecializedRoots[P]:
     """Find every distinct real root of a univariate specialization.
 
     Parameters:
@@ -5490,7 +5492,7 @@ def roots_at[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable & D
         return rebind_var[_RootsAt[P, C, X]](real_roots(rebind[_alg.AlgebraicSpecialization[P]](prepared), budget, axis=axis))
 
 
-def roots_at[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, assignments: A, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _RootsAt[P, C, X] where (_Element[I] == Tuple[P, C] and _Element[A] == Tuple[Int, X]):
+def roots_at[I: Iterable, A: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, assignments: A, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _RootsAt[P, C, X] where (_Element[I] == Tuple[P, C] and _Element[A] == Tuple[Int, X]):
     """Specialize all other occurring variables and find the remaining real roots.
 
     Parameters:
@@ -5556,7 +5558,7 @@ def enclose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts
     return _evaluation._compute[_Ring[_Kind[C]], E, False, True](p^, arguments^, context, Optional[NumericOptions](), budget, point_witnesses^)
 
 
-def enclose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
+def enclose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
     """Evaluate with an independently checkable enclosure.
 
     Inputs remain unchanged. Exact algebraic coefficients and points retain root witnesses for independent conversion checks. Adaptive calls refine exact algebraic coefficients while preserving supplied numerical uncertainty.
@@ -5621,7 +5623,7 @@ def adaptive_evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deini
     return _evaluation._compute[_Ring[_Kind[C]], E, False, True](p^, arguments^, context, Optional(options), budget, point_witnesses^)
 
 
-def adaptive_evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
+def adaptive_evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
     """Evaluate with an independently checkable enclosure and a requested accuracy.
 
     Inputs remain unchanged. Exact algebraic coefficients and points retain root witnesses for independent conversion checks. Adaptive calls refine exact algebraic coefficients while preserving supplied numerical uncertainty.
@@ -5682,7 +5684,7 @@ def enclose[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitab
     return _evaluation._compute[D, E, True, True](p^, arguments^, context, Optional[NumericOptions](), budget, point_witnesses^)
 
 
-def enclose[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True]:
+def enclose[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True]:
     """Evaluate with an independently checkable enclosure.
 
     Inputs remain unchanged. Exact algebraic coefficients and points retain root witnesses for independent conversion checks. Adaptive calls refine exact algebraic coefficients while preserving supplied numerical uncertainty.
@@ -5744,7 +5746,7 @@ def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable 
     return _evaluation._compute[D, E, True, True](p^, arguments^, context, Optional(options), budget, point_witnesses^)
 
 
-def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True]:
+def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True]:
     """Evaluate with an independently checkable enclosure and a requested accuracy.
 
     Inputs remain unchanged. Exact algebraic coefficients and points retain root witnesses for independent conversion checks. Adaptive calls refine exact algebraic coefficients while preserving supplied numerical uncertainty.
@@ -5812,7 +5814,7 @@ def affine_transform[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & D
     return _numeric_replace_axis(values, scale, shift, axis, context, budget)
 
 
-def affine_transform[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable, Y: Copyable & Deinitable](values: NumericArray[P, D], scale: X, shift: Y, *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def affine_transform[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable, Y: Copyable & Deinitable](values: NumericArray[P, D], scale: X, shift: Y, *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Replace one numerical variable by scale*x + shift, retaining all axes.
 
     Parameters:
@@ -5863,7 +5865,7 @@ def taylor_shift[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deini
     return _numeric_replace_axis(values, 1, point, axis, context, budget)
 
 
-def taylor_shift[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def taylor_shift[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Shift one numerical variable by a scalar, retaining all axes.
 
     Parameters:
@@ -5920,7 +5922,7 @@ def definite_integral[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & 
     return subtract(upper, lower, budget, context=context)
 
 
-def definite_integral[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable, Y: Copyable & Deinitable](values: NumericArray[P, D], low: X, high: Y, *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D]:
+def definite_integral[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable, Y: Copyable & Deinitable](values: NumericArray[P, D], low: X, high: Y, *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D]:
     """Integrate out one numerical axis between scalar endpoints.
 
     The output retains the sparse power shape with exponent zero on the integrated axis.
@@ -5974,7 +5976,7 @@ def enclose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: 
     return rebind_var[_evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True]](enclose[I, P, C, X](values, (point.copy(),), budget, context=context))
 
 
-def enclose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
+def enclose[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
     """Enclose a univariate sparse polynomial at a scalar argument.
 
     Parameters:
@@ -6024,7 +6026,7 @@ def adaptive_evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deini
     return rebind_var[_evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True]](adaptive_evaluate[I, P, C, X](values, (point.copy(),), budget, options=options))
 
 
-def adaptive_evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
+def adaptive_evaluate[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
     """Enclose a univariate sparse polynomial at a scalar argument.
 
     Parameters:
@@ -6073,7 +6075,7 @@ def enclose[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable
     return rebind_var[_evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, X], True, True]](enclose[P, D, X](values, (point.copy(),), budget, context=context))
 
 
-def enclose[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, X], True, True] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def enclose[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, X], True, True] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Enclose a univariate sparse polynomial at a scalar argument.
 
     Parameters:
@@ -6121,7 +6123,7 @@ def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & 
     return rebind_var[_evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, X], True, True]](adaptive_evaluate[P, D, X](values, (point.copy(),), budget, options=options))
 
 
-def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, X], True, True] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation.Enclosure[D, _evaluation._Domain[D.Scalar, X], True, True] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Enclose a univariate sparse polynomial at a scalar argument.
 
     Parameters:
@@ -6221,7 +6223,7 @@ def enclose_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinita
     return _evaluation._stream[_Ring[_Kind[C]], E, False, True, True, _evaluation._AlgebraicTuple[Tuple[*Ts]]](p^, arguments^, context, budget, algebraic_points^)
 
 
-def enclose_stream[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True, False, _evaluation._AlgebraicTuple[Tuple[*Ts]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
+def enclose_stream[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True, False, _evaluation._AlgebraicTuple[Tuple[*Ts]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
     """Prepare an enclosure producer that emits one witness event at a time.
 
     Use the same inputs and context for producer and checker. Algebraic inputs
@@ -6250,7 +6252,7 @@ def enclose_stream[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitab
     return enclose_stream[I, P, C, *Ts](values, point, budget, context=context)
 
 
-def enclose_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True, True, _evaluation._AlgebraicTuple[Tuple[*Ts]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
+def enclose_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: I, point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, _num._TupleScalar[Tuple[*Ts]]], False, True, True, _evaluation._AlgebraicTuple[Tuple[*Ts]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
     """Prepare independent incremental enclosure checking.
 
     Use the same inputs and context for producer and checker. Algebraic inputs
@@ -6351,7 +6353,7 @@ def enclose_checker[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & 
     return _evaluation._stream[D, E, True, True, True, _evaluation._AlgebraicTuple[Tuple[*Ts]]](p^, arguments^, context, budget, algebraic_points^)
 
 
-def enclose_stream[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True, False, _evaluation._AlgebraicTuple[Tuple[*Ts]]]:
+def enclose_stream[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True, False, _evaluation._AlgebraicTuple[Tuple[*Ts]]]:
     """Prepare an enclosure producer that emits one witness event at a time.
 
     Use the same inputs and context for producer and checker. Algebraic inputs
@@ -6379,7 +6381,7 @@ def enclose_stream[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & D
     return enclose_stream[P, D, *Ts](values, point, budget, context=context)
 
 
-def enclose_checker[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True, True, _evaluation._AlgebraicTuple[Tuple[*Ts]]]:
+def enclose_checker[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](values: NumericArray[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True, True, _evaluation._AlgebraicTuple[Tuple[*Ts]]]:
     """Prepare independent incremental enclosure checking.
 
     Use the same inputs and context for producer and checker. Algebraic inputs
@@ -6457,7 +6459,7 @@ def enclose_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinita
     return rebind_var[_evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True, True, _evaluation._IsAlgebraic[X]]](enclose_checker[I, P, C, X](values, (point.copy(),), budget, context=context))
 
 
-def enclose_stream[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True, False, _evaluation._IsAlgebraic[X]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
+def enclose_stream[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True, False, _evaluation._IsAlgebraic[X]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
     """Prepare a univariate enclosure stream at a scalar argument.
 
     Parameters:
@@ -6482,7 +6484,7 @@ def enclose_stream[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitab
     return enclose_stream[I, P, C, X](values, point, budget, context=context)
 
 
-def enclose_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True, True, _evaluation._IsAlgebraic[X]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
+def enclose_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, X: Copyable & Deinitable](values: I, point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[_Ring[_Kind[C]], _evaluation._Domain[C, X], False, True, True, _evaluation._IsAlgebraic[X]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and (_Kind[X] >= 0 or _num._IsNumeric[X])):
     """Prepare incremental enclosure checking at a scalar argument.
 
     Parameters:
@@ -6555,7 +6557,7 @@ def enclose_checker[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & De
     return rebind_var[_evaluation._Stream[D, _evaluation._Domain[D.Scalar, X], True, True, True, _evaluation._IsAlgebraic[X]]](enclose_checker[P, D, X](values, (point.copy(),), budget, context=context))
 
 
-def enclose_stream[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, X], True, True, False, _evaluation._IsAlgebraic[X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def enclose_stream[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, X], True, True, False, _evaluation._IsAlgebraic[X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Prepare a univariate enclosure stream at a scalar argument.
 
     Parameters:
@@ -6579,7 +6581,7 @@ def enclose_stream[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Dei
     return enclose_stream[P, D, X](values, point, budget, context=context)
 
 
-def enclose_checker[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, X], True, True, True, _evaluation._IsAlgebraic[X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def enclose_checker[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](values: NumericArray[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> _evaluation._Stream[D, _evaluation._Domain[D.Scalar, X], True, True, True, _evaluation._IsAlgebraic[X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Prepare incremental enclosure checking at a scalar argument.
 
     Parameters:
@@ -6628,7 +6630,7 @@ def dump[P: Copyable & Deinitable, D: NumericDomain, S: PolynomialTextSink](valu
     serialize_numeric_sparse_to(values._core[], sink, budget, chunk_bytes=chunk_bytes)
 
 
-def dump[P: Copyable & Deinitable, D: NumericDomain, S: PolynomialTextSink](values: NumericArray[P, D], mut sink: S, *, chunk_bytes: Int = 4096, max_steps: UInt64 = UInt64.MAX) raises PolyError:
+def dump[P: Copyable & Deinitable, D: NumericDomain, S: PolynomialTextSink](values: NumericArray[P, D], mut sink: S, *, chunk_bytes: Int = 4096, max_steps: UInt64 = UInt64.max) raises PolyError:
     """Write numerical coefficients in bounded text chunks.
 
     Stored precision and enclosure bounds are preserved. A failed write can leave an incomplete destination.
@@ -6678,7 +6680,7 @@ def load_numeric[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int
     return NumericArray[_Shape[ndim], _num._StoredDomain[T]](core^, budget)
 
 
-def load_numeric[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int = 1](var source: S, *, max_steps: UInt64 = UInt64.MAX, max_field_bytes: Int = 16777216) raises PolyError -> NumericArray[_Shape[ndim], _num._StoredDomain[T]]:
+def load_numeric[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int = 1](var source: S, *, max_steps: UInt64 = UInt64.max, max_field_bytes: Int = 16777216) raises PolyError -> NumericArray[_Shape[ndim], _num._StoredDomain[T]]:
     """Restore stored numerical values exactly; subsequent arithmetic takes an explicit context.
 
     Parameters:
@@ -6688,7 +6690,7 @@ def load_numeric[T: Copyable & Deinitable, S: PolynomialTextSource, *, ndim: Int
 
     Args:
         source: The owned text source, consumed through end of input.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         max_field_bytes: Positive maximum encoded field size in bytes.
 
     Returns:
@@ -6740,7 +6742,7 @@ def gcd_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable 
     return result^
 
 
-def gcd_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, method: String = "auto") raises PolyError -> _exact.Result[_Join[_Kind[C], _Kind[D]], P, True, GcdResult[_Ring[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def gcd_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, method: String = "auto") raises PolyError -> _exact.Result[_Join[_Kind[C], _Kind[D]], P, True, GcdResult[_Ring[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Compute a GCD and retain independent maximality evidence.
 
     Independent checking proves greatest-common-divisor status up to a unit; the producer returns the usual normalized representative.
@@ -6804,7 +6806,7 @@ def resultant_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Cop
     return result^
 
 
-def resultant_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _exact.Result[_Join[_Kind[C], _Kind[D]], P, True, ResultantResult[_Ring[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def resultant_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _exact.Result[_Join[_Kind[C], _Kind[D]], P, True, ResultantResult[_Ring[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Compute a resultant and retain its ideal-membership identity.
 
     The checker proves u*a + v*b = result; it does not independently prove the determinant definition of the resultant.
@@ -6869,7 +6871,7 @@ def coprimality[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable 
     return Optional(result^)
 
 
-def coprimality[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Optional[_exact.Result[_Join[_Kind[C], _Kind[D]], P, True, CoprimalityCertificate[_Ring[_Join[_Kind[C], _Kind[D]]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def coprimality[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Optional[_exact.Result[_Join[_Kind[C], _Kind[D]], P, True, CoprimalityCertificate[_Ring[_Join[_Kind[C], _Kind[D]]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Produce a coprimality witness when the inputs have no common nonunit factor.
 
     None means the producer did not establish coprimality.
@@ -6934,7 +6936,7 @@ def divide_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyab
     return result^
 
 
-def divide_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> _exact.Result[_FieldKind[_Join[_Kind[C], _Kind[D]]], P, True, ListDivision[_Ring[_FieldKind[_Join[_Kind[C], _Kind[D]]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def divide_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> _exact.Result[_FieldKind[_Join[_Kind[C], _Kind[D]]], P, True, ListDivision[_Ring[_FieldKind[_Join[_Kind[C], _Kind[D]]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Divide exact polynomials and retain the inputs and division evidence.
 
     Integer inputs promote to QQ. Sparse checking proves the reduction identity without claiming a unique remainder.
@@ -7002,7 +7004,7 @@ def factor_checked[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitab
         return _exact._retain[k, P, True, MultivariateFactorization[_Ring[k]]](input^, List[SparsePoly[_Ring[k]]](), proof^, budget)
 
 
-def factor_checked[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, seed: UInt64 = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _exact.Result[_Kind[C], P, True, MultivariateFactorization[_Ring[_Kind[C]]]] where _Element[I] == Tuple[P, C]:
+def factor_checked[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, seed: UInt64 = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _exact.Result[_Kind[C], P, True, MultivariateFactorization[_Ring[_Kind[C]]]] where _Element[I] == Tuple[P, C]:
     """Factor the polynomial and retain independently checkable evidence.
 
     exact.check verifies recomposition. Over AA and QQbar it also verifies monicity, ordering, distinct factors, and irreducibility. Multivariate results retain auxiliary univariate image factorizations; the checker verifies those certificates and exhausts possible proper divisors without calling the factorization producer. Checking can require exponential work. evidence() exposes the core product certificate; retain the complete Result for the stronger check. Other coefficient domains retain the product-only claim.
@@ -7062,7 +7064,7 @@ def squarefree_checked[I: Iterable, P: Copyable & Deinitable, C: Copyable & Dein
     return _exact._retain[k, P, True, _SquarefreeProof[P, k]](input^, List[SparsePoly[_Ring[k]]](), proof^, budget)
 
 
-def squarefree_checked[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _exact.Result[_FieldKind[_Kind[C]], P, True, _SquarefreeProof[P, _FieldKind[_Kind[C]]]] where _Element[I] == Tuple[P, C]:
+def squarefree_checked[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _exact.Result[_FieldKind[_Kind[C]], P, True, _SquarefreeProof[P, _FieldKind[_Kind[C]]]] where _Element[I] == Tuple[P, C]:
     """Decompose by multiplicity and retain the product identity.
 
     The checker verifies recomposition. It does not certify irreducibility or squarefreeness of the factors.
@@ -7125,7 +7127,7 @@ def divide_many_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: C
 
 
 
-def divide_many_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](values: A, divisors: B, *, max_steps: UInt64 = UInt64.MAX, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> _exact.Result[_FieldKind[_Join[_Kind[C], _Kind[D]]], P, True, ListDivision[_Ring[_FieldKind[_Join[_Kind[C], _Kind[D]]]]]] where _Element[A] == Tuple[P, C] and _Element[_Nested[B]] == Tuple[P, D]:
+def divide_many_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](values: A, divisors: B, *, max_steps: UInt64 = UInt64.max, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> _exact.Result[_FieldKind[_Join[_Kind[C], _Kind[D]]], P, True, ListDivision[_Ring[_FieldKind[_Join[_Kind[C], _Kind[D]]]]]] where _Element[A] == Tuple[P, C] and _Element[_Nested[B]] == Tuple[P, D]:
     """Divide by ordered polynomials and retain the exact recomposition identity.
 
     Sparse reduction uses the requested monomial order; lex with axis zero first is the default. Returned arrays keep canonical storage order. Changing divisor order can change quotients and remainder; this is not a Groebner-basis computation. An empty divisor collection returns no quotients and the promoted input as remainder. A zero divisor raises DOMAIN.
@@ -7140,7 +7142,7 @@ def divide_many_checked[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: C
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
         divisors: A finite iterable of polynomials of one Mojo input type, tried in the supplied order.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         order: One of lex, grlex, or grevlex; defaults to lex.
         axes: All axes in descending priority; empty uses tuple order.
 
@@ -7182,7 +7184,7 @@ def real_root_cover[P: Copyable & Deinitable, D: NumericDomain](values: NumericA
     return _dense.real_root_cover[D](prepared, budget, options=options, complete_only=complete_only)
 
 
-def real_root_cover[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _roots.NumericCover[D, False]:
+def real_root_cover[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.max) raises PolyError -> _roots.NumericCover[D, False]:
     """Prepare a numerical real root cover.
 
     Conversion to dense coefficients shares the call budget; large sparse degrees can require substantial memory.
@@ -7238,7 +7240,7 @@ def real_root_cover_to[P: Copyable & Deinitable, D: NumericDomain, S: RealRootSi
     return _dense.real_root_cover_to[D, S](prepared, sink, budget, options=options, complete_only=complete_only)
 
 
-def real_root_cover_to[P: Copyable & Deinitable, D: NumericDomain, S: RealRootSink](values: NumericArray[P, D], mut sink: S, *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.MAX) raises PolyError -> RootStreamReceipt:
+def real_root_cover_to[P: Copyable & Deinitable, D: NumericDomain, S: RealRootSink](values: NumericArray[P, D], mut sink: S, *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.max) raises PolyError -> RootStreamReceipt:
     """Prepare a numerical real root cover witness stream.
 
     Conversion to dense coefficients shares the call budget; large sparse degrees can require substantial memory.
@@ -7293,7 +7295,7 @@ def real_root_checker[P: Copyable & Deinitable, D: NumericDomain](values: Numeri
     return _dense.real_root_checker[D](prepared, budget, options=options)
 
 
-def real_root_checker[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.MAX) raises PolyError -> RealRootStreamChecker:
+def real_root_checker[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.max) raises PolyError -> RealRootStreamChecker:
     """Prepare a numerical real root stream checker.
 
     Conversion to dense coefficients shares the call budget; large sparse degrees can require substantial memory.
@@ -7346,7 +7348,7 @@ def complex_root_cover[P: Copyable & Deinitable, D: NumericDomain](values: Numer
     return _dense.complex_root_cover[D](prepared, budget, options=options, complete_only=complete_only)
 
 
-def complex_root_cover[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _roots.NumericCover[D, True]:
+def complex_root_cover[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.max) raises PolyError -> _roots.NumericCover[D, True]:
     """Prepare a numerical complex root cover.
 
     Conversion to dense coefficients shares the call budget; large sparse degrees can require substantial memory.
@@ -7402,7 +7404,7 @@ def complex_root_cover_to[P: Copyable & Deinitable, D: NumericDomain, S: Complex
     return _dense.complex_root_cover_to[D, S](prepared, sink, budget, options=options, complete_only=complete_only)
 
 
-def complex_root_cover_to[P: Copyable & Deinitable, D: NumericDomain, S: ComplexRootSink](values: NumericArray[P, D], mut sink: S, *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.MAX) raises PolyError -> RootStreamReceipt:
+def complex_root_cover_to[P: Copyable & Deinitable, D: NumericDomain, S: ComplexRootSink](values: NumericArray[P, D], mut sink: S, *, context: D.Context, options: NumericOptions = NumericOptions(), complete_only: Bool = False, max_steps: UInt64 = UInt64.max) raises PolyError -> RootStreamReceipt:
     """Prepare a numerical complex root cover witness stream.
 
     Conversion to dense coefficients shares the call budget; large sparse degrees can require substantial memory.
@@ -7457,7 +7459,7 @@ def complex_root_checker[P: Copyable & Deinitable, D: NumericDomain](values: Num
     return _dense.complex_root_checker[D](prepared, budget, options=options)
 
 
-def complex_root_checker[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.MAX) raises PolyError -> ComplexRootStreamChecker:
+def complex_root_checker[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, context: D.Context, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.max) raises PolyError -> ComplexRootStreamChecker:
     """Prepare a numerical complex root stream checker.
 
     Conversion to dense coefficients shares the call budget; large sparse degrees can require substantial memory.
@@ -7529,7 +7531,7 @@ def sign_on_interval[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
 
 
 
-def sign_on_interval[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, L: Copyable & Deinitable, H: Copyable & Deinitable](values: I, low: L, high: H, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Optional[Int] where _Element[I] == Tuple[P, C]:
+def sign_on_interval[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, L: Copyable & Deinitable, H: Copyable & Deinitable](values: I, low: L, high: H, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Optional[Int] where _Element[I] == Tuple[P, C]:
     """Determine the strict sign throughout a closed exact interval.
 
     Parameters:
@@ -7543,7 +7545,7 @@ def sign_on_interval[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinit
         values: Univariate integer or rational terms.
         low: The lower exact endpoint.
         high: The upper exact endpoint, possibly equal to low.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Positive or negative one on a root-free closed interval; None if a root occurs, including either endpoint. The zero polynomial returns None.
@@ -7601,7 +7603,7 @@ def resultant_certified[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: C
 
 
 
-def resultant_certified[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _exact.Result[_FieldKind[_Join[_Kind[C], _Kind[D]]], P, True, _exact._Determinant[_FieldKind[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def resultant_certified[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](a: A, b: B, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _exact.Result[_FieldKind[_Join[_Kind[C], _Kind[D]]], P, True, _exact._Determinant[_FieldKind[_Join[_Kind[C], _Kind[D]]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Compute an exact resultant with a complete determinant certificate.
 
     Integer coefficients promote to rationals. exact.check verifies the Sylvester determinant transcript. The result retains the original power shape.
@@ -7666,7 +7668,7 @@ def complex_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitabl
     return _dense.complex_roots(_dense.Array[_Kind[C]](core^, budget), budget)
 
 
-def complex_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> _roots.ComplexRoots where _Element[I] == Tuple[P, C]:
+def complex_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> _roots.ComplexRoots where _Element[I] == Tuple[P, C]:
     """Find every distinct exact complex root, with multiplicities.
 
     Results use lexicographic real-part then imaginary-part order. Nonzero
@@ -7680,7 +7682,7 @@ def complex_roots[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitabl
 
     Args:
         values: Exact sparse terms or a prepared sparse array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based root variable; all other axes must be absent.
 
     Returns:
@@ -7723,7 +7725,7 @@ def complex_roots_to[I: Iterable, S: _roots.ExactComplexRootSink, P: Copyable & 
     return _dense.complex_roots_to(_dense.Array[_Kind[C]](core^, budget), sink, budget)
 
 
-def complex_roots_to[I: Iterable, S: _roots.ExactComplexRootSink, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, mut sink: S, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _roots.ExactComplexRootReceipt where _Element[I] == Tuple[P, C]:
+def complex_roots_to[I: Iterable, S: _roots.ExactComplexRootSink, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, mut sink: S, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _roots.ExactComplexRootReceipt where _Element[I] == Tuple[P, C]:
     """Stream exact complex roots with multiplicities and a completion receipt.
 
     Parameters:
@@ -7777,7 +7779,7 @@ def complex_roots_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & D
     return _dense.complex_roots_checker(_dense.Array[_Kind[C]](core^, budget), budget)
 
 
-def complex_roots_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _roots.ExactComplexRootChecker where _Element[I] == Tuple[P, C]:
+def complex_roots_checker[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _roots.ExactComplexRootChecker where _Element[I] == Tuple[P, C]:
     """Prepare independent incremental checking of exact complex roots.
 
     Parameters:
@@ -7829,7 +7831,7 @@ def real_roots[P: Copyable & Deinitable](values: _alg.AlgebraicSpecialization[P]
     return _roots.SpecializedRoots[P, 4](values.copy(), result^, axis)
 
 
-def real_roots[P: Copyable & Deinitable](values: _alg.AlgebraicSpecialization[P], *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _roots.SpecializedRoots[P, 4]:
+def real_roots[P: Copyable & Deinitable](values: _alg.AlgebraicSpecialization[P], *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> _roots.SpecializedRoots[P, 4]:
     """Find every distinct real root of a univariate specialization.
 
     Parameters:
@@ -7896,7 +7898,7 @@ def astype[dtype: AnyType, I: Iterable, Context: Copyable & Deinitable, P: Copya
     return NumericArray[P, D](NumericSparsePoly[D].from_terms(entries^, _order[P](budget), ctx, budget), budget)
 
 
-def astype[dtype: AnyType, I: Iterable, Context: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, context: Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, _num._StoredDomain[dtype]] where _Element[I] == Tuple[P, C]:
+def astype[dtype: AnyType, I: Iterable, Context: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, context: Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, _num._StoredDomain[dtype]] where _Element[I] == Tuple[P, C]:
     """Convert every coefficient to an explicit numerical type and precision.
 
     Unlike asarray on a prepared array, this also converts within the same
@@ -7968,7 +7970,7 @@ def astype[dtype: AnyType, Context: Copyable & Deinitable, P: Copyable & Deinita
     return NumericArray[P, D](NumericSparsePoly[D].from_terms(entries^, _order[P](budget), ctx, budget), budget)
 
 
-def astype[dtype: AnyType, Context: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: Tuple[*Ts], *, context: Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, _num._StoredDomain[dtype]] where Tuple[*Ts].Ts[0] == Tuple[P, C]:
+def astype[dtype: AnyType, Context: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable, *Ts: Copyable & Deinitable](values: Tuple[*Ts], *, context: Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, _num._StoredDomain[dtype]] where Tuple[*Ts].Ts[0] == Tuple[P, C]:
     """Convert every coefficient to an explicit numerical type and precision.
 
     Unlike asarray on a prepared array, this also converts within the same
@@ -8030,7 +8032,7 @@ def leading_term[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     return p[index]
 
 
-def leading_term[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[P, _Scalar[_Kind[C]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
+def leading_term[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[P, _Scalar[_Kind[C]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
     """Return the greatest stored term under the requested monomial order.
 
     Parameters:
@@ -8092,7 +8094,7 @@ def variables[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](v
     return result^
 
 
-def variables[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Int] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
+def variables[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Int] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0):
     """Return the sorted axes occurring in stored nonzero terms.
 
     Parameters:
@@ -8149,7 +8151,7 @@ def leading_term[P: Copyable & Deinitable, D: NumericDomain](values: NumericArra
     return p[index]
 
 
-def leading_term[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.MAX, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[P, D.Scalar]:
+def leading_term[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.max, order: String = "lex", axes: List[Int] = List[Int]()) raises PolyError -> Tuple[P, D.Scalar]:
     """Return the greatest stored term under the requested monomial order.
 
     Ball coefficients may contain zero; this inspects stored support, not a
@@ -8215,7 +8217,7 @@ def variables[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P
     return result^
 
 
-def variables[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Int]:
+def variables[P: Copyable & Deinitable, D: NumericDomain](values: NumericArray[P, D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Int]:
     """Return the sorted axes occurring in stored nonzero terms.
 
     Ball coefficients may contain zero; this inspects stored support, not a
@@ -8270,7 +8272,7 @@ def sturm_sequence[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitab
     return _sturm._make(core^, budget)
 
 
-def sturm_sequence[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> _sturm.SturmPlan where _Element[I] == Tuple[P, C]:
+def sturm_sequence[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> _sturm.SturmPlan where _Element[I] == Tuple[P, C]:
     """Prepare a reusable rational Sturm chain for root and sign-variation queries.
 
     Parameters:
@@ -8292,7 +8294,7 @@ def sturm_sequence[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitab
     var budget = Budget(max_steps)
     return sturm_sequence[I, P, C](values, budget, axis=axis)
 
-comptime _NumericTermScalar[P: Movable, T: Movable] = _num.Float if T == Tuple[P, _num.Float] else _num.Complex if T == Tuple[P, _num.Complex] else _num.Ball if T == Tuple[P, _num.Ball] else _num.ComplexBall if T == Tuple[P, _num.ComplexBall] else Float64 if T == Tuple[P, Float64] else Float32 if T == Tuple[P, Float32] else Float16 if T == Tuple[P, Float16] else BFloat16 if T == Tuple[P, BFloat16] else _TermScalar[P, T]
+comptime _NumericTermScalar[P: Movable, T: AnyType] = _num.Float if T == Tuple[P, _num.Float] else _num.Complex if T == Tuple[P, _num.Complex] else _num.Ball if T == Tuple[P, _num.Ball] else _num.ComplexBall if T == Tuple[P, _num.ComplexBall] else Float64 if T == Tuple[P, Float64] else Float32 if T == Tuple[P, Float32] else Float16 if T == Tuple[P, Float16] else BFloat16 if T == Tuple[P, BFloat16] else _TermScalar[P, T]
 
 def _scalar_operation[op: Int, reverse: Bool, I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, mut budget: Budget) raises PolyError -> Array[P, _FieldKind[_Join[_Kind[C], _Kind[S]]] if op == 3 else _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     comptime k = _FieldKind[_Join[_Kind[C], _Kind[S]]] if op == 3 else _Join[_Kind[C], _Kind[S]]
@@ -8362,7 +8364,7 @@ def add[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copy
     return _scalar_operation[0, False, I, S, P, C](values, scalar, budget)
 
 
-def add[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
+def add[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     """Add a scalar constant to a polynomial.
 
     Exact domains promote together. Modular inputs must have the same
@@ -8415,7 +8417,7 @@ def add[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copy
     return _scalar_operation[0, True, I, S, P, C](values, scalar, budget)
 
 
-def add[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](scalar: S, values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
+def add[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](scalar: S, values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     """Add a scalar constant to a polynomial.
 
     Exact domains promote together. Modular inputs must have the same
@@ -8468,7 +8470,7 @@ def subtract[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C:
     return _scalar_operation[1, False, I, S, P, C](values, scalar, budget)
 
 
-def subtract[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
+def subtract[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     """Subtract a scalar constant or a polynomial in operand order.
 
     Exact domains promote together. Modular inputs must have the same
@@ -8521,7 +8523,7 @@ def subtract[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C:
     return _scalar_operation[1, True, I, S, P, C](values, scalar, budget)
 
 
-def subtract[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](scalar: S, values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
+def subtract[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](scalar: S, values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     """Subtract a scalar constant or a polynomial in operand order.
 
     Exact domains promote together. Modular inputs must have the same
@@ -8574,7 +8576,7 @@ def multiply[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C:
     return _scalar_operation[2, False, I, S, P, C](values, scalar, budget)
 
 
-def multiply[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
+def multiply[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     """Multiply every coefficient by a scalar.
 
     Exact domains promote together. Modular inputs must have the same
@@ -8627,7 +8629,7 @@ def multiply[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C:
     return _scalar_operation[2, True, I, S, P, C](values, scalar, budget)
 
 
-def multiply[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](scalar: S, values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
+def multiply[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](scalar: S, values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _Join[_Kind[C], _Kind[S]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     """Multiply every coefficient by a scalar.
 
     Exact domains promote together. Modular inputs must have the same
@@ -8680,7 +8682,7 @@ def divide[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: C
     return _scalar_operation[3, False, I, S, P, C](values, scalar, budget)
 
 
-def divide[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[P, _FieldKind[_Join[_Kind[C], _Kind[S]]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
+def divide[I: Iterable, S: Copyable & Deinitable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, scalar: S, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[P, _FieldKind[_Join[_Kind[C], _Kind[S]]]] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[S] >= 0):
     """Divide every coefficient by a nonzero scalar.
 
     Exact domains promote together; integer division returns rationals.
@@ -8733,7 +8735,7 @@ def add[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](va
     return _numeric_scalar_operation[0, False, P, D, S](values, scalar, budget, context=context)
 
 
-def add[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
+def add[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
     """Add a scalar constant to a polynomial.
 
     Use the stored numerical domain and the explicit precision context.
@@ -8786,7 +8788,7 @@ def add[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](sc
     return _numeric_scalar_operation[0, True, P, D, S](values, scalar, budget, context=context)
 
 
-def add[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](scalar: S, values: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
+def add[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](scalar: S, values: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
     """Add a scalar constant to a polynomial.
 
     Use the stored numerical domain and the explicit precision context.
@@ -8839,7 +8841,7 @@ def subtract[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitabl
     return _numeric_scalar_operation[1, False, P, D, S](values, scalar, budget, context=context)
 
 
-def subtract[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
+def subtract[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
     """Subtract a scalar constant or a polynomial in operand order.
 
     Use the stored numerical domain and the explicit precision context.
@@ -8892,7 +8894,7 @@ def subtract[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitabl
     return _numeric_scalar_operation[1, True, P, D, S](values, scalar, budget, context=context)
 
 
-def subtract[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](scalar: S, values: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
+def subtract[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](scalar: S, values: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
     """Subtract a scalar constant or a polynomial in operand order.
 
     Use the stored numerical domain and the explicit precision context.
@@ -8945,7 +8947,7 @@ def multiply[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitabl
     return _numeric_scalar_operation[2, False, P, D, S](values, scalar, budget, context=context)
 
 
-def multiply[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
+def multiply[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
     """Multiply every coefficient by a scalar.
 
     Use the stored numerical domain and the explicit precision context.
@@ -8998,7 +9000,7 @@ def multiply[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitabl
     return _numeric_scalar_operation[2, True, P, D, S](values, scalar, budget, context=context)
 
 
-def multiply[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](scalar: S, values: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
+def multiply[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](scalar: S, values: NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
     """Multiply every coefficient by a scalar.
 
     Use the stored numerical domain and the explicit precision context.
@@ -9051,7 +9053,7 @@ def divide[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable]
     return _numeric_scalar_operation[3, False, P, D, S](values, scalar, budget, context=context)
 
 
-def divide[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
+def divide[P: Copyable & Deinitable, D: NumericDomain, S: Copyable & Deinitable](values: NumericArray[P, D], scalar: S, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericArray[P, D] where (_Kind[S] >= 0 or _num._IsNumeric[S]):
     """Divide every coefficient by a nonzero scalar.
 
     Scale only stored terms under the explicit context. A ball divisor
@@ -9109,7 +9111,7 @@ def to_kernel_bytes[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinita
     return _kernel_encode(core, budget)
 
 
-def to_kernel_bytes[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> List[UInt8] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[C] <= 1):
+def to_kernel_bytes[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> List[UInt8] where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[C] <= 1):
     """Encode integer or rational coefficients as a canonical kernel literal.
 
     Zero and one use separate kernel atoms and cannot be encoded here.
@@ -9161,7 +9163,7 @@ def from_kernel_bytes[*, ndim: Int = 1](data: Span[UInt8, _], mut budget: Budget
     return from_core[QQ, ndim=ndim](core, budget, variables=variables)
 
 
-def from_kernel_bytes[*, ndim: Int = 1](data: Span[UInt8, _], *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> Array[_Shape[ndim], 1]:
+def from_kernel_bytes[*, ndim: Int = 1](data: Span[UInt8, _], *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> Array[_Shape[ndim], 1]:
     """Decode and validate a kernel literal into rational coefficient storage.
 
     Malformed or noncanonical bytes are rejected, never silently repaired.
@@ -9214,7 +9216,7 @@ def format[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](valu
     return _display._format(p._core[], _width[P](), variables, budget)
 
 
-def format[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX, variables: List[String] = List[String]()) raises PolyError -> String where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[C] <= 3):
+def format[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max, variables: List[String] = List[String]()) raises PolyError -> String where (_Element[I] == Tuple[P, C] and _Kind[C] >= 0 and _Kind[C] <= 3):
     """Display an exact polynomial with readable variable names.
 
     Supports ZZ, QQ, QQi, and prime fields. Coefficients remain exact;

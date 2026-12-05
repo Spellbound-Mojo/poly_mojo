@@ -203,7 +203,7 @@ struct _Crt(Movable):
             var carry = UInt128(0)
             for l in range(len(self.product)):
                 var x = UInt128(self.product[l]) * UInt128(prime) + carry
-                self.product[l] = UInt64(x & UInt128(UInt64.MAX))
+                self.product[l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
             if carry:
                 self.product.append(UInt64(carry))
@@ -223,7 +223,7 @@ struct _Crt(Movable):
             var carry = UInt128(0)
             for l in range(self.limbs):
                 var x = (UInt128(cofactor[l]) if l < len(cofactor) else UInt128(0)) * UInt128(c) + carry
-                self.basis[i * self.limbs + l] = UInt64(x & UInt128(UInt64.MAX))
+                self.basis[i * self.limbs + l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
             self.weights.append(Float64(c) / Float64(prime))
 

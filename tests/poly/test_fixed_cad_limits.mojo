@@ -25,7 +25,7 @@ def main() raises:
         exercise(mode, budget)
         budget = Budget()
         exercise(mode, budget)
-        var used = UInt64.MAX - budget.remaining()
+        var used = UInt64.max - budget.remaining()
         budget = Budget(used)
         exercise(mode, budget)
         assert_equal(budget.remaining(), UInt64(0))
@@ -39,7 +39,7 @@ def main() raises:
     var result = cad.decompose([[(0, -1), (1, 1)]], fixed=[(0, 1)])
     var budget = Budget()
     assert_true(cad.check(result, budget))
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     assert_true(cad.check(result, max_steps=used))
     var rejected = False
     try:

@@ -78,7 +78,7 @@ struct Monomial(Copyable, Movable, Equatable, Hashable, Writable):
         var result = UInt64(0)
         for pair in self.pairs:
             budget.charge(1)
-            if UInt64.MAX - result < UInt64(pair[1]):
+            if UInt64.max - result < UInt64(pair[1]):
                 raise PolyError(PolyErrorKind.CAPACITY, "total degree overflow")
             result += UInt64(pair[1])
         return result
@@ -158,7 +158,7 @@ struct Monomial(Copyable, Movable, Equatable, Hashable, Writable):
                 var b = other.pairs[j][1]
                 var e = max(a, b)
                 if not maximum:
-                    if UInt32.MAX - a < b:
+                    if UInt32.max - a < b:
                         raise PolyError(PolyErrorKind.CAPACITY, "monomial exponent overflow")
                     e = a + b
                 result.pairs.append((self.pairs[i][0], e))
