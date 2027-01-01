@@ -37,7 +37,6 @@ def main() raises:
         bad = e.kind == PolyErrorKind.DOMAIN
     assert_true(bad)
     # The exact value 1 can have a nonminimal irrational-style root witness.
-    var budget = Budget()
     var witness = a.witness().copy()
     witness.polynomial = dense.to_core([Rational(-1), Rational(1), Rational(-1), Rational(1)])
     witness.low = QQ(Rational(0))

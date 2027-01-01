@@ -2227,49 +2227,58 @@ struct _Basis(Movable):
     """The bit length of Q."""
 
     def __init__(out self, primes: List[UInt64], k: Int, mut budget: Budget) raises PolyError:
-        self.product = [UInt64(1)]
+        # Finish the fallible work before transferring the buffers to self.
+        var product: List[UInt64] = [UInt64(1)]
         for i in range(k):
-            budget.charge(UInt64(len(self.product)))
+            budget.charge(UInt64(len(product)))
             var carry = UInt128(0)
-            for l in range(len(self.product)):
-                var x = UInt128(self.product[l]) * UInt128(primes[i]) + carry
-                self.product[l] = UInt64(x & UInt128(UInt64.max))
+            for l in range(len(product)):
+                var x = UInt128(product[l]) * UInt128(primes[i]) + carry
+                product[l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
             if carry:
-                self.product.append(UInt64(carry))
-        self.limbs = len(self.product)
-        self.bits = _bits(self.product)
-        _allocation[UInt64](_product(k, self.limbs), budget)
-        self.basis = List[UInt64](length=k * self.limbs, fill=0)
-        self.weights = List[Float64](capacity=k)
+                product.append(UInt64(carry))
+        var limbs = len(product)
+        var bits = _bits(product)
+        _allocation[UInt64](_product(k, limbs), budget)
+        var basis = List[UInt64](length=k * limbs, fill=0)
+        var weights = List[Float64](capacity=k)
         for i in range(k):
             var prime = primes[i]
-            budget.charge(UInt64(3 * self.limbs))
-            var cofactor = self.product.copy()
+            budget.charge(UInt64(3 * limbs))
+            var cofactor = product.copy()
             _divide(cofactor, prime)
             var c = _power(_remainder(cofactor, prime), prime - 2, prime)
             var carry = UInt128(0)
-            for l in range(self.limbs):
+            for l in range(limbs):
                 var x = (UInt128(cofactor[l]) if l < len(cofactor) else UInt128(0)) * UInt128(c) + carry
-                self.basis[i * self.limbs + l] = UInt64(x & UInt128(UInt64.max))
+                basis[i * limbs + l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
-            self.weights.append(Float64(c) / Float64(prime))
-        _allocation[UInt64](_product(2 * k, self.limbs), budget)
-        self.digits = List[UInt64](capacity=2 * k * self.limbs)
-        for limb in self.basis:
-            self.digits.append(limb & 0xFFFFFFFF)
-            self.digits.append(limb >> 32)
-        self.qdigits = List[UInt64](capacity=2 * self.limbs + 2)
-        for limb in self.product:
-            self.qdigits.append(limb & 0xFFFFFFFF)
-            self.qdigits.append(limb >> 32)
-        self.qdigits.append(0)
-        self.qdigits.append(0)
-        var bytes = List[UInt8](length=8 * self.limbs, fill=0)
-        for l in range(self.limbs):
+            weights.append(Float64(c) / Float64(prime))
+        _allocation[UInt64](_product(2 * k, limbs), budget)
+        var digits = List[UInt64](capacity=2 * k * limbs)
+        for limb in basis:
+            digits.append(limb & 0xFFFFFFFF)
+            digits.append(limb >> 32)
+        var qdigits = List[UInt64](capacity=2 * limbs + 2)
+        for limb in product:
+            qdigits.append(limb & 0xFFFFFFFF)
+            qdigits.append(limb >> 32)
+        qdigits.append(0)
+        qdigits.append(0)
+        var bytes = List[UInt8](length=8 * limbs, fill=0)
+        for l in range(limbs):
             comptime for shift in range(8):
-                bytes[8 * l + shift] = UInt8((self.product[l] >> UInt64(8 * shift)) & 0xFF)
-        self.modulus = Integer.from_bytes(bytes)
+                bytes[8 * l + shift] = UInt8((product[l] >> UInt64(8 * shift)) & 0xFF)
+        var modulus = Integer.from_bytes(bytes)
+        self.product = product^
+        self.limbs = limbs
+        self.basis = basis^
+        self.weights = weights^
+        self.bits = bits
+        self.digits = digits^
+        self.qdigits = qdigits^
+        self.modulus = modulus^
 
     def value(self, residues: List[UInt64], mut work: List[UInt64], mut budget: Budget) raises PolyError:
         """Set work (limbs + 2 limbs) to the number below Q with the given residues."""

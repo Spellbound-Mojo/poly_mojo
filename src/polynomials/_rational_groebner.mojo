@@ -196,36 +196,41 @@ struct _Crt(Movable):
     def __init__(out self, primes: List[UInt64], start: Int, end: Int, scale: Integer, mut budget: Budget) raises PolyError:
         """The basis for primes[start:end]."""
         var b = end - start
-        self.product = [UInt64(1)]
+        # Finish the fallible work before transferring the buffers to self.
+        var product: List[UInt64] = [UInt64(1)]
         for i in range(start, end):
             var prime = primes[i]
-            budget.charge(UInt64(len(self.product)))
+            budget.charge(UInt64(len(product)))
             var carry = UInt128(0)
-            for l in range(len(self.product)):
-                var x = UInt128(self.product[l]) * UInt128(prime) + carry
-                self.product[l] = UInt64(x & UInt128(UInt64.max))
+            for l in range(len(product)):
+                var x = UInt128(product[l]) * UInt128(prime) + carry
+                product[l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
             if carry:
-                self.product.append(UInt64(carry))
-        self.limbs = len(self.product)
-        _allocation[UInt64](_product(b, self.limbs) + self.limbs + 2, budget)
-        self.basis = List[UInt64](length=b * self.limbs, fill=0)
-        self.weights = List[Float64](capacity=b)
+                product.append(UInt64(carry))
+        var limbs = len(product)
+        _allocation[UInt64](_product(b, limbs) + limbs + 2, budget)
+        var basis = List[UInt64](length=b * limbs, fill=0)
+        var weights = List[Float64](capacity=b)
         var scaled = List[UInt64]()
         _magnitude(scale, scaled)
         for i in range(b):
             var prime = primes[start + i]
-            budget.charge(UInt64(3 * self.limbs + len(scaled)))
-            var cofactor = self.product.copy()
+            budget.charge(UInt64(3 * limbs + len(scaled)))
+            var cofactor = product.copy()
             _divide(cofactor, prime)
             var c = ModInt(_remainder(cofactor, prime), Modulus(_prime_value=prime)).inverse(budget).value
             c = UInt64((UInt128(c) * UInt128(_remainder(scaled, prime))) % UInt128(prime))
             var carry = UInt128(0)
-            for l in range(self.limbs):
+            for l in range(limbs):
                 var x = (UInt128(cofactor[l]) if l < len(cofactor) else UInt128(0)) * UInt128(c) + carry
-                self.basis[i * self.limbs + l] = UInt64(x & UInt128(UInt64.max))
+                basis[i * limbs + l] = UInt64(x & UInt128(UInt64.max))
                 carry = x >> 64
-            self.weights.append(Float64(c) / Float64(prime))
+            weights.append(Float64(c) / Float64(prime))
+        self.product = product^
+        self.limbs = limbs
+        self.basis = basis^
+        self.weights = weights^
 
     def value_into(self, residues: Pointer[mut=False, UInt32, _], target: Pointer[mut=True, UInt64, _]) -> Float64:
         """Write the value for the residues, `limbs` limbs, to target, which has two limbs more; return it divided by Q, approximately."""

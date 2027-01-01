@@ -32,7 +32,7 @@
       "stdout": "Value at 3: 64\nDerivative at 3: 48\n"
     },
     "docs/examples/tutorial_steps.mojo": {
-      "stdout": "Steps for (1+x)^100: 329732\nStopped by max_steps=10000: True\nFinished within max_steps=1000000, degree 100\n"
+      "stdout": "Steps for (1+x)^100: 24848\nStopped by max_steps=10000: True\nFinished within max_steps=1000000, degree 100\n"
     },
     "docs/examples/tutorial_division.mojo": {
       "stdout": "Quotient is x + 1: True\nRemainder: 2\n"

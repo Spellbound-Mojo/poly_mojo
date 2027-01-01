@@ -152,7 +152,7 @@ python3 scripts/check_package.py
 
 The local `--force` replaces an earlier candidate with the same version.
 The check installs into a temporary project, compares each shipped source
-file with the checkout, and runs three tutorials without include paths.
+file with the checkout, and runs four tutorials without include paths.
 Use `python3 scripts/check_package.py --forge` to check a published release.
 
 Run the manual CI workflow before tagging. A matching `v*` tag triggers

@@ -44,7 +44,7 @@ the budget it used:
 
 <!-- example: docs/examples/tutorial_steps.mojo -->
 
-Computing $(1+x)^{100}$ takes 329,732 steps, so a limit of 10,000 stops it and
+Computing $(1+x)^{100}$ takes 24,848 steps, so a limit of 10,000 stops it and
 a limit of 1,000,000 lets it finish.
 
 Steps do not convert to time. On one laptop core, different operations ran at

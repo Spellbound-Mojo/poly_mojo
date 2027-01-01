@@ -75,6 +75,11 @@ def main():
         )
         subprocess.run(["pixi", "run", "--locked", "mojo", "run", "--Werror", "check.mojo"],
                        cwd=project, env=env, check=True)
+        # The rational basis constructors need coverage without optimization.
+        example = "tutorial_groebner.mojo"
+        shutil.copy2(ROOT / "docs/examples" / example, project)
+        subprocess.run(["pixi", "run", "--locked", "mojo", "run", "--Werror", "-O0", example],
+                       cwd=project, env=env, check=True)
 
 
 if __name__ == "__main__":
