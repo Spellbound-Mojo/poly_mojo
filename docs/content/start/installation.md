@@ -21,6 +21,9 @@ pixi add "poly_mojo==1.0.3"
 ```
 
 Import either module directly. The installed package needs no `-I` flags.
+If your system lacks a C compiler for linking standalone executables, run
+`pixi add c-compiler` in the project. The development checkout already
+includes a compiler in its locked environment.
 
 ## Run a first example
 

@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from build_state import prepared_build
-from test_executable import prepare, CompilationFailed
+from test_executable import prepare, CompilationFailed, shard_slice
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -166,6 +166,7 @@ def main():
     parser.add_argument('--compiler-threads', type=int, default=2, help='Threads in the single compiler process (default: 2)')
     parser.add_argument('--compile-timeout', type=float, help='Optional timeout per suite compilation')
     parser.add_argument('--only', help='Check case names containing this substring')
+    parser.add_argument('--shard', type=int, nargs=2, metavar=('INDEX', 'COUNT'), default=(1, 1))
     args = parser.parse_args()
     with prepared_build(args.build) as snapshot:
         records, executables = check(args, snapshot, parser)
@@ -181,7 +182,8 @@ def check(args, snapshot, parser):
     folder.mkdir(parents=True, exist_ok=True)
     selected = {name: (ROOT / 'docs/examples/array_api.mojo' if name == 'example.mojo'
                        else ROOT / 'tests/poly' / name)
-                for name in EXPECTED if not args.only or args.only in name}
+                for name in sorted(EXPECTED)[shard_slice(args.shard)]
+                if not args.only or args.only in name}
     if not selected:
         parser.error('No runtime cases match --only; use check_rejections.py for rejection checks')
     print(f'Using library build {snapshot.identity}: {snapshot.path}', flush=True)

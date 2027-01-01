@@ -33,6 +33,14 @@ docs-test = { cmd = "python scripts/verify_docs_examples.py", description = "Run
 mojo = "==1.3.0"
 apn_mojo = "==1.0.3"
 python = ">=3.11"
+c-compiler = "*"
+
+# The Mojo runtime uses glibc symbols introduced in 2.34.
+[target.linux-64.dependencies]
+sysroot_linux-64 = ">=2.34"
+
+[target.linux-aarch64.dependencies]
+sysroot_linux-aarch64 = ">=2.34"
 
 [feature.docs.dependencies]
 python = "3.14.*"

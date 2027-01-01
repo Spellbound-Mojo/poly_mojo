@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_state import prepared_build
 from packages import ROOT
-from test_executable import prepare, CompilationFailed, source_inputs
+from test_executable import prepare, CompilationFailed, source_inputs, shard_slice
 
 VARIANTS = {}
 
@@ -91,6 +91,7 @@ def main():
     scope.add_argument('--library-only', action='store_true', help='Exclude the optional kernel suite in tests/kernel/')
     scope.add_argument('--kernel-only', action='store_true', help='Compile only the optional kernel suite')
     parser.add_argument('--batches', type=int, default=4, help='Sequential builds per compiler configuration (default: 4)')
+    parser.add_argument('--shard', type=int, nargs=2, metavar=('INDEX', 'COUNT'), default=(1, 1))
     parser.add_argument('--jobs', type=int, default=min(4, os.cpu_count() or 1), help='Test processes run at once within the current batch')
     parser.add_argument('--timeout', type=float, default=1800, help='Runtime timeout per test, in seconds (the Gröbner corpus takes about 10 minutes at O0)')
     parser.add_argument('--optimization', type=int, choices=(0, 1, 2, 3), default=0, help='Runtime suite optimization level (default: 0)')
@@ -103,6 +104,7 @@ def main():
     inventory = [j for j in jobs(args.variant)
                  if not (args.library_only and j[1].is_relative_to(ROOT / 'tests/kernel'))
                  and not (args.kernel_only and not j[1].is_relative_to(ROOT / 'tests/kernel'))]
+    inventory = inventory[shard_slice(args.shard)]
     selected = [j for j in inventory if args.pattern is None or args.pattern in j[0]]
     if not selected:
         parser.error('No runtime tests match; use check_rejections.py for compiler-rejection cases')

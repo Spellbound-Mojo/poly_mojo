@@ -221,6 +221,17 @@ class TestSelectionTests(unittest.TestCase):
 
 
 class BatchTests(unittest.TestCase):
+    def test_shards_cover_each_program_exactly_once(self):
+        for names, count in [(suite.jobs(), 8), (sorted(check_array_api.EXPECTED), 3),
+                             (sorted(verify_docs_examples.data('examples.json')['examples']), 4)]:
+            parts = [names[test_executable.shard_slice((i, count))] for i in range(1, count + 1)]
+            self.assertTrue(all(parts))
+            self.assertCountEqual([name for part in parts for name in part], names)
+            self.assertEqual(names[test_executable.shard_slice((1, 1))], names)
+        for bad in [(0, 1), (2, 1), (1, 0)]:
+            with self.assertRaises(ValueError):
+                test_executable.shard_slice(bad)
+
     def test_balanced_batches_cover_each_configuration_once(self):
         fixtures = [(str(i), ROOT / f'tests/test_{i}.mojo', None, ()) for i in range(9)]
         fixtures += [(str(i) + ' variant', path, None, ('-D', 'VARIANT=1'))

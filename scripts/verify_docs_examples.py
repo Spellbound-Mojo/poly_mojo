@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from build_state import prepared_build
-from test_executable import prepare, CompilationFailed
+from test_executable import prepare, CompilationFailed, shard_slice
 from docs_contract import ROOT, data
 
 
@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--output', required=True, help='A fresh report directory')
     parser.add_argument('--build', default='build', help='Prepared library directory')
     parser.add_argument('--only', help='Run only programs whose path contains this text')
+    parser.add_argument('--shard', type=int, nargs=2, metavar=('INDEX', 'COUNT'), default=(1, 1))
     parser.add_argument('--compiler-threads', type=int, default=2, help='Threads in the single compiler process (default: 2)')
     parser.add_argument('--compile-timeout', type=float, help='Optional timeout per suite compilation')
     parser.add_argument('--jobs', type=int, default=2, help='Concurrent example processes')
@@ -34,7 +35,8 @@ def main():
 
 def check(args, snapshot, parser):
     declared = data('examples.json')['examples']
-    selected = {p: s for p, s in declared.items() if not args.only or args.only in p}
+    selected = {p: declared[p] for p in sorted(declared)[shard_slice(args.shard)]
+                if not args.only or args.only in p}
     if not selected:
         parser.error('No documentation programs match --only')
     folder = Path(args.output).resolve()

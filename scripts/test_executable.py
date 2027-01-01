@@ -12,6 +12,14 @@ import time
 from build_state import digest
 
 
+def shard_slice(shard):
+    """Split a stable program inventory across independent compiler jobs."""
+    index, count = shard
+    if not 1 <= index <= count:
+        raise ValueError('--shard requires 1 <= INDEX <= COUNT')
+    return slice(index - 1, None, count)
+
+
 def run(command, root, timeout=None):
     started = time.monotonic()
     try:

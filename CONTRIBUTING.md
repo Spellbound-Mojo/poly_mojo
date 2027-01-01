@@ -104,6 +104,12 @@ Omit `--only` to run a complete matrix. Use a fresh documentation report
 directory. Each report identifies the library build, package hashes, executable
 fingerprint, and whether the executable was reused. The main suite prints
 completed results immediately and saves them after each test; an interrupted report has `complete: false` and no aggregate pass result.
+
+To limit peak memory on smaller runners, `test-library`, `test-api`, and
+`docs-test` accept `--shard INDEX COUNT`. Run every index from 1 through
+`COUNT` to cover the suite, using separate output directories. CI divides
+the library into eight groups and documentation examples into four.
+Each group runs both optimization levels for the examples.
 Runtime reports live in `.cache/tests/library.json` for the named task and
 `report.json` for direct script invocations. Rejection
 results live in `.cache/tests/rejections.json`. A combined compilation failure

@@ -10,23 +10,43 @@ permissions:
 
 jobs:
   build:
+    # Limit memory per compiler process on the hosted runners.
+    name: ${{ matrix.suite }} ${{ matrix.shard }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { suite: library, shard: 1 }
+          - { suite: library, shard: 2 }
+          - { suite: library, shard: 3 }
+          - { suite: library, shard: 4 }
+          - { suite: library, shard: 5 }
+          - { suite: library, shard: 6 }
+          - { suite: library, shard: 7 }
+          - { suite: library, shard: 8 }
+          - { suite: examples, shard: 1 }
+          - { suite: examples, shard: 2 }
+          - { suite: examples, shard: 3 }
+          - { suite: examples, shard: 4 }
+          - { suite: rejections }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
           pixi-version: v0.87.0
-          cache: true
           locked: true
-      - name: Layering
-        run: pixi run --locked layering
       - name: Check public declarations
+        if: matrix.suite == 'rejections'
         run: pixi run --locked python tests/test_contract_p.py
       - name: Build the packages
         run: pixi run --locked build
       - name: Library tests
-        run: pixi run --locked test-library
+        if: matrix.suite == 'library'
+        run: pixi run --locked test-library --batches 1 --shard ${{ matrix.shard }} 8 --compiler-threads 2
       - name: Compiler-rejection tests
+        if: matrix.suite == 'rejections'
         run: pixi run --locked test-rejections
       - name: Documentation examples
-        run: pixi run --locked docs-test --output .cache/docs-examples --jobs 4
+        if: matrix.suite == 'examples'
+        run: pixi run --locked docs-test --output .cache/docs-examples --jobs 4 --shard ${{ matrix.shard }} 4

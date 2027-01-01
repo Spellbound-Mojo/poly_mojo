@@ -524,7 +524,7 @@ def routed_series(mut check: Checker) raises:
     for n in [1535, 1536, 1537, 3071, 3073]:
         var a = List[ModInt]()
         var x = UInt64(n)
-        for k in range(n):
+        for _ in range(n):
             x = x * 6364136223846793005 + 1442695040888963407
             a.append(ModInt(x >> 3, ring))
         var unit = a.copy()
