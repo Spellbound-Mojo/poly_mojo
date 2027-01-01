@@ -108,7 +108,7 @@ completed results immediately and saves them after each test; an interrupted rep
 To limit peak memory on smaller runners, `test-library`, `test-api`, and
 `docs-test` accept `--shard INDEX COUNT`. Run every index from 1 through
 `COUNT` to cover the suite, using separate output directories. CI divides
-the library into eight groups and documentation examples into four.
+the library into eight groups of two sequential batches and documentation examples into four.
 Each group runs both optimization levels for the examples.
 Runtime reports live in `.cache/tests/library.json` for the named task and
 `report.json` for direct script invocations. Rejection

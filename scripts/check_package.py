@@ -44,11 +44,19 @@ def main():
         env.pop(name, None)
     with tempfile.TemporaryDirectory(prefix="poly-mojo-check-") as tmp:
         project = Path(tmp)
+        toolchain = ""
+        if not shutil.which("cc"):
+            toolchain = 'c-compiler = "*"\n'
+            for platform, target in manifest["target"].items():
+                toolchain += f'\n[target.{platform}.dependencies]\n'
+                for name, version_spec in target["dependencies"].items():
+                    if name.startswith("sysroot_"):
+                        toolchain += f'{name} = "{version_spec}"\n'
         (project / "pixi.toml").write_text(
             f'[workspace]\nname = "verify-poly"\nchannels = {json.dumps(channels)}\n'
             f'platforms = {json.dumps(workspace["platforms"])}\n\n[dependencies]\n'
             f'mojo = "{manifest["dependencies"]["mojo"]}"\npoly_mojo = "=={version}"\n'
-            + ('c-compiler = "*"\n' if not shutil.which("cc") else "")
+            + toolchain
         )
         install(project, env, args.forge)
         installed = json.loads(subprocess.check_output(
@@ -80,7 +88,7 @@ def main():
         example = "tutorial_groebner.mojo"
         shutil.copy2(ROOT / "docs/examples" / example, project)
         subprocess.run(["pixi", "run", "--locked", "mojo", "build", "--Werror",
-                        "-O0", "-g1", example, "-o", "check_groebner"],
+                        "-O0", "-g1", "--num-threads", "2", example, "-o", "check_groebner"],
                        cwd=project, env=env, check=True)
         subprocess.run(["pixi", "run", "--locked", "./check_groebner"],
                        cwd=project, env=env, check=True)

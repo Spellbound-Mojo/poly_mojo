@@ -22,8 +22,17 @@ pixi add "poly_mojo==1.0.3"
 
 Import either module directly. The installed package needs no `-I` flags.
 If your system lacks a C compiler for linking standalone executables, run
-`pixi add c-compiler` in the project. The development checkout already
-includes a compiler in its locked environment.
+`pixi add c-compiler` in the project. With the conda-forge compiler on
+Linux, also select a sysroot that provides glibc 2.34 or newer. Use the
+command for your architecture.
+
+```sh
+pixi add --platform linux-64 "sysroot_linux-64>=2.34"
+pixi add --platform linux-aarch64 "sysroot_linux-aarch64>=2.34"
+```
+
+The development checkout includes the compiler and matching Linux sysroots
+in its locked environment.
 
 ## Run a first example
 

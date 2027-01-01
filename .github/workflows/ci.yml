@@ -43,7 +43,7 @@ jobs:
         run: pixi run --locked build
       - name: Library tests
         if: matrix.suite == 'library'
-        run: pixi run --locked test-library --batches 1 --shard ${{ matrix.shard }} 8 --compiler-threads 2
+        run: pixi run --locked test-library --batches 2 --shard ${{ matrix.shard }} 8 --compiler-threads 2
       - name: Compiler-rejection tests
         if: matrix.suite == 'rejections'
         run: pixi run --locked test-rejections
