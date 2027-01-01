@@ -1,4 +1,4 @@
-# expect: cannot call function that may raise 'Error' in context that supports an error type of 'PolyError'
+# expect: cannot implicitly convert 'Error' value to 'PolyError'
 """An apn_mojo error cannot escape a typed polynomial boundary."""
 from apn_mojo import Rational
 from polynomials import PolyError
