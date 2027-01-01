@@ -21,7 +21,7 @@ def main() raises:
     assert_equal(len(cad.cells(aa)), 3)
     # Old evidence is retained, checked, and written with the new explicit tag.
     var migrated = io.dumps(quadratic)
-    assert_true(migrated.find("CHECKED-3:") >= 0)
+    assert_true("CHECKED-3:" in migrated)
     var again = io.loads[type_of(quadratic)](migrated)
     assert_equal(io.dumps(again), migrated)
     var current = cad.decompose([[(0, -2), (2, 1)]])

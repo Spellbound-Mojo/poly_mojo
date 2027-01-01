@@ -57,7 +57,7 @@ def main() raises:
     var bc = BallContext(precision=80)
     var meter = Budget()
     workflow(ctx, bc, meter)
-    var cost = UInt64.MAX - meter.remaining()
+    var cost = UInt64.max - meter.remaining()
     var exact = Budget(cost)
     workflow(ctx, bc, exact)
     assert_equal(exact.remaining(), UInt64(0))

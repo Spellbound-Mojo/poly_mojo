@@ -52,7 +52,7 @@ def main() raises:
         assert_true(rejected)
     var work = Budget()
     _ = sparse.specialize(source, assignments, work)
-    var spent = UInt64.MAX - work.remaining()
+    var spent = UInt64.max - work.remaining()
     var exact = Budget(spent)
     _ = sparse.specialize(source, assignments, exact)
     assert_equal(exact.remaining(), UInt64(0))

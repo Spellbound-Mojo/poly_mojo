@@ -250,7 +250,7 @@ struct _Tables(Movable):
         self.inverse_quotients.unsafe_get(half) = self.forward_quotients.unsafe_get(half)
         for j in range(1, half):
             self.inverse.unsafe_get(half + j) = q - self.forward.unsafe_get(n - j)
-            self.inverse_quotients.unsafe_get(half + j) = UInt64.MAX - self.forward_quotients.unsafe_get(n - j)
+            self.inverse_quotients.unsafe_get(half + j) = UInt64.max - self.forward_quotients.unsafe_get(n - j)
         var m = half // 2
         var stride = 2
         while m >= 1:
@@ -840,7 +840,7 @@ def _integer_128(x: UInt128, negative: Bool, mut bytes: List[UInt8]) -> Integer:
     var lo = UInt64(x)
     var hi = UInt64(x >> 64)
     if hi == 0:
-        if lo <= UInt64(Int64.MAX):
+        if lo <= UInt64(Int64.max):
             return Integer(-Int64(lo) if negative else Int64(lo))
         if not negative:
             return Integer(lo)
@@ -854,12 +854,12 @@ def _integer(limbs: List[UInt64], used: Int, negative: Bool, mut bytes: List[UIn
     """The integer with magnitude limbs[0 ..< used] and the given sign, copied straight from the limbs' words (`bytes` is unused)."""
     if used == 1:
         var m = limbs[0]
-        if m <= UInt64(Int64.MAX):
+        if m <= UInt64(Int64.max):
             return Integer(-Int64(m) if negative else Int64(m))
         if not negative:
             return Integer(m)
     # Little-endian 64-bit limbs are the integer's 32-bit words in order.
-    var words = Span[UInt32, origin_of(limbs)](unsafe_ptr=limbs.unsafe_ptr().unsafe_bitcast[UInt32](), length=2 * used)
+    var words = Span(unsafe_ptr=limbs.unsafe_ptr().unsafe_bitcast[UInt32](), length=2 * used)
     try:
         return Integer._from_span(words, negative)
     except:

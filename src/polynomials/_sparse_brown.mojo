@@ -640,7 +640,7 @@ def _sparse_brown(a: _Terms, b: _Terms, y: Int, layout: _Layout, field: _Field, 
     var polys = List[List[UInt64]]()
     _charge_size(_product(need, need), budget)
     while True:
-        var next_key = UInt64.MAX
+        var next_key = UInt64.max
         var found = False
         for j in range(need):
             if cursor[j] < len(images[j].keys):

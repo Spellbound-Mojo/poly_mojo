@@ -19,7 +19,7 @@ def main() raises:
     # Revision 11: counts carry Descartes evidence under the CHECKED-2 tag, and
     # a revision-10 archive of the same count, with Sturm evidence, fails cleanly.
     var text = io.dumps(dense.count_roots([-2, 0, 1], -2, 2))
-    assert_true(text.find("\nCHECKED-2:poly.roots.RootCount:") >= 0)
+    assert_true("\nCHECKED-2:poly.roots.RootCount:" in text)
     var sturm_era = "POLYNOMIALS-VALUE 1\nCHECKED-1:poly.roots.RootCount:axes=-1\n0\n3\n-2\n0\n1\n3\n0\n3\n-2\n0\n1\n0\n2\n0\n2\n0\n1\n2\n2\n0\n2\n0\n1/2\n0\n2\n0\n1\n-2\n2\nInt\n2\n"
     var kind = PolyErrorKind.LIMIT
     try:

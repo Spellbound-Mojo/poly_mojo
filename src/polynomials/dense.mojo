@@ -539,7 +539,7 @@ struct DensePoly[C: CoefficientRing](Copyable, Movable, Equatable, Writable):
             PolyError: DOMAIN for an unknown variable, CAPACITY for exponent overflow, LIMIT on exhaustion.
         """
         # Widen both operands explicitly before checking sparse exponent capacity.
-        if UInt64(max(0, self.degree())) > UInt64(UInt32.MAX):
+        if UInt64(max(0, self.degree())) > UInt64(UInt32.max):
             raise PolyError(PolyErrorKind.CAPACITY, "dense degree exceeds sparse exponent width")
         var result = SparsePoly[Self.C].zero(order, self.ring, budget)
         if self.degree() > 0:

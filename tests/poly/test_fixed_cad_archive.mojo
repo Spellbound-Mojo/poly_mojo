@@ -62,7 +62,7 @@ def main() raises:
     var text = io.dumps(result)
     var budget = Budget()
     _ = io.load[type_of(result)](Source(text.copy(), 0), budget)
-    var spent = UInt64.MAX - budget.remaining()
+    var spent = UInt64.max - budget.remaining()
     var exact_budget = Budget(spent)
     _ = io.load[type_of(result)](Source(text.copy(), 0), exact_budget)
     assert_equal(exact_budget.remaining(), UInt64(0))

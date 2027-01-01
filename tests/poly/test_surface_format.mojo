@@ -29,7 +29,7 @@ def main() raises:
         assert_true(rejected)
     var meter = Budget()
     _ = dense.format(p, meter)
-    var used = UInt64.MAX - meter.remaining()
+    var used = UInt64.max - meter.remaining()
     var exact = Budget(used)
     _ = dense.format(p, exact)
     assert_equal(exact.remaining(), UInt64(0))

@@ -67,7 +67,7 @@ def main() raises:
     assert_true(rational.check(rational.partial_fractions(r)))
     var work = Budget()
     workflow(s, b, r, work)
-    var cost = UInt64.MAX - work.remaining()
+    var cost = UInt64.max - work.remaining()
     var exact = Budget(cost)
     workflow(s, b, r, exact)
     assert_equal(exact.remaining(), UInt64(0))
@@ -144,7 +144,7 @@ def main() raises:
         assert_true(failed, String("scenario ", scenario))
     failed = False
     try:
-        _ = series.coefficients(series.asarray([1], order=Int.MAX), max_steps=10)
+        _ = series.coefficients(series.asarray([1], order=Int.max), max_steps=10)
     except e:
         failed = e.kind == PolyErrorKind.CAPACITY or e.kind == PolyErrorKind.LIMIT
     assert_true(failed)

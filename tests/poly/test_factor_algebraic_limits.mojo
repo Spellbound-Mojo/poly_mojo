@@ -20,7 +20,7 @@ def main() raises:
     _ = dense.factor(p)
     var measured = Budget()
     _ = dense.factor(p, measured)
-    var used = UInt64.MAX - measured.remaining()
+    var used = UInt64.max - measured.remaining()
     var exact_budget = Budget(used)
     _ = dense.factor(p, exact_budget)
     assert_equal(exact_budget.remaining(), UInt64(0))
@@ -33,7 +33,7 @@ def main() raises:
     assert_true(limited)
     measured = Budget()
     var retained = dense.factor_checked(p, measured)
-    used = UInt64.MAX - measured.remaining()
+    used = UInt64.max - measured.remaining()
     limited = False
     try:
         _ = dense.factor_checked(p, max_steps=used - 1)
@@ -43,7 +43,7 @@ def main() raises:
     assert_true(exact.check(retained))
     measured = Budget()
     assert_true(exact.check(retained, measured))
-    used = UInt64.MAX - measured.remaining()
+    used = UInt64.max - measured.remaining()
     assert_true(exact.check(retained, max_steps=used))
     limited = False
     try:
@@ -54,7 +54,7 @@ def main() raises:
     var s = sparse.asarray((((0, 2), algebraic.ascomplex(1)), ((0, 0), 1)))
     measured = Budget()
     _ = sparse.factor(s, measured)
-    used = UInt64.MAX - measured.remaining()
+    used = UInt64.max - measured.remaining()
     exact_budget = Budget(used)
     _ = sparse.factor(s, exact_budget)
     assert_equal(exact_budget.remaining(), UInt64(0))

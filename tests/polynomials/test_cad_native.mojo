@@ -59,9 +59,9 @@ def main() raises:
             c.check(Bool(native) and Bool(wide) and native.value() == wide.value(), "native variation including uncertain signs agrees with arbitrary precision")
             c.check(Bool(original) and original.value() == native.value() and default_work.remaining() == native_work.remaining(), "default scalar and opt-in paired paths agree and charge the same completed work")
             c.check(native_stats.native_nodes == 1 and wide_stats.wide_nodes == 1, "both transform paths were exercised")
-            c.check(UInt64.MAX - native_work.remaining() == UInt64(3 * (degree + 1) + degree * (degree + 1)), "successful native transform preserves coefficient work charge")
+            c.check(UInt64.max - native_work.remaining() == UInt64(3 * (degree + 1) + degree * (degree + 1)), "successful native transform preserves coefficient work charge")
 
-    for value in [Integer(Int64.MIN), Integer(1) << 63, -(Integer(1) << 90)]:
+    for value in [Integer(Int64.min), Integer(1) << 63, -(Integer(1) << 90)]:
         var stats = _IntervalRootStats()
         var work = Budget()
         var low: List[Integer] = [value.copy(), Integer(1)]

@@ -1,6 +1,6 @@
 {
   "contract": "P",
-  "revision": 16,
+  "revision": 17,
   "exports": [
     {
       "module": "algebraic_arithmetic",
@@ -404,7 +404,7 @@
       "members": [
         {
           "name": "__init__",
-          "signature": "def __init__(out self, steps: UInt64 = UInt64.MAX)",
+          "signature": "def __init__(out self, steps: UInt64 = UInt64.max)",
           "members": []
         },
         {
@@ -1233,7 +1233,7 @@
     {
       "module": "certificates",
       "name": "CoprimalityCertificate",
-      "signature": "@fieldwise_init\nstruct CoprimalityCertificate[C: CoefficientRing](Copyable, Movable, Writable)",
+      "signature": "struct CoprimalityCertificate[C: CoefficientRing](Copyable, Movable, Writable)",
       "members": [
         {
           "name": "nodes",
@@ -1243,6 +1243,16 @@
         {
           "name": "root",
           "signature": "var root: Int",
+          "members": []
+        },
+        {
+          "name": "modular",
+          "signature": "var modular: Optional[ModularCoprimalityCertificate]",
+          "members": []
+        },
+        {
+          "name": "__init__",
+          "signature": "def __init__(out self, var nodes: List[CoprimalityNode[Self.C]], root: Int, var modular: Optional[ModularCoprimalityCertificate] = None)",
           "members": []
         }
       ]
@@ -1962,6 +1972,53 @@
         {
           "name": "inverse",
           "signature": "def inverse(self, mut budget: Budget) raises PolyError -> Self",
+          "members": []
+        }
+      ]
+    },
+    {
+      "module": "_modular_coprimality",
+      "name": "ModularCoprimalityCertificate",
+      "signature": "@fieldwise_init\nstruct ModularCoprimalityCertificate(Copyable, Movable, Writable)",
+      "members": [
+        {
+          "name": "prime",
+          "signature": "var prime: UInt64",
+          "members": []
+        },
+        {
+          "name": "variables",
+          "signature": "var variables: List[Int64]",
+          "members": []
+        },
+        {
+          "name": "slopes",
+          "signature": "var slopes: List[UInt64]",
+          "members": []
+        },
+        {
+          "name": "offsets",
+          "signature": "var offsets: List[UInt64]",
+          "members": []
+        },
+        {
+          "name": "u",
+          "signature": "var u: List[UInt64]",
+          "members": []
+        },
+        {
+          "name": "v",
+          "signature": "var v: List[UInt64]",
+          "members": []
+        },
+        {
+          "name": "integer_indices",
+          "signature": "var integer_indices: List[Int]",
+          "members": []
+        },
+        {
+          "name": "integer_weights",
+          "signature": "var integer_weights: List[ZZ]",
           "members": []
         }
       ]

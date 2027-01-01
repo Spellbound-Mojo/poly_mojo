@@ -155,7 +155,7 @@ def asarray[A: Iterable, B: Iterable](numerator: A, denominator: B, mut budget: 
     return _normalize[Int, k](_dense_sparse(pair[0]._core[], budget), _dense_sparse(pair[1]._core[], budget), budget)
 
 
-def asarray[A: Iterable, B: Iterable](numerator: A, denominator: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[Int, _FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
+def asarray[A: Iterable, B: Iterable](numerator: A, denominator: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[Int, _FieldKind[_Join[_Kind[_Element[A]], _Kind[_Element[B]]]]]:
     """Construct and normalize a fraction from two ascending coefficient iterables.
 
     Parameters:
@@ -165,7 +165,7 @@ def asarray[A: Iterable, B: Iterable](numerator: A, denominator: B, *, max_steps
     Args:
         numerator: Ascending exact characteristic-zero coefficients.
         denominator: Ascending coefficients of a nonzero polynomial.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A univariate rational function over the inferred field with a monic nonzero denominator.
@@ -196,7 +196,7 @@ def asarray[I: Iterable](values: I, mut budget: Budget) raises PolyError -> Func
     return rebind_var[Function[Int, _FieldKind[_Kind[_Element[I]]]]](asarray(values, [1], budget))
 
 
-def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[Int, _FieldKind[_Kind[_Element[I]]]]:
+def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[Int, _FieldKind[_Kind[_Element[I]]]]:
     """Embed a coefficient polynomial as a rational function with denominator one.
 
     Parameters:
@@ -204,7 +204,7 @@ def asarray[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises Po
 
     Args:
         values: Ascending exact characteristic-zero coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A normalized univariate rational function.
@@ -237,7 +237,7 @@ def asarray[P: Copyable & Deinitable, k: Int](values: Function[P, k], mut budget
     return values.copy()
 
 
-def asarray[P: Copyable & Deinitable, k: Int](values: Function[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, k]:
+def asarray[P: Copyable & Deinitable, k: Int](values: Function[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, k]:
     """Share an already prepared rational function.
 
     Parameters:
@@ -246,7 +246,7 @@ def asarray[P: Copyable & Deinitable, k: Int](values: Function[P, k], *, max_ste
 
     Args:
         values: The prepared rational function.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A value sharing the immutable data and cancellation evidence.
@@ -285,7 +285,7 @@ def from_terms[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable &
     return _normalize[P, k](pair[0]._core[].reorder(pair[0]._core[].order, budget), pair[1]._core[].reorder(pair[1]._core[].order, budget), budget)
 
 
-def from_terms[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](numerator: A, denominator: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
+def from_terms[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, D: Copyable & Deinitable](numerator: A, denominator: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, _FieldKind[_Join[_Kind[C], _Kind[D]]]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, D]:
     """Construct a rational function from sparse numerator and denominator terms.
 
     Parameters:
@@ -298,7 +298,7 @@ def from_terms[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable &
     Args:
         numerator: Exact (power, coefficient) terms.
         denominator: Nonzero denominator terms with the same power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A normalized fraction retaining the input power shape.
@@ -331,7 +331,7 @@ def numerator[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budge
     return sparse.Array[P, k](rebind_var[SparsePoly[_Ring[k]]](p.reorder(p.order, budget)), budget)
 
 
-def numerator[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> sparse.Array[P, k]:
+def numerator[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> sparse.Array[P, k]:
     """Extract the normalized numerator as a sparse array.
 
     Parameters:
@@ -340,7 +340,7 @@ def numerator[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_st
 
     Args:
         value: The prepared rational function.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable polynomial with the original power shape.
@@ -373,7 +373,7 @@ def denominator[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut bud
     return sparse.Array[P, k](rebind_var[SparsePoly[_Ring[k]]](p.reorder(p.order, budget)), budget)
 
 
-def denominator[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> sparse.Array[P, k]:
+def denominator[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> sparse.Array[P, k]:
     """Extract the normalized denominator as a sparse array.
 
     Parameters:
@@ -382,7 +382,7 @@ def denominator[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_
 
     Args:
         value: The prepared rational function.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable polynomial with the original power shape.
@@ -423,7 +423,7 @@ def add[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function
     return _normalize[P, joined](rebind_var[SparsePoly[_Ring[joined]]](numerator^), rebind_var[SparsePoly[_Ring[joined]]](denominator^), budget)
 
 
-def add[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, _Join[k, l]]:
+def add[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, _Join[k, l]]:
     """Add rational functions and normalize the resulting fraction.
 
     Parameters:
@@ -434,7 +434,7 @@ def add[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function
     Args:
         a: The left rational function.
         b: The right rational function; division requires a nonzero numerator.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new fraction retaining its cancellation identity.
@@ -475,7 +475,7 @@ def subtract[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Fun
     return _normalize[P, joined](rebind_var[SparsePoly[_Ring[joined]]](numerator^), rebind_var[SparsePoly[_Ring[joined]]](denominator^), budget)
 
 
-def subtract[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, _Join[k, l]]:
+def subtract[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, _Join[k, l]]:
     """Subtract rational functions and normalize the resulting fraction.
 
     Parameters:
@@ -486,7 +486,7 @@ def subtract[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Fun
     Args:
         a: The left rational function.
         b: The right rational function; division requires a nonzero numerator.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new fraction retaining its cancellation identity.
@@ -527,7 +527,7 @@ def multiply[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Fun
     return _normalize[P, joined](rebind_var[SparsePoly[_Ring[joined]]](numerator^), rebind_var[SparsePoly[_Ring[joined]]](denominator^), budget)
 
 
-def multiply[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, _Join[k, l]]:
+def multiply[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, _Join[k, l]]:
     """Multiply rational functions and normalize the resulting fraction.
 
     Parameters:
@@ -538,7 +538,7 @@ def multiply[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Fun
     Args:
         a: The left rational function.
         b: The right rational function; division requires a nonzero numerator.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new fraction retaining its cancellation identity.
@@ -579,7 +579,7 @@ def divide[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Funct
     return _normalize[P, joined](rebind_var[SparsePoly[_Ring[joined]]](numerator^), rebind_var[SparsePoly[_Ring[joined]]](denominator^), budget)
 
 
-def divide[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, _Join[k, l]]:
+def divide[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Function[P, l], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, _Join[k, l]]:
     """Divide rational functions and normalize the resulting fraction.
 
     Parameters:
@@ -590,7 +590,7 @@ def divide[P: Copyable & Deinitable, k: Int, l: Int](a: Function[P, k], b: Funct
     Args:
         a: The left rational function.
         b: The right rational function; division requires a nonzero numerator.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new fraction retaining its cancellation identity.
@@ -623,7 +623,7 @@ def negative[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budget
     return _from_value[P, k](_field.RationalFunction[_Field[k]](p.numerator.neg(budget), p.denominator.reorder(p.denominator.order, budget)), budget)
 
 
-def negative[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, k]:
+def negative[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, k]:
     """Negate a rational function.
 
     Parameters:
@@ -632,7 +632,7 @@ def negative[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_ste
 
     Args:
         value: The input rational function.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new normalized rational function.
@@ -665,7 +665,7 @@ def reciprocal[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budg
     return _from_value[P, k](_field.RationalFunction[_Field[k]](p.denominator.reorder(p.denominator.order, budget), p.numerator.reorder(p.numerator.order, budget)), budget)
 
 
-def reciprocal[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[P, k]:
+def reciprocal[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Function[P, k]:
     """Invert a nonzero rational function.
 
     Parameters:
@@ -674,7 +674,7 @@ def reciprocal[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_s
 
     Args:
         value: The input rational function.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A new normalized rational function.
@@ -708,7 +708,7 @@ def derivative[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budg
     return _from_value[P, k](rational_derivative(value._data[].value, Int64(axis), budget), budget)
 
 
-def derivative[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Function[P, k]:
+def derivative[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Function[P, k]:
     """Differentiate a rational function along one array axis.
 
     Parameters:
@@ -717,7 +717,7 @@ def derivative[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_s
 
     Args:
         value: The input rational function.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The zero-based differentiation axis.
 
     Returns:
@@ -757,7 +757,7 @@ def compose[P: Copyable & Deinitable, k: Int, l: Int](outer: Function[P, k], inn
     return _from_value[P, joined](rational_compose(left._data[].value, right._data[].value, Int64(axis), budget), budget)
 
 
-def compose[P: Copyable & Deinitable, k: Int, l: Int](outer: Function[P, k], inner: Function[P, l], *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Function[P, _Join[k, l]]:
+def compose[P: Copyable & Deinitable, k: Int, l: Int](outer: Function[P, k], inner: Function[P, l], *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Function[P, _Join[k, l]]:
     """Compose rational functions that depend only on the selected axis.
 
     Parameters:
@@ -768,7 +768,7 @@ def compose[P: Copyable & Deinitable, k: Int, l: Int](outer: Function[P, k], inn
     Args:
         outer: The outer univariate rational function.
         inner: The univariate replacement.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The sole occurring variable axis.
 
     Returns:
@@ -813,7 +813,7 @@ def evaluate[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value
     return _unwrap[joined](rebind[_Ring[joined]](result))
 
 
-def evaluate[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value: Function[P, k], point: Tuple[*Ts], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Scalar[_FieldKind[_Join[k, _TupleKind[Tuple[*Ts]]]]]:
+def evaluate[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value: Function[P, k], point: Tuple[*Ts], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Scalar[_FieldKind[_Join[k, _TupleKind[Tuple[*Ts]]]]]:
     """Evaluate the normalized function at exact coordinates.
 
     Parameters:
@@ -824,7 +824,7 @@ def evaluate[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value
     Args:
         value: The input rational function.
         point: One exact coordinate per array axis; coordinates can promote the result field.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An exact value; a remaining pole raises DOMAIN.
@@ -859,7 +859,7 @@ def evaluate[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: 
     return rebind_var[_Scalar[_FieldKind[_Join[k, _Kind[T]]]]](evaluate(value, (point.copy(),), budget))
 
 
-def evaluate[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: Function[P, k], point: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Scalar[_FieldKind[_Join[k, _Kind[T]]]] where _Kind[T] >= 0:
+def evaluate[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: Function[P, k], point: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Scalar[_FieldKind[_Join[k, _Kind[T]]]] where _Kind[T] >= 0:
     """Evaluate a univariate rational function at an exact point.
 
     Parameters:
@@ -870,7 +870,7 @@ def evaluate[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: 
     Args:
         value: The input rational function.
         point: The scalar evaluation point.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An exact value; removable factors have already been cancelled.
@@ -926,7 +926,7 @@ def substitute[P: Copyable & Deinitable, k: Int, I: Iterable, C: Copyable & Dein
     return _from_value[P, joined](rational_substitute(source._data[].value, assignments, budget), budget)
 
 
-def substitute[P: Copyable & Deinitable, k: Int, I: Iterable, C: Copyable & Deinitable](value: Function[P, k], replacements: I, *, max_steps: UInt64 = UInt64.MAX, axes: List[Int] = List[Int]()) raises PolyError -> Function[P, _FieldKind[_Join[k, _Kind[C]]]] where _Element[_Nested[I]] == Tuple[P, C]:
+def substitute[P: Copyable & Deinitable, k: Int, I: Iterable, C: Copyable & Deinitable](value: Function[P, k], replacements: I, *, max_steps: UInt64 = UInt64.max, axes: List[Int] = List[Int]()) raises PolyError -> Function[P, _FieldKind[_Join[k, _Kind[C]]]] where _Element[_Nested[I]] == Tuple[P, C]:
     """Substitute sparse polynomials simultaneously into numerator and denominator.
 
     Parameters:
@@ -938,7 +938,7 @@ def substitute[P: Copyable & Deinitable, k: Int, I: Iterable, C: Copyable & Dein
     Args:
         value: The original rational function.
         replacements: A finite iterable of sparse polynomial inputs with the same power shape.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axes: Distinct axes corresponding to replacements; empty assigns every axis.
 
     Returns:
@@ -980,7 +980,7 @@ def check[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budget: B
 
 
 
-def check[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify complete cancellation and the monic denominator of the returned fraction.
 
     Parameters:
@@ -989,7 +989,7 @@ def check[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps:
 
     Args:
         value: The fraction and its retained normalization evidence.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the retained identity, coprimality proof, and denominator normalization all hold.
@@ -1027,7 +1027,7 @@ def to_core[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budget:
         return rebind_var[_Export[k]]((_sparse_copy(p.numerator, mapping, True, budget), _sparse_copy(p.denominator, mapping, True, budget)))
 
 
-def to_core[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> _Export[k]:
+def to_core[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> _Export[k]:
     """Export independent mutable core numerator and denominator storage.
 
     Parameters:
@@ -1036,7 +1036,7 @@ def to_core[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_step
 
     Args:
         value: The fraction to export.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variables: Core variable IDs in array-axis order; empty uses consecutive IDs.
 
     Returns:
@@ -1071,7 +1071,7 @@ def from_core[ndim: Int](value: RationalFunction, mut budget: Budget, *, variabl
     return _normalize[_Shape[ndim], 1](_sparse_copy(value.numerator, mapping, False, budget), _sparse_copy(value.denominator, mapping, False, budget), budget)
 
 
-def from_core[ndim: Int](value: RationalFunction, *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> Function[_Shape[ndim]]:
+def from_core[ndim: Int](value: RationalFunction, *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> Function[_Shape[ndim]]:
     """Validate, remap, and normalize a mutable core rational function.
 
     Parameters:
@@ -1079,7 +1079,7 @@ def from_core[ndim: Int](value: RationalFunction, *, max_steps: UInt64 = UInt64.
 
     Args:
         value: The core numerator and denominator.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         variables: Core variable IDs in array-axis order; empty uses 0 through ndim-1.
 
     Returns:
@@ -1157,7 +1157,7 @@ struct PartialFractions[P: Copyable & Deinitable, k: Int = 1]( _Archive, Copyabl
             var field723 = (field724^, field725^, field726)
             _grow(field721, budget)
             field721.append(field723^)
-        var field720 = _common.Values[Tuple[dense.Array[Self.k], dense.Array[Self.k], Int], Self.k](field721^, reader.number(UInt64.MAX, budget), budget)
+        var field720 = _common.Values[Tuple[dense.Array[Self.k], dense.Array[Self.k], Int], Self.k](field721^, reader.number(UInt64.max, budget), budget)
         return Self(field715^, field716, field717^, field719^, field720^)
 
 def partial_fractions[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budget: Budget, *, axis: Int = 0) raises PolyError -> PartialFractions[P, k]:
@@ -1193,7 +1193,7 @@ def partial_fractions[P: Copyable & Deinitable, k: Int](value: Function[P, k], m
     return PartialFractions[P, k](value.copy(), axis, proof.factors.copy(), dense.Array[k](rebind_var[DensePoly[_Ring[k]]](polynomial^), budget), Values[Tuple[dense.Array[k], dense.Array[k], Int], k](terms^, value.modulus(), budget))
 
 
-def partial_fractions[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> PartialFractions[P, k]:
+def partial_fractions[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> PartialFractions[P, k]:
     """Decompose a univariate fraction into a polynomial part and proper terms.
 
     Parameters:
@@ -1202,7 +1202,7 @@ def partial_fractions[P: Copyable & Deinitable, k: Int](value: Function[P, k], *
 
     Args:
         value: A fraction depending only on the selected axis.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The sole occurring variable axis.
 
     Returns:
@@ -1243,7 +1243,7 @@ def check[P: Copyable & Deinitable, k: Int](value: PartialFractions[P, k], mut b
     return check_partial_fractions(value._source._data[].value, Int64(value._axis), proof, budget)
 
 
-def check[P: Copyable & Deinitable, k: Int](value: PartialFractions[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable, k: Int](value: PartialFractions[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Check every displayed partial-fraction term against the retained function.
 
     Parameters:
@@ -1252,7 +1252,7 @@ def check[P: Copyable & Deinitable, k: Int](value: PartialFractions[P, k], *, ma
 
     Args:
         value: The decomposition to verify.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether cancellation is complete and the proper terms use irreducible factors and recompose correctly.
@@ -1294,7 +1294,7 @@ def poles[P: Copyable & Deinitable, k: Int](value: Function[P, k], mut budget: B
     return _unwrap[k](rebind[_Ring[k]](proof.unit)), factors^
 
 
-def poles[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> Tuple[_Scalar[k], List[Tuple[dense.Array[k], Int]]]:
+def poles[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> Tuple[_Scalar[k], List[Tuple[dense.Array[k], Int]]]:
     """Represent poles by factors of the reduced denominator.
 
     Parameters:
@@ -1303,7 +1303,7 @@ def poles[P: Copyable & Deinitable, k: Int](value: Function[P, k], *, max_steps:
 
     Args:
         value: A fraction univariate in the selected axis.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The sole occurring variable axis.
 
     Returns:
@@ -1375,7 +1375,7 @@ struct Expansion[P: Copyable & Deinitable, k: Int = 1]( _Archive, Copyable, Mova
             var field735 = _result_io._read_node[_Scalar[Self.k], _ArchiveRing, _ArchiveDomain, _ArchiveProof](reader, budget, depth + 1)
             _grow(field733, budget)
             field733.append(field735^)
-        var field732 = _common.Values[_Scalar[Self.k], Self.k](field733^, reader.number(UInt64.MAX, budget), budget)
+        var field732 = _common.Values[_Scalar[Self.k], Self.k](field733^, reader.number(UInt64.max, budget), budget)
         return Self(field728^, field729, field730^, field731, field732^)
 
 def laurent[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: Function[P, k], center: T, mut budget: Budget, *, terms: Int, axis: Int = 0) raises PolyError -> Expansion[P, _FieldKind[_Join[k, _Kind[T]]]]:
@@ -1413,7 +1413,7 @@ def laurent[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: F
     return Expansion[P, joined](source.copy(), axis, _unwrap[joined](rebind[_Ring[joined]](proof.center)), proof.valuation, _values_from_core[joined](rebind_var[List[_Ring[joined]]](coefficients^), rebind_var[_Ring[joined].Context](source._data[].value.numerator.ring.copy()), budget))
 
 
-def laurent[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: Function[P, k], center: T, *, max_steps: UInt64 = UInt64.MAX, terms: Int, axis: Int = 0) raises PolyError -> Expansion[P, _FieldKind[_Join[k, _Kind[T]]]]:
+def laurent[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: Function[P, k], center: T, *, max_steps: UInt64 = UInt64.max, terms: Int, axis: Int = 0) raises PolyError -> Expansion[P, _FieldKind[_Join[k, _Kind[T]]]]:
     """Expand a rational function at an exact center, including a pole.
 
     Parameters:
@@ -1424,7 +1424,7 @@ def laurent[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: F
     Args:
         value: A fraction univariate in the selected axis.
         center: An exact expansion center.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         terms: Nonnegative number of coefficients beginning at the valuation.
         axis: The sole occurring variable axis.
 
@@ -1463,7 +1463,7 @@ def check[P: Copyable & Deinitable, k: Int](value: Expansion[P, k], mut budget: 
     return check_laurent_expansion(value._source._data[].value, proof, budget)
 
 
-def check[P: Copyable & Deinitable, k: Int](value: Expansion[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable, k: Int](value: Expansion[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Check displayed Laurent coefficients by a truncated multiplication identity.
 
     Parameters:
@@ -1472,7 +1472,7 @@ def check[P: Copyable & Deinitable, k: Int](value: Expansion[P, k], *, max_steps
 
     Args:
         value: The proposed Laurent expansion.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the center, valuation, and every coefficient agree with the retained function.
@@ -1513,7 +1513,7 @@ def residue[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: F
     return _unwrap[joined](rebind[_Ring[joined]](result))
 
 
-def residue[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: Function[P, k], center: T, *, max_steps: UInt64 = UInt64.MAX, axis: Int = 0) raises PolyError -> _Scalar[_FieldKind[_Join[k, _Kind[T]]]]:
+def residue[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: Function[P, k], center: T, *, max_steps: UInt64 = UInt64.max, axis: Int = 0) raises PolyError -> _Scalar[_FieldKind[_Join[k, _Kind[T]]]]:
     """Return the coefficient of (x-center)**-1, including zero at a regular point.
 
     Parameters:
@@ -1524,7 +1524,7 @@ def residue[P: Copyable & Deinitable, k: Int, T: Copyable & Deinitable](value: F
     Args:
         value: A fraction univariate in the selected axis.
         center: An exact expansion center.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         axis: The sole occurring variable axis.
 
     Returns:
@@ -1574,7 +1574,7 @@ def from_core[ndim: Int, C: CoefficientField](value: Tuple[SparsePoly[C], Sparse
     return _normalize[_Shape[ndim], k](rebind_var[SparsePoly[_Ring[k]]](_sparse_copy(value[0], mapping, False, budget)), rebind_var[SparsePoly[_Ring[k]]](_sparse_copy(value[1], mapping, False, budget)), budget)
 
 
-def from_core[ndim: Int, C: CoefficientField](value: Tuple[SparsePoly[C], SparsePoly[C]], *, variables: List[Int64] = List[Int64](), max_steps: UInt64 = UInt64.MAX) raises PolyError -> Function[_Shape[ndim], _CoreKind[C]]:
+def from_core[ndim: Int, C: CoefficientField](value: Tuple[SparsePoly[C], SparsePoly[C]], *, variables: List[Int64] = List[Int64](), max_steps: UInt64 = UInt64.max) raises PolyError -> Function[_Shape[ndim], _CoreKind[C]]:
     """Import a pair of exact core numerator and denominator polynomials.
 
     Parameters:
@@ -1630,7 +1630,7 @@ def asarray[A: Iterable, B: Iterable, Context: Copyable & Deinitable](numerator:
     var c = rebind[D.Context](context).copy()
     return _nf._make(_to_sparse(_num._dense[D](numerator, c, budget), budget, context=c), _to_sparse(_num._dense[D](denominator, c, budget), budget, context=c), budget)
 
-def asarray[A: Iterable, B: Iterable, Context: Copyable & Deinitable](numerator: A, denominator: B, *, context: Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[Int, _NumericDomain[Context, _Element[A], _Element[B]]]:
+def asarray[A: Iterable, B: Iterable, Context: Copyable & Deinitable](numerator: A, denominator: B, *, context: Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[Int, _NumericDomain[Context, _Element[A], _Element[B]]]:
     """Construct a numerical fraction without approximate factor cancellation.
 
     Parameters:
@@ -1676,7 +1676,7 @@ def asarray[P: Copyable & Deinitable, k: Int, Context: Copyable & Deinitable](va
     comptime D = _num._Domain[Context, _Scalar[k]]
     return _nf._make(_num._sparse[D, sparse.Array[P, k], P, _Scalar[k]](numerator(value, budget), rebind[D.Context](context), budget), _num._sparse[D, sparse.Array[P, k], P, _Scalar[k]](denominator(value, budget), rebind[D.Context](context), budget), budget)
 
-def asarray[P: Copyable & Deinitable, k: Int, Context: Copyable & Deinitable](value: Function[P, k], *, context: Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, _num._Domain[Context, _Scalar[k]]]:
+def asarray[P: Copyable & Deinitable, k: Int, Context: Copyable & Deinitable](value: Function[P, k], *, context: Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, _num._Domain[Context, _Scalar[k]]]:
     """Convert an exact fraction using an explicit numerical context.
 
     Parameters:
@@ -1725,7 +1725,7 @@ def from_terms[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable &
     var c = rebind[D.Context](context).copy()
     return _nf._make(_num._sparse[D, A, P, C](numerator, c, budget), _num._sparse[D, B, P, E](denominator, c, budget), budget)
 
-def from_terms[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, E: Copyable & Deinitable, Context: Copyable & Deinitable](numerator: A, denominator: B, *, context: Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, _NumericDomain[Context, C, E]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, E]:
+def from_terms[A: Iterable, B: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable, E: Copyable & Deinitable, Context: Copyable & Deinitable](numerator: A, denominator: B, *, context: Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, _NumericDomain[Context, C, E]] where _Element[A] == Tuple[P, C] and _Element[B] == Tuple[P, E]:
     """Construct a numerical fraction from sparse terms.
 
     Parameters:
@@ -1771,7 +1771,7 @@ def numerator[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction
     budget.charge(1)
     return value._numerator.copy()
 
-def numerator[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> sparse.NumericArray[P, D]:
+def numerator[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> sparse.NumericArray[P, D]:
     """Return the stored numerical numerator.
 
     Parameters:
@@ -1811,7 +1811,7 @@ def denominator[P: Copyable & Deinitable, D: NumericDomain](value: NumericFuncti
     budget.charge(1)
     return value._denominator.copy()
 
-def denominator[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> sparse.NumericArray[P, D]:
+def denominator[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> sparse.NumericArray[P, D]:
     """Return the stored numerical denominator.
 
     Parameters:
@@ -1854,7 +1854,7 @@ def add[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b:
     var q = sparse.multiply(a._denominator, b._denominator, budget, context=context)
     return _nf._make(p^, q^, budget)
 
-def add[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def add[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Add numerical fractions with the stated rounding schedule.
 
     Parameters:
@@ -1899,7 +1899,7 @@ def subtract[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D
     var q = sparse.multiply(a._denominator, b._denominator, budget, context=context)
     return _nf._make(p^, q^, budget)
 
-def subtract[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def subtract[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Subtract numerical fractions with the stated rounding schedule.
 
     Parameters:
@@ -1944,7 +1944,7 @@ def multiply[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D
     var q = sparse.multiply(a._denominator, b._denominator, budget, context=context)
     return _nf._make(p^, q^, budget)
 
-def multiply[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def multiply[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Multiply numerical fractions with the stated rounding schedule.
 
     Parameters:
@@ -1989,7 +1989,7 @@ def divide[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D],
     var q = sparse.multiply(a._denominator, b._numerator, budget, context=context)
     return _nf._make(p^, q^, budget)
 
-def divide[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def divide[P: Copyable & Deinitable, D: NumericDomain](a: NumericFunction[P, D], b: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Divide numerical fractions with the stated rounding schedule.
 
     Parameters:
@@ -2031,7 +2031,7 @@ def negative[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[
     """
     return _nf._make(sparse.negative(value._numerator, budget, context=context), value._denominator.copy(), budget)
 
-def negative[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def negative[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Return the negative of a numerical fraction.
 
     Parameters:
@@ -2073,7 +2073,7 @@ def reciprocal[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunctio
     _num._context[D](context, budget)
     return _nf._make(value._denominator.copy(), value._numerator.copy(), budget)
 
-def reciprocal[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def reciprocal[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Return the reciprocal of a numerical fraction.
 
     Parameters:
@@ -2118,7 +2118,7 @@ def evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitabl
     var b = sparse.evaluate(value._denominator, point, budget, context=context)
     return _nf._divide[D](a, b, context, budget)
 
-def evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](value: NumericFunction[P, D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> D.Scalar where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](value: NumericFunction[P, D], point: X, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> D.Scalar where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Evaluate a numerical fraction; a denominator containing zero raises DOMAIN.
 
     Parameters:
@@ -2166,7 +2166,7 @@ def enclose[P: Copyable & Deinitable, k: Int, X: Copyable & Deinitable](value: F
     var b = sparse.enclose(denominator(value, budget), point, budget, context=context)
     return rebind_var[FractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], X], False, True], _EnclosureDomain[_Scalar[k], X]]](_nf._enclose(a^, b^, context, budget))
 
-def enclose[P: Copyable & Deinitable, k: Int, X: Copyable & Deinitable](value: Function[P, k], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> FractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], X], False, True], _EnclosureDomain[_Scalar[k], X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def enclose[P: Copyable & Deinitable, k: Int, X: Copyable & Deinitable](value: Function[P, k], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> FractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], X], False, True], _EnclosureDomain[_Scalar[k], X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Evaluate a fraction with independently checked numerator, denominator, and quotient bounds.
 
     Parameters:
@@ -2213,7 +2213,7 @@ def enclose[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable
     var b = sparse.enclose(denominator(value, budget), point, budget, context=context)
     return _nf._enclose(a^, b^, context, budget)
 
-def enclose[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](value: NumericFunction[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> FractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, X], True, True], _EnclosureDomain[D.Scalar, X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def enclose[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](value: NumericFunction[P, D], point: X, *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> FractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, X], True, True], _EnclosureDomain[D.Scalar, X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Evaluate a fraction with independently checked numerator, denominator, and quotient bounds.
 
     Parameters:
@@ -2256,7 +2256,7 @@ def check[C: AnyType, D: NumericDomain, numerical: Bool](value: FractionEnclosur
     """
     return _nf._check(value, budget)
 
-def check[C: AnyType, D: NumericDomain, numerical: Bool](value: FractionEnclosure[_ev.Enclosure[C, D, numerical, True], D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[C: AnyType, D: NumericDomain, numerical: Bool](value: FractionEnclosure[_ev.Enclosure[C, D, numerical, True], D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify both polynomial evaluations and the exact interval division bound.
 
     Parameters:
@@ -2302,7 +2302,7 @@ def evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinita
     var b = sparse.evaluate(value._denominator, point, budget, context=context)
     return _nf._divide[D](a, b, context, budget)
 
-def evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](value: NumericFunction[P, D], point: Tuple[*Ts], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> D.Scalar:
+def evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](value: NumericFunction[P, D], point: Tuple[*Ts], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> D.Scalar:
     """Evaluate a numerical fraction; a denominator containing zero raises DOMAIN.
 
     Parameters:
@@ -2350,7 +2350,7 @@ def enclose[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value:
     var b = sparse.enclose(denominator(value, budget), point, budget, context=context)
     return rebind_var[FractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]], False, True], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]]]](_nf._enclose(a^, b^, context, budget))
 
-def enclose[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value: Function[P, k], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> FractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]], False, True], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]]]:
+def enclose[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value: Function[P, k], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> FractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]], False, True], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]]]:
     """Evaluate a fraction with independently checked numerator, denominator, and quotient bounds.
 
     Parameters:
@@ -2397,7 +2397,7 @@ def enclose[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitab
     var b = sparse.enclose(denominator(value, budget), point, budget, context=context)
     return _nf._enclose(a^, b^, context, budget)
 
-def enclose[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](value: NumericFunction[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.MAX) raises PolyError -> FractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True], _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]]]:
+def enclose[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](value: NumericFunction[P, D], point: Tuple[*Ts], *, context: BallContext, max_steps: UInt64 = UInt64.max) raises PolyError -> FractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True], _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]]]:
     """Evaluate a fraction with independently checked numerator, denominator, and quotient bounds.
 
     Parameters:
@@ -2449,7 +2449,7 @@ def derivative[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunctio
     var q = sparse.multiply(value._denominator, value._denominator, budget, context=context)
     return _nf._make(p^, q^, budget)
 
-def derivative[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def derivative[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Differentiate a numerical fraction using the quotient rule.
 
     Every arithmetic step uses context; no approximate cancellation is attempted.
@@ -2496,14 +2496,14 @@ def power[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, 
     Raises:
         PolyError: DOMAIN for invalid axes, incompatible inputs, or an uncertain zero denominator; LIMIT/CAPACITY on resource limits.
     """
-    if exponent == Int.MIN:
+    if exponent == Int.min:
         raise PolyError(PolyErrorKind.CAPACITY, "fraction exponent is too large")
     var n = -exponent if exponent < 0 else exponent
     var p = sparse.power(value._numerator if exponent >= 0 else value._denominator, n, budget, context=context)
     var q = sparse.power(value._denominator if exponent >= 0 else value._numerator, n, budget, context=context)
     return _nf._make(p^, q^, budget)
 
-def power[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], exponent: Int, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def power[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], exponent: Int, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Raise a numerical fraction to an integer power.
 
     Every arithmetic step uses context; no approximate cancellation is attempted.
@@ -2565,7 +2565,7 @@ def substitute[P: Copyable & Deinitable, D: NumericDomain, I: Iterable](value: N
         items.append(item^)
     return _nf._make(sparse.substitute(value._numerator, items, budget, context=context), sparse.substitute(value._denominator, items, budget, context=context), budget)
 
-def substitute[P: Copyable & Deinitable, D: NumericDomain, I: Iterable](value: NumericFunction[P, D], assignments: I, *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D] where _Element[I] == Tuple[Int, sparse.NumericArray[P, D]]:
+def substitute[P: Copyable & Deinitable, D: NumericDomain, I: Iterable](value: NumericFunction[P, D], assignments: I, *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D] where _Element[I] == Tuple[Int, sparse.NumericArray[P, D]]:
     """Substitute numerical polynomials simultaneously in a fraction.
 
     Every arithmetic step uses context; no approximate cancellation is attempted.
@@ -2656,7 +2656,7 @@ def compose[P: Copyable & Deinitable, D: NumericDomain](outer: NumericFunction[P
     return divide(a, b, budget, context=context)
 
 
-def compose[P: Copyable & Deinitable, D: NumericDomain](outer: NumericFunction[P, D], inner: NumericFunction[P, D], *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, D]:
+def compose[P: Copyable & Deinitable, D: NumericDomain](outer: NumericFunction[P, D], inner: NumericFunction[P, D], *, context: D.Context, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, D]:
     """Compose numerical fractions with explicit precision and a work limit.
 
     Parameters:
@@ -2701,7 +2701,7 @@ def to_core[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P
     return sparse.to_core(value._numerator, budget, variables=variables), sparse.to_core(value._denominator, budget, variables=variables)
 
 
-def to_core[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> Tuple[_num.NumericSparsePoly[D], _num.NumericSparsePoly[D]]:
+def to_core[P: Copyable & Deinitable, D: NumericDomain](value: NumericFunction[P, D], *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> Tuple[_num.NumericSparsePoly[D], _num.NumericSparsePoly[D]]:
     """Copy numerical numerator and denominator with a work limit.
 
     Parameters:
@@ -2744,7 +2744,7 @@ def from_core[ndim: Int, D: NumericDomain](value: Tuple[_num.NumericSparsePoly[D
     return _nf._make(sparse.from_core[D, ndim=ndim](value[0], budget, variables=variables), sparse.from_core[D, ndim=ndim](value[1], budget, variables=variables), budget)
 
 
-def from_core[ndim: Int, D: NumericDomain](value: Tuple[_num.NumericSparsePoly[D], _num.NumericSparsePoly[D]], *, max_steps: UInt64 = UInt64.MAX, variables: List[Int64] = List[Int64]()) raises PolyError -> NumericFunction[_Shape[ndim], D]:
+def from_core[ndim: Int, D: NumericDomain](value: Tuple[_num.NumericSparsePoly[D], _num.NumericSparsePoly[D]], *, max_steps: UInt64 = UInt64.max, variables: List[Int64] = List[Int64]()) raises PolyError -> NumericFunction[_Shape[ndim], D]:
     """Import numerical core polynomials with an explicit shape and work limit.
 
     Parameters:
@@ -2790,7 +2790,7 @@ def asarray[P: Copyable & Deinitable, D: NumericDomain, Context: Copyable & Dein
     return _nf._make(_num._sparse[Target, sparse.NumericArray[P, D], P, D.Scalar](value._numerator, c, budget), _num._sparse[Target, sparse.NumericArray[P, D], P, D.Scalar](value._denominator, c, budget), budget)
 
 
-def asarray[P: Copyable & Deinitable, D: NumericDomain, Context: Copyable & Deinitable](value: NumericFunction[P, D], *, context: Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> NumericFunction[P, _num._Domain[Context, D.Scalar]]:
+def asarray[P: Copyable & Deinitable, D: NumericDomain, Context: Copyable & Deinitable](value: NumericFunction[P, D], *, context: Context, max_steps: UInt64 = UInt64.max) raises PolyError -> NumericFunction[P, _num._Domain[Context, D.Scalar]]:
     """Convert a numerical fraction using an explicit context and work limit.
 
     Parameters:
@@ -2854,7 +2854,7 @@ def adaptive_evaluate[P: Copyable & Deinitable, k: Int, X: Copyable & Deinitable
         bits = options.max_precision if bits > options.max_precision // 2 else bits * 2
 
 
-def adaptive_evaluate[P: Copyable & Deinitable, k: Int, X: Copyable & Deinitable](value: Function[P, k], point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], X], False, True], _EnclosureDomain[_Scalar[k], X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def adaptive_evaluate[P: Copyable & Deinitable, k: Int, X: Copyable & Deinitable](value: Function[P, k], point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], X], False, True], _EnclosureDomain[_Scalar[k], X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Refine a quotient until its requested width is certified or precision is exhausted.
 
     Parameters:
@@ -2917,7 +2917,7 @@ def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & 
         bits = options.max_precision if bits > options.max_precision // 2 else bits * 2
 
 
-def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](value: NumericFunction[P, D], point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, X], True, True], _EnclosureDomain[D.Scalar, X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
+def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, X: Copyable & Deinitable](value: NumericFunction[P, D], point: X, *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, X], True, True], _EnclosureDomain[D.Scalar, X]] where (_Kind[X] >= 0 or _num._IsNumeric[X]):
     """Refine a quotient until its requested width is certified or precision is exhausted.
 
     Parameters:
@@ -2981,7 +2981,7 @@ def adaptive_evaluate[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitab
         bits = options.max_precision if bits > options.max_precision // 2 else bits * 2
 
 
-def adaptive_evaluate[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value: Function[P, k], point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]], False, True], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]]]:
+def adaptive_evaluate[P: Copyable & Deinitable, k: Int, *Ts: Copyable & Deinitable](value: Function[P, k], point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[_Ring[k], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]], False, True], _EnclosureDomain[_Scalar[k], _num._TupleScalar[Tuple[*Ts]]]]:
     """Refine a quotient until its requested width is certified or precision is exhausted.
 
     Parameters:
@@ -3044,7 +3044,7 @@ def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable 
         bits = options.max_precision if bits > options.max_precision // 2 else bits * 2
 
 
-def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](value: NumericFunction[P, D], point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.MAX) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True], _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]]]:
+def adaptive_evaluate[P: Copyable & Deinitable, D: NumericDomain, *Ts: Copyable & Deinitable](value: NumericFunction[P, D], point: Tuple[*Ts], *, options: NumericOptions, max_steps: UInt64 = UInt64.max) raises PolyError -> AdaptiveFractionEnclosure[_ev.Enclosure[D, _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]], True, True], _EnclosureDomain[D.Scalar, _num._TupleScalar[Tuple[*Ts]]]]:
     """Refine a quotient until its requested width is certified or precision is exhausted.
 
     Parameters:
@@ -3090,7 +3090,7 @@ def check[E: _nf._QuotientInput, D: NumericDomain](value: AdaptiveFractionEnclos
     return _nf._check_adaptive(value, budget)
 
 
-def check[E: _nf._QuotientInput, D: NumericDomain](value: AdaptiveFractionEnclosure[E, D], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[E: _nf._QuotientInput, D: NumericDomain](value: AdaptiveFractionEnclosure[E, D], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the quotient bounds and any retained accuracy outcome.
 
     Parameters:

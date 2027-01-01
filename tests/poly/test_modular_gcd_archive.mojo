@@ -9,7 +9,7 @@ from std.testing import assert_true, assert_false, assert_equal
 def roundtrip[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](value: exact.Result[k, P, is_sparse, E]) raises:
     comptime T = exact.Result[k, P, is_sparse, E]
     var text = io.dumps(value)
-    assert_true(text.find("MODULAR-1") >= 0)
+    assert_true("MODULAR-1" in text)
     var restored = io.loads[T](text)
     assert_true(exact.check(restored))
     assert_equal(io.dumps(restored), text)
@@ -42,7 +42,7 @@ def main() raises:
     assert_true(Bool(root))
     result._data[].proof.coprimality = CoprimalityCertificate[ZZ](nodes^, root.value())
     var legacy = io.dumps(result)
-    assert_false(legacy.find("MODULAR-1") >= 0)
+    assert_false("MODULAR-1" in legacy)
     var restored = io.loads[type_of(result)](legacy)
     assert_false(Bool(restored.evidence().coprimality.value().modular))
     assert_true(exact.check(restored))

@@ -45,7 +45,7 @@ def asreal[T: Copyable & Deinitable](value: T, mut budget: Budget) raises PolyEr
         return _plain(real_rational(QQ(_convert[1](value, NoContext(), budget)), budget), budget)
 
 
-def asreal[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Real:
+def asreal[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Real:
     """Construct an exact real value from a scalar or core root witness.
 
     Parameters:
@@ -53,7 +53,7 @@ def asreal[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX
 
     Args:
         value: An integer, Rational, existing Real, or mutable core RealAlgebraic witness.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -89,7 +89,7 @@ def add[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, mut budg
         return rebind_var[_Arithmetic[A, B]](_arithmetic(asreal(a, budget), Optional(asreal(b, budget)), 0, budget))
 
 
-def add[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Arithmetic[A, B]:
+def add[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Arithmetic[A, B]:
     """Add exact real or complex algebraic values with retained component evidence.
 
     Parameters:
@@ -99,7 +99,7 @@ def add[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_s
     Args:
         a: The left exact integer, rational, Real, ExactComplex, or algebraic.Complex.
         b: The right exact integer, rational, Real, ExactComplex, or algebraic.Complex.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -135,7 +135,7 @@ def subtract[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, mut
         return rebind_var[_Arithmetic[A, B]](_arithmetic(asreal(a, budget), Optional(asreal(b, budget)), 1, budget))
 
 
-def subtract[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Arithmetic[A, B]:
+def subtract[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Arithmetic[A, B]:
     """Subtract exact real or complex algebraic values with retained component evidence.
 
     Parameters:
@@ -145,7 +145,7 @@ def subtract[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, 
     Args:
         a: The left exact integer, rational, Real, ExactComplex, or algebraic.Complex.
         b: The right exact integer, rational, Real, ExactComplex, or algebraic.Complex.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -181,7 +181,7 @@ def multiply[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, mut
         return rebind_var[_Arithmetic[A, B]](_arithmetic(asreal(a, budget), Optional(asreal(b, budget)), 2, budget))
 
 
-def multiply[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Arithmetic[A, B]:
+def multiply[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Arithmetic[A, B]:
     """Multiply exact real or complex algebraic values with retained component evidence.
 
     Parameters:
@@ -191,7 +191,7 @@ def multiply[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, 
     Args:
         a: The left exact integer, rational, Real, ExactComplex, or algebraic.Complex.
         b: The right exact integer, rational, Real, ExactComplex, or algebraic.Complex.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -225,7 +225,7 @@ def negative[T: Copyable & Deinitable](value: T, mut budget: Budget) raises Poly
         return rebind_var[_Arithmetic[T, T]](_arithmetic(asreal(value, budget), Optional[Real](), 3, budget))
 
 
-def negative[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Arithmetic[T, T]:
+def negative[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Arithmetic[T, T]:
     """Negate an exact real or complex algebraic value.
 
     Parameters:
@@ -233,7 +233,7 @@ def negative[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.M
 
     Args:
         value: An exact real, integer, or rational; inversion requires a nonzero value.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -267,7 +267,7 @@ def reciprocal[T: Copyable & Deinitable](value: T, mut budget: Budget) raises Po
         return rebind_var[_Arithmetic[T, T]](_arithmetic(asreal(value, budget), Optional[Real](), 4, budget))
 
 
-def reciprocal[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Arithmetic[T, T]:
+def reciprocal[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Arithmetic[T, T]:
     """Invert an exact real or complex algebraic value.
 
     Parameters:
@@ -275,7 +275,7 @@ def reciprocal[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64
 
     Args:
         value: An exact real, integer, or rational; inversion requires a nonzero value.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -323,7 +323,7 @@ def divide[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, mut b
         return rebind_var[_Arithmetic[A, B]](_make(_ValueData(value^, Optional(proof^), Optional(left^), Optional(right^), Optional(divisor^), Optional(inverse^)), budget))
 
 
-def divide[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Arithmetic[A, B]:
+def divide[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Arithmetic[A, B]:
     """Divide exact real or complex algebraic values.
 
     Real results retain both inverse and multiplication certificates. Complex
@@ -336,7 +336,7 @@ def divide[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, ma
     Args:
         a: The numerator.
         b: The nonzero denominator.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -371,7 +371,7 @@ def compare[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, mut 
     return algebraic_compare(left.witness(), right.witness(), budget).relation
 
 
-def compare[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Int:
+def compare[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Int:
     """Compare two exact real values.
 
     Parameters:
@@ -381,7 +381,7 @@ def compare[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, m
     Args:
         a: The left exact value.
         b: The right exact value.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Minus one, zero, or one according to the exact ordering.
@@ -424,12 +424,12 @@ def check(value: Real, mut budget: Budget) raises PolyError -> Bool:
     return check_real_algebraic(value.witness(), budget)
 
 
-def check(value: Real, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(value: Real, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the value and its retained arithmetic step, if present.
 
     Args:
         value: The exact real value to verify.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the retained evidence proves the value or arithmetic step.
@@ -460,12 +460,12 @@ def bounds(value: Real, mut budget: Budget) raises PolyError -> Tuple[Rational, 
     return core.low.value.copy(), core.high.value.copy()
 
 
-def bounds(value: Real, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[Rational, Rational]:
+def bounds(value: Real, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[Rational, Rational]:
     """Return rational bounds for an exact real value.
 
     Args:
         value: The exact real value.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Equal endpoints for rationals, or an open isolating interval for an irrational root.
@@ -510,7 +510,7 @@ def refine[T: Copyable & Deinitable](value: Real, width: T, mut budget: Budget) 
     return _plain(real_root(core.polynomial, interval.low, interval.high, budget), budget)
 
 
-def refine[T: Copyable & Deinitable](value: Real, width: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Real:
+def refine[T: Copyable & Deinitable](value: Real, width: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Real:
     """Return the same exact root with a narrower rational enclosure.
 
     The refined result retains a root witness. Its earlier arithmetic derivation remains on the original value.
@@ -521,7 +521,7 @@ def refine[T: Copyable & Deinitable](value: Real, width: T, *, max_steps: UInt64
     Args:
         value: The exact value; the input remains unchanged.
         width: A positive exact bound on the returned interval width.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The computed result, with its evidence retained.
@@ -555,7 +555,7 @@ def approximate[T: Copyable & Deinitable](value: Real, width: T, mut budget: Bud
     return core.low.add(core.high, budget).mul(QQ(Rational(2)).inverse(budget), budget).value
 
 
-def approximate[T: Copyable & Deinitable](value: Real, width: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Rational:
+def approximate[T: Copyable & Deinitable](value: Real, width: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Rational:
     """Return the rational midpoint of an explicitly narrowed enclosure.
 
     Parameters:
@@ -564,7 +564,7 @@ def approximate[T: Copyable & Deinitable](value: Real, width: T, *, max_steps: U
     Args:
         value: The exact value to approximate.
         width: A positive interval-width target.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A rational approximation with absolute error less than width/2; exact for rational inputs.
@@ -616,7 +616,7 @@ def evaluate[I: Iterable, X: Copyable & Deinitable](coefficients: I, point: X, m
     return result^
 
 
-def evaluate[I: Iterable, X: Copyable & Deinitable](coefficients: I, point: X, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Real:
+def evaluate[I: Iterable, X: Copyable & Deinitable](coefficients: I, point: X, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Real:
     """Evaluate ascending real coefficients exactly with one work allowance.
 
     Parameters:
@@ -626,7 +626,7 @@ def evaluate[I: Iterable, X: Copyable & Deinitable](coefficients: I, point: X, *
     Args:
         coefficients: Ascending real coefficients, including exact algebraic values.
         point: The evaluation scalar or ordered coordinate tuple.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The evaluated scalar; algebraic results retain the evaluation proof.
@@ -749,7 +749,7 @@ struct Specialization[P: Copyable & Deinitable]( _Archive, Copyable, Movable, It
             var field742 = (field743^, field744^)
             _grow(field740, budget)
             field740.append(field742^)
-        var field739 = _common.Values[Tuple[Self.P, Real], 1](field740^, reader.number(UInt64.MAX, budget), budget)
+        var field739 = _common.Values[Tuple[Self.P, Real], 1](field740^, reader.number(UInt64.max, budget), budget)
         return Self(field737^, field739^)
 
 @fieldwise_init
@@ -806,7 +806,7 @@ def check[P: Copyable & Deinitable](result: Specialization[P], mut budget: Budge
     return True
 
 
-def check[P: Copyable & Deinitable](result: Specialization[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable](result: Specialization[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify a specialization against its retained input and assignments.
 
     Parameters:
@@ -814,7 +814,7 @@ def check[P: Copyable & Deinitable](result: Specialization[P], *, max_steps: UIn
 
     Args:
         result: The result whose retained evidence or values are being inspected.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the evidence binds the specialized coefficients to the original
@@ -827,7 +827,7 @@ def check[P: Copyable & Deinitable](result: Specialization[P], *, max_steps: UIn
     return check(result, budget)
 
 
-comptime _AnyReal[previous: Bool, T: Movable] = previous or T == Real
+comptime _AnyReal[previous: Bool, T: AnyType] = previous or T == Real
 comptime _HasReal[T: type_of(Tuple)] = T.Ts.reduce[False, _AnyReal]
 
 
@@ -869,7 +869,7 @@ def coefficients[P: Copyable & Deinitable](value: Specialization[P], mut budget:
     return Values[Real, 4](result^, 0, budget)
 
 
-def coefficients[P: Copyable & Deinitable](value: Specialization[P], *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[Real, 4]:
+def coefficients[P: Copyable & Deinitable](value: Specialization[P], *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[Real, 4]:
     """Materialize the remaining univariate algebraic coefficient sequence.
 
     Parameters:
@@ -878,7 +878,7 @@ def coefficients[P: Copyable & Deinitable](value: Specialization[P], *, axis: In
     Args:
         value: The value to convert or inspect.
         axis: The zero-based polynomial axis; defaults to zero.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Ascending exact algebraic coefficients of the remaining univariate polynomial.
@@ -947,7 +947,7 @@ def compare_checked[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b:
     return Comparison(ArcPointer(_ComparisonData(_copy_witness(left.witness(), budget), _copy_witness(right.witness(), budget), proof^)))
 
 
-def compare_checked[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Comparison:
+def compare_checked[A: Copyable & Deinitable, B: Copyable & Deinitable](a: A, b: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Comparison:
     """Compare exact real values and retain the ordering proof.
 
     Parameters:
@@ -988,7 +988,7 @@ def sign_checked[A: Copyable & Deinitable](value: A, mut budget: Budget) raises 
     return compare_checked(value, 0, budget)
 
 
-def sign_checked[A: Copyable & Deinitable](value: A, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Comparison:
+def sign_checked[A: Copyable & Deinitable](value: A, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Comparison:
     """Determine the exact sign and retain its comparison with zero.
 
     Parameters:
@@ -1024,7 +1024,7 @@ def check(result: Comparison, mut budget: Budget) raises PolyError -> Bool:
     return check_algebraic_comparison(result._data[].left, result._data[].right, result._data[].proof, budget)
 
 
-def check(result: Comparison, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(result: Comparison, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify an exact algebraic comparison without trusting its relation flag.
 
     Args:
@@ -1062,7 +1062,7 @@ def ascomplex[A: Copyable & Deinitable, B: Copyable & Deinitable](real: A, imag:
     return Complex(asreal(real, budget), asreal(imag, budget))
 
 
-def ascomplex[A: Copyable & Deinitable, B: Copyable & Deinitable](real: A, imag: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Complex:
+def ascomplex[A: Copyable & Deinitable, B: Copyable & Deinitable](real: A, imag: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Complex:
     """Build an exact complex value from two real components with one work limit.
 
     Parameters:
@@ -1103,7 +1103,7 @@ def ascomplex[T: Copyable & Deinitable](value: T, mut budget: Budget) raises Pol
     return _convert[5](value, NoContext(), budget)
 
 
-def ascomplex[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Complex:
+def ascomplex[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Complex:
     """Embed an exact scalar in the complex algebraic field with one work limit.
 
     Parameters:
@@ -1140,7 +1140,7 @@ def conjugate(value: Complex, mut budget: Budget) raises PolyError -> Complex:
     return Complex(value.real(), value.imag().neg(budget))
 
 
-def conjugate(value: Complex, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Complex:
+def conjugate(value: Complex, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Complex:
     """Conjugate an exact complex value with one work limit.
 
     Args:
@@ -1173,7 +1173,7 @@ def check(value: Complex, mut budget: Budget) raises PolyError -> Bool:
     return check(value.real(), budget) and check(value.imag(), budget)
 
 
-def check(value: Complex, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(value: Complex, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Check both exact complex components with one work limit.
 
     Args:
@@ -1228,7 +1228,7 @@ def coefficients[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable
     return _values_from_core[k](values^, core.ring, budget)
 
 
-def coefficients[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](value: I, *, axis: Int = 0, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Values[_Scalar[_Kind[C]], _Kind[C]] where _Element[I] == Tuple[P, C]:
+def coefficients[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](value: I, *, axis: Int = 0, max_steps: UInt64 = UInt64.max) raises PolyError -> Values[_Scalar[_Kind[C]], _Kind[C]] where _Element[I] == Tuple[P, C]:
     """Extract one algebraic coefficient axis with one work allowance.
 
     Parameters:
@@ -1277,7 +1277,7 @@ def check[P: Copyable & Deinitable](result: AlgebraicSpecialization[P], mut budg
     return _specialized._check(result, budget)
 
 
-def check[P: Copyable & Deinitable](result: AlgebraicSpecialization[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable](result: AlgebraicSpecialization[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify a specialization against its retained input and assignments.
 
     Parameters:
@@ -1285,7 +1285,7 @@ def check[P: Copyable & Deinitable](result: AlgebraicSpecialization[P], *, max_s
 
     Args:
         result: The result whose retained evidence or values are being inspected.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the evidence binds the specialized coefficients to the original

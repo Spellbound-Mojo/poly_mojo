@@ -239,14 +239,17 @@ def gcd[C: CoefficientRing](f: SparsePoly[C], h: SparsePoly[C], mut budget: Budg
         a = _exact_poly(f, common, budget)
         b = _exact_poly(h, common, budget)
     var proof: Optional[CoprimalityCertificate[C]] = None
-    var bezout: Optional[Tuple[SparsePoly[C], SparsePoly[C]]] = None
+    comptime BezoutPair = Tuple[SparsePoly[C], SparsePoly[C]]
+    var bezout: Optional[BezoutPair] = None
     if certify_maximal:
         comptime if conforms_to(C, CoefficientField):
             var variables = _variables(f, h, budget)
             if len(variables) <= 1:
                 var variable = variables[0] if len(variables) else Int64(0)
                 var triple = _extended(DensePoly[C].from_sparse(f, budget, variable=variable), DensePoly[C].from_sparse(h, budget, variable=variable), budget)
-                bezout = (triple[1].to_sparse(f.order, budget), triple[2].to_sparse(f.order, budget))
+                # Restore the original coefficient type after the field refinement.
+                var pair = (triple[1].to_sparse(f.order, budget), triple[2].to_sparse(f.order, budget))
+                bezout = rebind_var[Optional[BezoutPair]](Optional(pair^))
         if not bezout and not common.is_zero():
             proof = coprimality_certificate(a, b, budget)
             if not proof:

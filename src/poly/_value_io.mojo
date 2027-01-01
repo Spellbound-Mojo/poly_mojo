@@ -129,7 +129,7 @@ def _read_scalar[T: Copyable & Deinitable, S: PolynomialTextSource](mut reader: 
         return rebind_var[T](reader.scalar[Real if T == Real else Complex](budget))
     elif T == ModInt:
         var ctx = Modulus(modulus, budget)
-        var value = reader.number(UInt64.MAX, budget)
+        var value = reader.number(UInt64.max, budget)
         if value >= modulus:
             raise _bad("noncanonical modular coefficient")
         return rebind_var[T](ModInt(value, ctx))
@@ -414,7 +414,7 @@ def _read[T: Copyable & Deinitable, S: PolynomialTextSource](mut reader: _Reader
         else:
             var modulus = UInt64(0)
             comptime if k == 3:
-                modulus = reader.number(UInt64.MAX, budget)
+                modulus = reader.number(UInt64.max, budget)
                 _ = Modulus(modulus, budget)
             comptime if F == _Fraction:
                 comptime if k >= 0:
@@ -455,7 +455,7 @@ def _read[T: Copyable & Deinitable, S: PolynomialTextSource](mut reader: _Reader
                         var pairs = List[Tuple[Int64, UInt32]]()
                         for j in range(length):
                             var axis = reader.identifier(budget)
-                            var power = UInt32(reader.number(UInt64(UInt32.MAX), budget))
+                            var power = UInt32(reader.number(UInt64(UInt32.max), budget))
                             if axis < 0 or axis >= Int64(sparse._width[V._Power]()) or not power or (j and axis <= pairs[j - 1][0]):
                                 raise _bad("noncanonical sparse power")
                             _grow(pairs, budget)
@@ -480,7 +480,7 @@ def _read[T: Copyable & Deinitable, S: PolynomialTextSource](mut reader: _Reader
                         var pairs = List[Tuple[Int64, UInt32]]()
                         for j in range(length):
                             var axis = reader.identifier(budget)
-                            var power = UInt32(reader.number(UInt64(UInt32.MAX), budget))
+                            var power = UInt32(reader.number(UInt64(UInt32.max), budget))
                             if axis < 0 or axis >= Int64(sparse._width[V._Power]()) or not power or (j and axis <= pairs[j - 1][0]):
                                 raise _bad("noncanonical sparse power")
                             _grow(pairs, budget)
@@ -547,6 +547,6 @@ def _read[T: Copyable & Deinitable, S: PolynomialTextSource](mut reader: _Reader
     else:
         var modulus = UInt64(0)
         comptime if T == ModInt:
-            modulus = reader.number(UInt64.MAX, budget)
+            modulus = reader.number(UInt64.max, budget)
             _ = Modulus(modulus, budget)
         return _read_scalar[T](reader, modulus, budget)

@@ -60,7 +60,7 @@ def main() raises:
     assert_true(bad)
     var work = Budget()
     _ = dense.asarray([a.copy()], work, context=fc)
-    var spent = UInt64.MAX - work.remaining()
+    var spent = UInt64.max - work.remaining()
     var exact = Budget(spent)
     _ = dense.asarray([a.copy()], exact, context=fc)
     assert_equal(exact.remaining(), UInt64(0))

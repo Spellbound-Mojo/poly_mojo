@@ -47,7 +47,7 @@ def signs(mut c: Checker, mut work: Budget) raises:
         c.check(result[i] == _sign_at(huge, points[i], work), "wide homogeneous Horner remains exact")
 
     var square = polynomial([0, 0, 1], work)
-    points = [QQ(Rational(Int64.MAX)), QQ(Rational(Int64.MIN)), QQ(Rational(1, Integer(1) << 63))]
+    points = [QQ(Rational(Int64.max)), QQ(Rational(Int64.min)), QQ(Rational(1, Integer(1) << 63))]
     stats = _SignStats()
     result = _signs_at(square, points, stats, work)
     c.check(stats.big_points == 3, "product, denominator and signed-minimum overflow fall back")
@@ -123,7 +123,7 @@ def stacks(mut c: Checker, mut work: Budget) raises:
     bad.leading[0] = QQ(Rational(-1))
     c.check(rejected(inputs, bad, work), "forged leading sign")
     bad = stack.copy()
-    bad.multiplicities[0][0] = Int.MAX
+    bad.multiplicities[0][0] = Int.max
     c.check(rejected(inputs, bad, work), "huge multiplicity rejected before exponentiation")
     bad = stack.copy()
     bad.multiplicities[0][0] = -1
@@ -188,7 +188,7 @@ def stacks(mut c: Checker, mut work: Budget) raises:
         var measured = Budget()
         stats = _SignStats()
         c.check(_check_final_stack(inputs, stack, stats, measured, vectorized=Bool(mode)), "measure exact verification budget")
-        var needed = UInt64.MAX - measured.remaining()
+        var needed = UInt64.max - measured.remaining()
         limited = Budget(needed - 1)
         saw_limit = False
         stats = _SignStats()

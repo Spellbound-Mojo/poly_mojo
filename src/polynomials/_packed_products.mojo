@@ -308,7 +308,7 @@ def _integer(words: Tuple[UInt64, UInt64, UInt64]) -> Integer:
             if w1 == 0:
                 w2 += 1
     if w1 == 0 and w2 == 0:
-        if w0 <= UInt64(Int64.MAX):
+        if w0 <= UInt64(Int64.max):
             var v = Int64(w0)
             return Integer(-v if negative else v)
         if not negative:
@@ -994,7 +994,7 @@ def _division_core[C: CoefficientRing, terms: Bool](f_keys: List[UInt64], f_term
     for prefix in dividend_prefix:
         pending.append(prefix)
     var next_dividend = len(dividend_prefix) - 1
-    var last = UInt64.MAX
+    var last = UInt64.max
     var heap = _MaxHeap(pending^)
     while heap.size():
         var t = heap.pop()
@@ -1452,7 +1452,7 @@ def _recurrence[C: CoefficientRing](f: SparsePoly[C], k: Int, mut budget: Budget
         var denominator = fc[0] * Int128(d - k * fd[0])
         var quotient: Int128
         # Most sums fit a word, where division is a machine instruction.
-        if Int128(Int64.MIN) < sum and sum <= Int128(Int64.MAX) and Int128(Int64.MIN) < denominator and denominator <= Int128(Int64.MAX):
+        if Int128(Int64.min) < sum and sum <= Int128(Int64.max) and Int128(Int64.min) < denominator and denominator <= Int128(Int64.max):
             var word = Int64(sum)
             var by = Int64(denominator)
             if word % by != 0:

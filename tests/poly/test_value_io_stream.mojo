@@ -67,7 +67,7 @@ def fragmented[T: Copyable & Deinitable](value: T) raises:
         assert_equal(io.dumps(copy), text)
     var work = Budget()
     _ = io.load[T](Source(text.copy(), 0, 1, False), work)
-    var spent = UInt64.MAX - work.remaining()
+    var spent = UInt64.max - work.remaining()
     var exact = Budget(spent)
     _ = io.load[T](Source(text.copy(), 0, 1, False), exact)
     assert_equal(exact.remaining(), UInt64(0))

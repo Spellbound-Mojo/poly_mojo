@@ -9,7 +9,7 @@ def to_sparse[I: Iterable](values: I, mut budget: Budget) raises PolyError -> sp
     """Convert ascending coefficients to nonzero (power, coefficient) terms.
 
     The coefficient domain and modulus are retained. Dense powers that exceed
-    UInt32.MAX raise CAPACITY. Input preparation and conversion share the budget.
+    UInt32.max raise CAPACITY. Input preparation and conversion share the budget.
 
     Parameters:
         I: The inferred input iterable type.
@@ -34,7 +34,7 @@ def to_sparse[I: Iterable](values: I, mut budget: Budget) raises PolyError -> sp
     return sparse.Array[Int, k](p._core[].to_sparse(order, budget), budget)
 
 
-def to_sparse[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> sparse.Array[Int, _Kind[_Element[I]]]:
+def to_sparse[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> sparse.Array[Int, _Kind[_Element[I]]]:
     """Convert dense coefficients to sparse terms with an optional work limit.
 
     Parameters:
@@ -42,7 +42,7 @@ def to_sparse[I: Iterable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises 
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The univariate nonzero terms, preserving domain and modulus.
@@ -83,7 +83,7 @@ def to_dense[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
     return dense.Array[k](DensePoly[_Ring[k]].from_sparse(p._core[], budget, variable=Optional(Int64(0))), budget)
 
 
-def to_dense[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> dense.Array[_Kind[C]] where _Element[I] == Tuple[P, C]:
+def to_dense[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](values: I, *, max_steps: UInt64 = UInt64.max) raises PolyError -> dense.Array[_Kind[C]] where _Element[I] == Tuple[P, C]:
     """Convert univariate sparse terms to dense coefficients with a work limit.
 
     Parameters:
@@ -93,7 +93,7 @@ def to_dense[I: Iterable, P: Copyable & Deinitable, C: Copyable & Deinitable](va
 
     Args:
         values: The coefficient sequence, sparse terms, or prepared array.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The ascending coefficients, including zeros for missing powers.
@@ -130,7 +130,7 @@ def to_sparse[D: NumericDomain](values: dense.NumericArray[D], mut budget: Budge
     return sparse.NumericArray[Int, D](NumericSparsePoly[D].from_dense(values._core[], order, context, budget), budget)
 
 
-def to_sparse[D: NumericDomain](values: dense.NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> sparse.NumericArray[Int, D]:
+def to_sparse[D: NumericDomain](values: dense.NumericArray[D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> sparse.NumericArray[Int, D]:
     """Convert numerical dense coefficients to sparse terms.
 
     Parameters:
@@ -139,7 +139,7 @@ def to_sparse[D: NumericDomain](values: dense.NumericArray[D], *, context: D.Con
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The result described above.
@@ -173,7 +173,7 @@ def to_dense[P: Copyable & Deinitable, D: NumericDomain](values: sparse.NumericA
     return dense.NumericArray[D](values._core[].to_dense(0, context, budget), budget)
 
 
-def to_dense[P: Copyable & Deinitable, D: NumericDomain](values: sparse.NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.MAX) raises PolyError -> dense.NumericArray[D]:
+def to_dense[P: Copyable & Deinitable, D: NumericDomain](values: sparse.NumericArray[P, D], *, context: D.Context, max_steps: UInt64 = UInt64.max) raises PolyError -> dense.NumericArray[D]:
     """Convert numerical sparse terms to ascending coefficients.
 
     Parameters:
@@ -183,7 +183,7 @@ def to_dense[P: Copyable & Deinitable, D: NumericDomain](values: sparse.NumericA
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         context: Explicit output precision, rounding settings, or ball working precision.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The result described above.

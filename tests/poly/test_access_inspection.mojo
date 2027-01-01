@@ -35,7 +35,7 @@ def main() raises:
         assert_true(rejected)
     var budget = Budget()
     _ = sparse.leading_term(p, budget, order="grevlex")
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     var exact = Budget(used)
     _ = sparse.leading_term(p, exact, order="grevlex")
     assert_equal(exact.remaining(), UInt64(0))

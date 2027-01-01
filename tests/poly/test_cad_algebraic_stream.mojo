@@ -31,7 +31,7 @@ def main() raises:
     _ = cad.project([small.copy()])
     budget = Budget()
     var result = cad.project([small.copy()], budget)
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     assert_true(cad.check(cad.project([small.copy()], max_steps=used)))
     rejected = False
     try:
@@ -41,7 +41,7 @@ def main() raises:
     assert_true(rejected)
     budget = Budget()
     assert_true(cad.check(result, budget))
-    used = UInt64.MAX - budget.remaining()
+    used = UInt64.max - budget.remaining()
     assert_true(cad.check(result, max_steps=used))
     rejected = False
     try:

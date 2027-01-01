@@ -9,7 +9,7 @@ from std.testing import assert_true, assert_equal
 def _checker[P: Copyable & Deinitable, k: Int](value: rational.Function[P, k]) raises:
     var budget = Budget()
     assert_true(rational.check(value, budget))
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     assert_true(used > 0)
     assert_true(rational.check(value, max_steps=used))
     var limited = False
@@ -24,7 +24,7 @@ def _checker[P: Copyable & Deinitable, k: Int](value: rational.Function[P, k]) r
 def _checker[P: Copyable & Deinitable, k: Int](value: rational.PartialFractions[P, k]) raises:
     var budget = Budget()
     assert_true(rational.check(value, budget))
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     assert_true(used > 0)
     assert_true(rational.check(value, max_steps=used))
     var limited = False
@@ -39,7 +39,7 @@ def _checker[P: Copyable & Deinitable, k: Int](value: rational.PartialFractions[
 def _checker[P: Copyable & Deinitable, k: Int](value: rational.Expansion[P, k]) raises:
     var budget = Budget()
     assert_true(rational.check(value, budget))
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     assert_true(used > 0)
     assert_true(rational.check(value, max_steps=used))
     var limited = False
@@ -57,7 +57,7 @@ def main() raises:
     var denominator = dense.asarray([0, 2, 2])
     var budget = Budget()
     var f = rational.asarray(numerator, denominator, budget)
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     assert_true(rational.check(rational.asarray(numerator, denominator, max_steps=used)))
     var limited = False
     try:
@@ -74,7 +74,7 @@ def main() raises:
     _ = rational.partial_fractions(source)
     budget = Budget()
     var parts = rational.partial_fractions(source, budget)
-    used = UInt64.MAX - budget.remaining()
+    used = UInt64.max - budget.remaining()
     assert_true(rational.check(rational.partial_fractions(source, max_steps=used)))
     limited = False
     try:

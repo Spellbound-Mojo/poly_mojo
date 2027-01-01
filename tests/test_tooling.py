@@ -34,7 +34,7 @@ TEST_ONLY = dict(url='https://example.invalid/kernel.git', commit='0' * 40,
 
 
 def with_test_dependency():
-    return patch.dict(deps.DEPS, {'apn_mojo': deps.DEPS['apn_mojo'], 'kernel': TEST_ONLY}, clear=True)
+    return patch.dict(deps.DEPS, {'kernel': TEST_ONLY}, clear=True)
 
 
 class DependencyTests(unittest.TestCase):
@@ -47,36 +47,46 @@ class DependencyTests(unittest.TestCase):
             declared.write_text(json.dumps({'kernel': {k: v for k, v in TEST_ONLY.items() if k != 'test_only'}}))
             self.assertEqual(packages.test_dependencies(root), {'kernel': TEST_ONLY})
 
-    def test_default_never_accesses_private_dependency(self):
-        def public_only(name, spec):
-            if spec.get('test_only'):
-                raise AssertionError('library build attempted a private checkout')
-            return Path('/public') / name
+    def test_apn_fingerprint_includes_nested_modules(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(sys, 'prefix', folder):
+            root = Path(folder) / 'lib/mojo/apn_mojo'
+            with self.assertRaisesRegex(SystemExit, 'Missing APN Mojo'):
+                deps.apn_source()
+            (root / 'numbers').mkdir(parents=True)
+            (root / '__init__.mojo').write_text('')
+            module = root / 'numbers/int.mojo'
+            module.write_text('# first')
+            base, first = deps.apn_source()
+            self.assertEqual(base / first['packages'][0], root)
+            module.write_text('# second')
+            self.assertNotEqual(first['sha256'], deps.apn_source()[1]['sha256'])
 
+    def test_default_never_fetches_sources(self):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder).resolve() / 'build'
+            installed = Path(folder) / 'lib/mojo', dict(sha256='source-hash', packages=['apn_mojo'])
             with with_test_dependency(), \
-                    patch.object(deps, 'checkout', side_effect=public_only) as checkout, \
-                    patch.object(deps, 'pins_of', return_value={}), \
+                    patch.object(deps, 'apn_source', return_value=installed), \
+                    patch.object(deps, 'checkout') as checkout, \
                     patch.object(deps, 'precompile') as precompile, \
-                    patch.object(sys, 'argv', ['deps.py', '--output', str(output)]), \
-                    contextlib.redirect_stdout(io.StringIO()):
+                    patch.object(sys, 'argv', ['deps.py', '--output', str(output)]):
                 self.assertEqual(deps.main(), 0)
-            self.assertEqual([c.args[0] for c in checkout.call_args_list], ['apn_mojo'])
-            self.assertEqual(precompile.call_args.args[3], output)
+            checkout.assert_not_called()
+            precompile.assert_called_once_with('apn_mojo', installed[1], installed[0], output)
             self.assertFalse((output / 'kernel').exists())
 
     def test_test_dependencies_require_opt_in_and_separate_output(self):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder).resolve() / 'build'
             with with_test_dependency(), \
+                    patch.object(deps, 'apn_source', return_value=(Path('/lib/mojo'), {})), \
                     patch.object(deps, 'checkout', side_effect=lambda name, spec: Path('/sources') / name) as checkout, \
                     patch.object(deps, 'pins_of', return_value={}), \
                     patch.object(deps, 'precompile') as precompile, \
                     patch.object(sys, 'argv', ['deps.py', '--output', str(output), '--with-tests']), \
                     contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(deps.main(), 0)
-            self.assertEqual([c.args[0] for c in checkout.call_args_list], ['apn_mojo', 'kernel'])
+            self.assertEqual([c.args[0] for c in checkout.call_args_list], ['kernel'])
             self.assertEqual([c.args[3] for c in precompile.call_args_list], [output, output / 'kernel'])
             self.assertEqual(precompile.call_args.args[4], ('-I', str(output)))
 
@@ -344,7 +354,7 @@ class SharedBuildTests(unittest.TestCase):
             source.mkdir(parents=True)
             (source / '__init__.mojo').write_text('')
         (self.output / 'apn_mojo.mojoc').write_bytes(b'pinned dependency')
-        (self.output / 'apn_mojo.commit').write_text('pinned-commit\n')
+        (self.output / 'apn_mojo.sha256').write_text('pinned-digest\n')
         for module in (build_state, library_builder, suite, check_array_api, verify_docs_examples, check_rejections):
             self.stack.enter_context(patch.object(module, 'ROOT', self.root))
         self.commands = []
@@ -465,7 +475,7 @@ class SharedBuildTests(unittest.TestCase):
 
     def test_replaced_package_and_dependency_are_rejected(self):
         self.build()
-        for name in ('poly.mojoc', 'apn_mojo.mojoc', 'apn_mojo.commit'):
+        for name in ('poly.mojoc', 'apn_mojo.mojoc', 'apn_mojo.sha256'):
             with self.subTest(name=name):
                 path = self.output / name
                 original = path.read_bytes()

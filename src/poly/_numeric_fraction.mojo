@@ -143,7 +143,7 @@ struct Enclosure[E: _QuotientInput, D: NumericDomain](_Archive, Copyable, Movabl
         _ = numeric_bounds[Self.D](self._value[], budget)
         return self._value[].copy()
 
-    def value(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Self.D.Scalar:
+    def value(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Self.D.Scalar:
         """Copy the enclosing value with a bounded work allowance.
 
         Args:
@@ -277,7 +277,7 @@ struct AdaptiveEnclosure[E: _QuotientInput, D: NumericDomain](_Archive, Copyable
         _ = numeric_bounds[Self.D](self._value.value()[], budget)
         return self._value.value()[].copy()
 
-    def value(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Self.D.Scalar:
+    def value(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Self.D.Scalar:
         """Copy the finite quotient enclosure under a work limit.
 
         Args:

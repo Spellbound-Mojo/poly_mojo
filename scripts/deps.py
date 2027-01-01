@@ -1,29 +1,14 @@
-"""Fetch and precompile this repository's pinned dependencies.
+"""Precompile the locked APN Mojo sources installed by Pixi.
 
-Each dependency is a git repository at a pinned commit. It is checked out
-into `.cache/deps/NAME` and its packages are precompiled, in the order of
-DEPS, into the build directory (or its kernel subdirectory for test-only
-packages). Library consumers use `-I build`. The script never touches a
-local checkout of a dependency, which may hold someone's unrelated work.
-
-Consistency: every repository pins all of its transitive dependencies, and
-its pins must equal those of the repositories it depends on. After fetching
-a dependency, this script reads that repository's own `scripts/deps.py` and
-fails if any shared dependency is pinned at a different commit.
-
-A dependency with `commit=None` is declared but not yet pinned; it is
-skipped with a notice. A dependency with `test_only=True` is built for the
-tests but may not be imported by `src/` (scripts/packages.py's graph does not
-list it). Test-only dependencies come from an optional kernel suite's
-`tests/kernel/deps.json` and are excluded by default. With --with-tests, their
-packages and stamps go in OUTPUT/kernel, separate from the library packages.
-
-Use --tests-only after the library build to prepare kernel packages without
-rebuilding public dependencies. All preparation commands take the library build
-lock so they cannot replace packages used by running tests.
+Optional test-only dependencies still come from the pinned git repositories
+in tests/kernel/deps.json. They are built into OUTPUT/kernel only on request.
+Use --tests-only to add them without replacing the shared library build.
+All preparation commands take the library build lock.
 """
 import argparse
 import ast
+import hashlib
+import sys
 from pathlib import Path
 import subprocess
 
@@ -31,10 +16,20 @@ from build_state import build_lock, compiler_identity, validate
 from packages import test_dependencies
 
 ROOT = Path(__file__).resolve().parent.parent
-DEPS = {
-    'apn_mojo': dict(url='https://github.com/Spellbound-Mojo/apn_mojo.git', commit='71d54e0f3c6bb1139f51db12885a6cd6a8cc2886', packages=['src/apn_mojo']),
-}
-DEPS.update(test_dependencies())
+DEPS = test_dependencies()
+
+
+def apn_source():
+    """Fingerprint the installed package, including nested source modules."""
+    base = Path(sys.prefix) / 'lib' / 'mojo'
+    source = base / 'apn_mojo'
+    if not (source / '__init__.mojo').is_file():
+        raise SystemExit('Missing APN Mojo sources. Run `pixi install --locked` and use `pixi run --locked`.')
+    digest = hashlib.sha256()
+    for path in sorted(source.rglob('*.mojo')):
+        digest.update(path.relative_to(source).as_posix().encode() + b'\0')
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return base, dict(sha256=digest.hexdigest(), packages=['apn_mojo'])
 
 
 def git(*args, cwd):
@@ -72,12 +67,13 @@ def pins_of(folder):
 
 
 def precompile(name, spec, folder, output, extra=()):
-    """Reuse packages only when both their source commit and compiler match."""
-    stamp = output / f'{name}.commit'
+    """Reuse packages only when both the source and compiler match."""
+    key = 'sha256' if 'sha256' in spec else 'commit'
+    stamp = output / f'{name}.{key}'
     compiler_stamp = output / f'{name}.compiler'
     compiler = compiler_identity()
     targets = [output / f'{Path(p).name}.mojoc' for p in spec['packages']]
-    if (stamp.is_file() and stamp.read_text().strip() == spec['commit']
+    if (stamp.is_file() and stamp.read_text().strip() == spec[key]
             and compiler_stamp.is_file() and compiler_stamp.read_text().strip() == compiler
             and all(t.is_file() for t in targets)):
         return
@@ -88,7 +84,7 @@ def precompile(name, spec, folder, output, extra=()):
         cmd = ['mojo', 'precompile', '-I', str(output), *extra, str(folder / package), '-o', str(target)]
         print(' '.join(cmd), flush=True)
         subprocess.run(cmd, cwd=ROOT, check=True)
-    stamp.write_text(spec['commit'] + '\n')
+    stamp.write_text(spec[key] + '\n')
     compiler_stamp.write_text(compiler + '\n')
 
 
@@ -96,13 +92,13 @@ def prepare(output, *, with_tests=False, tests_only=False):
     """Build library dependencies, optionally adding isolated kernel test packages."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    if not tests_only:
+        base, apn = apn_source()
+        precompile('apn_mojo', apn, base, output)
+    if not (with_tests or tests_only):
+        return 0
     problems = []
     for name, spec in DEPS.items():
-        test_only = spec.get('test_only', False)
-        if tests_only and not test_only:
-            continue
-        if test_only and not (with_tests or tests_only):
-            continue
         if spec['commit'] is None:
             print(f'{name}: not pinned yet; skipped')
             continue
@@ -110,10 +106,9 @@ def prepare(output, *, with_tests=False, tests_only=False):
         for shared, commit in pins_of(folder).items():
             if shared in DEPS and DEPS[shared]['commit'] not in (None, commit):
                 problems.append(f'{name} pins {shared} at {commit[:12]}, this repository at {DEPS[shared]["commit"][:12]}')
-        destination = output / 'kernel' if test_only else output
+        destination = output / 'kernel'
         destination.mkdir(parents=True, exist_ok=True)
-        extra = ('-I', str(output)) if test_only else ()
-        precompile(name, spec, folder, destination, extra)
+        precompile(name, spec, folder, destination, ('-I', str(output)))
         print(f'{name} at {spec["commit"][:12]}: ok')
     if problems:
         print('inconsistent pins:\n  ' + '\n  '.join(problems))

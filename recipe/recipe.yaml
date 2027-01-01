@@ -1,0 +1,57 @@
+context:
+  version: "1.0.3"
+  mojo_version: "==1.3.0"
+  apn_mojo_version: "==1.0.3"
+
+package:
+  name: poly_mojo
+  version: ${{ version }}
+
+source:
+  - path: ..
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    # Ship both import roots as portable Mojo source, as in APN Mojo.
+    - mkdir -p "$PREFIX/lib/mojo"
+    - cp -R src/poly src/polynomials "$PREFIX/lib/mojo/"
+
+requirements:
+  run:
+    - mojo ${{ mojo_version }}
+    - apn_mojo ${{ apn_mojo_version }}
+
+tests:
+  - package_contents:
+      files:
+        - lib/mojo/poly/__init__.mojo
+        - lib/mojo/polynomials/__init__.mojo
+  - script:
+      - mojo run --Werror docs/examples/tutorial_first.mojo
+      - mojo run --Werror docs/examples/tutorial_roots.mojo
+      - mojo run --Werror docs/examples/tutorial_numerical.mojo
+    files:
+      source:
+        - docs/examples/tutorial_first.mojo
+        - docs/examples/tutorial_roots.mojo
+        - docs/examples/tutorial_numerical.mojo
+
+about:
+  homepage: https://spellbound-mojo.github.io/poly_mojo/
+  repository: https://github.com/Spellbound-Mojo/poly_mojo
+  documentation: https://spellbound-mojo.github.io/poly_mojo/
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - licenses/SymPy.txt
+    - licenses/Z3.txt
+    - licenses/SMT-RAT.txt
+  summary: Exact and validated polynomial algebra for Mojo, with independently checkable certificates
+
+extra:
+  maintainers:
+    - anatolvitold
+  project_name:
+    - Poly Mojo

@@ -92,11 +92,11 @@ def check_accumulate(mut c: Checker) raises:
         # All-ones limbs now and then, for the longest carries.
         var ones = step % 5 == 0
         for i in range(na):
-            a[i] = UInt64.MAX if ones else rng.next()
+            a[i] = UInt64.max if ones else rng.next()
         for i in range(nb):
-            b[i] = UInt64.MAX if ones else rng.next()
+            b[i] = UInt64.max if ones else rng.next()
         for i in range(width):
-            data[i] = UInt64.MAX if ones else rng.next()
+            data[i] = UInt64.max if ones else rng.next()
         var modulus = Integer(1) << Integer(64 * width)
         var product = limbs_value(a) * limbs_value(b)
         var subtract = rng.below(2) == 0
@@ -130,11 +130,11 @@ def check_digit_products(mut c: Checker) raises:
             var b = List[UInt64](length=nb, fill=0)
             var data = List[UInt64](length=width, fill=0)
             for i in range(na):
-                a[i] = UInt64.MAX if ones else rng.next()
+                a[i] = UInt64.max if ones else rng.next()
             for i in range(nb):
-                b[i] = UInt64.MAX if ones else rng.next()
+                b[i] = UInt64.max if ones else rng.next()
             for i in range(width):
-                data[i] = UInt64.MAX if ones else rng.next()
+                data[i] = UInt64.max if ones else rng.next()
             var x = padded_digits(a)
             var y = padded_digits(b)
             var dx = len(x) - 2 * _PAD

@@ -197,7 +197,7 @@ def check[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deini
         return check_interpolation(rebind[DensePoly[F]](p), rebind[List[F]](proof.points), rebind[List[F]](proof.values), budget)
 
 
-def check[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the exact relation claimed by a retained algebra result.
 
     GCD checks establish maximality up to a unit. Resultant checks establish an ideal-membership identity or the full determinant when produced by resultant_certified. Factorization checks over AA and QQbar also establish normalized irreducible factors with exact multiplicities. Other factorization checks establish product identities only; squarefree checks do not establish squarefreeness.
@@ -256,7 +256,7 @@ def value[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deini
         return _output[k, P, is_sparse](result._data[].input, budget)
 
 
-def value[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Array[k, P, is_sparse]:
+def value[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Array[k, P, is_sparse]:
     """Copy the polynomial value of a GCD, resultant, or interpolation result.
 
     Parameters:
@@ -309,7 +309,7 @@ def quotient[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & De
         return _output[k, P, is_sparse](proof.quotients[0], budget)
 
 
-def quotient[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Array[k, P, is_sparse]:
+def quotient[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Array[k, P, is_sparse]:
     """Copy the quotient of a checked division.
 
     Parameters:
@@ -360,7 +360,7 @@ def remainder[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & D
         return _output[k, P, is_sparse](proof.remainder, budget)
 
 
-def remainder[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Array[k, P, is_sparse]:
+def remainder[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Array[k, P, is_sparse]:
     """Copy the remainder of a checked division.
 
     Parameters:
@@ -412,7 +412,7 @@ def quotients[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & D
     return result_values^
 
 
-def quotients[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[_Array[k, P, is_sparse]]:
+def quotients[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[_Array[k, P, is_sparse]]:
     """Copy all quotients in the original divisor order.
 
     Parameters:
@@ -464,7 +464,7 @@ def cofactors[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & D
         return _output[k, P, is_sparse](proof.cofactors[0], budget), _output[k, P, is_sparse](proof.cofactors[1], budget)
 
 
-def cofactors[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Tuple[_Array[k, P, is_sparse], _Array[k, P, is_sparse]]:
+def cofactors[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Tuple[_Array[k, P, is_sparse], _Array[k, P, is_sparse]]:
     """Copy GCD cofactors or resultant identity multipliers.
 
     Parameters:
@@ -527,7 +527,7 @@ def unit[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinit
         comptime assert False, "this result has no factorization"
 
 
-def unit[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> _Scalar[k]:
+def unit[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> _Scalar[k]:
     """Copy the factorization scalar.
 
     Parameters:
@@ -602,7 +602,7 @@ def factors[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Dei
         comptime assert False, "this result has no factorization"
 
 
-def factors[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[_Array[k, P, is_sparse], Int]]:
+def factors[k: Int, P: Copyable & Deinitable, is_sparse: Bool, E: Copyable & Deinitable](result: Result[k, P, is_sparse, E], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[_Array[k, P, is_sparse], Int]]:
     """Copy factor polynomials and their positive multiplicities.
 
     Parameters:

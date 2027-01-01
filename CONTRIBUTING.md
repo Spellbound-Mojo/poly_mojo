@@ -16,10 +16,11 @@ pixi install --locked
 pixi run --locked build
 ```
 
-The build prepares apn_mojo in this checkout and writes all three library packages
-to `build/`. Use `pixi run --locked` for Mojo commands so the compiler and
-standard-library environment agree. Dependency commits are recorded in
-`scripts/deps.py`; the lockfile pins the tool environment.
+Pixi installs APN Mojo from Mojo Forge. The build fingerprints those sources
+and precompiles all three packages into `build/`. Keep the Mojo and APN Mojo
+versions in `pixi.toml` and `recipe/recipe.yaml` in sync, then refresh
+`pixi.lock`. Use `pixi run --locked` for Mojo commands so the compiler and
+standard library agree.
 
 ## Repository map
 
@@ -54,9 +55,9 @@ compiler docstring diagnostics are recorded in the same pass. Every test
 command below consumes these packages; none rebuilds the library or imports
 it from `src/`.
 
-The runtime suite compiles into one executable. Each test then runs in its own
-process, so an assertion failure does not stop the remaining checks. The runner
-caches that executable using the library build, test and helper sources, compiler
+The runtime suite compiles in four sequential batches by default. Each test
+runs in its own process, so an assertion failure does not stop the remaining
+checks. The runner caches each executable using the library build, sources, compiler
 settings, and generated entry points. An unchanged rerun performs no compilation.
 
 Select tests to execute by part of their path:
@@ -65,8 +66,8 @@ Select tests to execute by part of their path:
 pixi run --locked python scripts/suite.py --library-only --jobs 2 test_division
 ```
 
-The first runtime invocation builds the complete selected suite, even when you
-filter execution. Later filters reuse that executable. The full library route
+A filtered run builds only the batches containing selected tests. Subsequent
+runs reuse each unchanged batch. The full library route
 adds layering, independent fixtures, recorded docstring checks, and tooling tests:
 
 ```sh
@@ -82,8 +83,8 @@ pixi run --locked test-rejections --jobs 2
 
 Run both commands for library release validation; CI has separate steps for them.
 `--jobs` controls runtime test processes in the runtime suite and concurrent
-compiler calls in the rejection suite. Runtime compilation uses two compiler
-threads by default to limit peak memory. Set `--compiler-threads` explicitly
+compiler calls in the rejection suite. Runtime compilation uses one compiler
+thread by default to limit peak memory. Set `--compiler-threads` explicitly
 when the machine has enough RAM for more; this is separate from `--jobs`.
 The regular correctness suite uses O0 to keep compilation work and memory down.
 Use `--optimization 3` for a separate optimized suite when the machine has enough
@@ -116,9 +117,9 @@ so a build command cannot replace their packages while they are running.
 The scripts also accept `--build <directory>` for a separately prepared build.
 The old `suite.py --no-build` spelling remains accepted; it is now redundant.
 
-The combined compilation shares generic specializations across its tests.
+Each batch shares generic specializations across its tests.
 That first compilation can still be substantial; execution filters and unchanged
-reruns reuse its result. Positive compiler examples join the runtime executable
+reruns reuse its result. Positive compiler examples join the runtime batches
 and retain their output checks. Standalone test files remain usable; the runner
 adapts their entry points only in generated files under `.cache/tests/executables/`.
 
@@ -131,6 +132,27 @@ pixi run --locked -e docs docs-check
 
 Report which checks ran and distinguish failures from checks that were not
 attempted.
+
+## Check the release package
+
+Mojo Forge distributes both import roots as one `noarch` source package. To
+test a candidate, rebuild the local channel and run the installation check
+from the repository root with Python 3.11 or later.
+
+```sh
+pixi publish --clean --force --target-channel .cache/pkg-build
+python3 scripts/check_package.py
+```
+
+The local `--force` replaces an earlier candidate with the same version.
+The check installs into a temporary project, compares each shipped source
+file with the checkout, and runs three tutorials without include paths.
+Use `python3 scripts/check_package.py --forge` to check a published release.
+
+Run the manual CI workflow before tagging. A matching `v*` tag triggers
+`publish.yml`, which checks native installs on Linux x86-64, Linux ARM64 and
+Apple silicon, publishes once with GitHub OIDC, and tests the public install
+on the same three platforms.
 
 ## Preserve the contracts
 

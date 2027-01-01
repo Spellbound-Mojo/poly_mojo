@@ -36,7 +36,7 @@ def main() raises:
         assert_true(rejected)
     var meter = Budget()
     _ = sparse.from_kernel_bytes[ndim=3](Span(payload), meter, variables=ids)
-    var used = UInt64.MAX - meter.remaining()
+    var used = UInt64.max - meter.remaining()
     var exact = Budget(used)
     _ = sparse.from_kernel_bytes[ndim=3](Span(payload), exact, variables=ids)
     assert_equal(exact.remaining(), UInt64(0))

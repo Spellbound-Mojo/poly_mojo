@@ -15,7 +15,7 @@ def main() raises:
     assert_true(len(outside.evidence().nodes) > 0)
     for solution in [inside.copy(), outside.copy()]:
         var text = io.dumps(solution)
-        assert_true(text.find("\nCHECKED-2:poly.cad.Solution[") >= 0)
+        assert_true("\nCHECKED-2:poly.cad.Solution[" in text)
         var restored = io.loads[type_of(solution)](text)
         assert_equal(io.dumps(restored), text)
         # An archive under the revision-9 tag fails cleanly.

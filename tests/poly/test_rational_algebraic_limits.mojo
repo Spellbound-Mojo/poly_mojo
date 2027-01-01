@@ -11,7 +11,7 @@ def main() raises:
     var input = coefficients((a.copy(), 1))
     var budget = Budget()
     var f = rational.asarray(input, [1], budget)
-    var used = UInt64.MAX - budget.remaining()
+    var used = UInt64.max - budget.remaining()
     assert_true(rational.check(rational.asarray(input, [1], max_steps=used)))
     var rejected = False
     try:
@@ -51,11 +51,11 @@ def main() raises:
     local.coefficients = coefficients((algebraic.asreal(2), 0))
     assert_false(rational.check(local))
     var parts = rational.partial_fractions(pole)
-    parts.terms._values[][0][2] = Int.MAX
+    parts.terms._values[][0][2] = Int.max
     assert_false(rational.check(parts))
     budget = Budget()
     assert_true(rational.check(f, budget))
-    used = UInt64.MAX - budget.remaining()
+    used = UInt64.max - budget.remaining()
     assert_true(rational.check(f, max_steps=used))
     rejected = False
     try:

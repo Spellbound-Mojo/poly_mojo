@@ -4,7 +4,7 @@ from std.builtin.variadics import TypeList
 from polynomials import CoefficientRing, DensePoly, SparsePoly, Monomial, MonomialOrder, Term, Budget, PolyError, PolyErrorKind, Modulus
 from ._common import _CoreKind, _Ring, _allocation, _charge_size, _product, _Context, _convert, _unwrap, _wrap
 
-comptime _Shape[n: Int] = downcast[Int if n == 1 else Tuple[*TypeList.splat[n, Int]()], Copyable & Deinitable]
+comptime _Shape[n: Int] = downcast[Int if n == 1 else Tuple[*TypeList.Splat[n, Int]()], Copyable & Deinitable]
 
 
 def _take_dense[C: CoefficientRing](mut source: DensePoly[C]) -> DensePoly[C]:

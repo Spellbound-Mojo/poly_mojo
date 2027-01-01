@@ -1,7 +1,7 @@
 """Repository package metadata, shared by build, import, and documentation gates.
 
-Dependencies are direct imports, as in architecture/overview.md; external
-packages (apn_mojo, and any test-only packages) are fetched by scripts/deps.py.
+Dependencies are direct imports, as in architecture/overview.md; Pixi
+installs apn_mojo and scripts/deps.py prepares the compiled dependencies.
 Repository packages expose only the names exported by their __init__.mojo;
 internal modules remain accessible to their owning package.
 """

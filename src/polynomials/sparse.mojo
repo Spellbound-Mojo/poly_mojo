@@ -466,7 +466,7 @@ struct SparsePoly[C: CoefficientRing](Copyable, Movable, Equatable, Writable):
         for t in self.terms:
             budget.charge(1)
             var degree = t.monomial.degree(budget)
-            if degree > UInt64(Int.MAX):
+            if degree > UInt64(Int.max):
                 raise PolyError(PolyErrorKind.CAPACITY, "degree exceeds Int")
             result = max(result, Int(degree))
         return result

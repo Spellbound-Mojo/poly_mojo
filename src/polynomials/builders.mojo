@@ -191,7 +191,7 @@ struct PolynomialRing[C: CoefficientRing](Copyable, Movable):
                 while position < len(bytes) and _digit(bytes[position]):
                     budget.charge(1)
                     position += 1
-                var exponent = _unsigned(String(text[byte=start:position]), UInt64(UInt32.MAX), budget)
+                var exponent = _unsigned(String(text[byte=start:position]), UInt64(UInt32.max), budget)
                 var base = values.pop()
                 values.append(base.pow(exponent, budget))
                 powered = True

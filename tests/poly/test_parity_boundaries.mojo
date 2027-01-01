@@ -63,7 +63,7 @@ def main() raises:
     var context = BallContext(precision=32)
     var measured = Budget()
     workflow(context, measured)
-    var cost = UInt64.MAX - measured.remaining()
+    var cost = UInt64.max - measured.remaining()
     var enough = Budget(cost)
     workflow(context, enough)
     assert_equal(enough.remaining(), UInt64(0))

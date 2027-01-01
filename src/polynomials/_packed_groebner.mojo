@@ -681,7 +681,7 @@ struct _Engine[C: CoefficientRing, W: Int, integral: Bool](Movable):
             lcms.append(lcm)
         # Padding no key passes: its degree exceeds every degree.
         for _ in range(8):
-            keys.append(UInt64.MAX)
+            keys.append(UInt64.max)
         _allocation[Int](len(self.active), budget)
         var kept = List[Int](capacity=len(self.active))
         var count = len(self.active)

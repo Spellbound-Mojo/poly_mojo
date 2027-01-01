@@ -46,7 +46,7 @@ def _join[C: CoefficientRing](values: List[SparsePoly[C]], variable: Int64, exem
     var terms = List[Term[C]](capacity=count)
     for i in range(len(values)):
         budget.charge(1)
-        if UInt64(i) > UInt64(UInt32.MAX):
+        if UInt64(i) > UInt64(UInt32.max):
             raise PolyError(PolyErrorKind.CAPACITY, "univariate degree exceeds UInt32")
         if values[i].is_zero():
             continue

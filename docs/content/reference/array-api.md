@@ -8,7 +8,7 @@ See the [array tutorial](../tutorial/arrays.md) and
 [exact algebra walkthrough](../tutorial/array-exact.md) for complete examples.
 
 Computational functions have a `mut budget: Budget` overload and a
-convenience overload with `max_steps: UInt64 = UInt64.MAX`. A shared budget is
+convenience overload with `max_steps: UInt64 = UInt64.max`. A shared budget is
 the last positional argument; `modulus` and `axis` are keyword arguments.
 Inputs are borrowed unless an owning iterator is explicitly moved.
 

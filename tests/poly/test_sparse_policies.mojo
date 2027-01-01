@@ -110,7 +110,7 @@ def main() raises:
     workflow(warm)
     var meter = Budget()
     workflow(meter)
-    var cost = UInt64.MAX - meter.remaining()
+    var cost = UInt64.max - meter.remaining()
     var enough = Budget(cost)
     workflow(enough)
     assert_equal(enough.remaining(), UInt64(0))

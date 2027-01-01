@@ -171,7 +171,7 @@ def test_limits() raises:
     var values = List[Rational](length=n, fill=Rational(1, 3))
     var full = Budget()
     _ = dense.asarray(iter(values), full)
-    var spent = UInt64.MAX - full.remaining()
+    var spent = UInt64.max - full.remaining()
     # Sample the whole allowance range and cover every finalization charge.
     # The small ingestion regression separately checks every unit of its trace.
     var allowances = List[Int]()

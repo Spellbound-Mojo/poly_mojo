@@ -20,10 +20,10 @@ def main() raises:
     r._data[].algebraic_images[0].value().unit = algebraic.asreal(2)
     assert_false(exact.check(r))
     r._data[].algebraic_images = images.copy()
-    r._data[].algebraic_images[0].value().factors[0][1] = Int.MAX
+    r._data[].algebraic_images[0].value().factors[0][1] = Int.max
     assert_false(exact.check(r, max_steps=1000000))
     r._data[].algebraic_images = images.copy()
-    r._data[].proof.factors[0][1] = Int.MAX
+    r._data[].proof.factors[0][1] = Int.max
     assert_false(exact.check(r, max_steps=1000000))
     r._data[].proof = good.copy()
     r._data[].proof.factors[0][0] = sparse.to_core(sparse.asarray((((1000000000, 0), algebraic.asreal(1)), ((0, 1), 1))))

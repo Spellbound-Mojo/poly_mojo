@@ -6,7 +6,7 @@ from polynomials import Budget, PolyErrorKind
 def main() raises:
     var work = Budget()
     _ = poly.dense.power([1, 1], 100, work)
-    print("Steps for (1+x)^100:", UInt64.MAX - work.remaining())
+    print("Steps for (1+x)^100:", UInt64.max - work.remaining())
 
     var stopped = False
     try:

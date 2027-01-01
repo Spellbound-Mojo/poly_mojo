@@ -82,7 +82,7 @@ struct _Reader[S: PolynomialTextSource](Movable):
         return _unsigned(self.line(budget), maximum, budget)
 
     def count(mut self, mut budget: Budget) raises PolyError -> Int:
-        return Int(self.number(UInt64(Int.MAX), budget))
+        return Int(self.number(UInt64(Int.max), budget))
 
     def identifier(mut self, mut budget: Budget) raises PolyError -> Int64:
         var text = self.line(budget)
@@ -91,9 +91,9 @@ struct _Reader[S: PolynomialTextSource](Movable):
             var magnitude = _unsigned(String(text[byte=1:]), UInt64(1) << 63, budget)
             if not magnitude:
                 raise _bad("negative zero variable identifier")
-            value = Int64.MIN if magnitude == UInt64(1) << 63 else -Int64(magnitude)
+            value = Int64.min if magnitude == UInt64(1) << 63 else -Int64(magnitude)
         else:
-            value = Int64(_unsigned(text, UInt64(Int64.MAX), budget))
+            value = Int64(_unsigned(text, UInt64(Int64.max), budget))
         return value
 
     def rational(mut self, mut budget: Budget) raises PolyError -> QQ:
@@ -296,7 +296,7 @@ def _load_sparse[C: CoefficientRing, S: PolynomialTextSource](var source: S, mut
             for j in range(length):
                 budget.charge(1)
                 var axis = reader.identifier(budget)
-                var power = UInt32(reader.number(UInt64(UInt32.MAX), budget))
+                var power = UInt32(reader.number(UInt64(UInt32.max), budget))
                 if not power or (j and axis <= pairs[j - 1][0]):
                     raise _bad("noncanonical algebraic monomial")
                 _grow(pairs, budget)

@@ -60,7 +60,7 @@ def main() raises:
     var work = Budget()
     var counting = Counter(0, 0)
     _ = dense.complex_roots_to([-1, 1], counting, work)
-    var spent = UInt64.MAX - work.remaining()
+    var spent = UInt64.max - work.remaining()
     var exact = Budget(spent)
     var counting2 = Counter(0, 0)
     _ = dense.complex_roots_to([-1, 1], counting2, exact)

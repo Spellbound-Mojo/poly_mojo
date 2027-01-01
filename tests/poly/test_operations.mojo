@@ -136,7 +136,7 @@ def workflow(mut budget: Budget) raises PolyError:
 def test_budget_and_errors() raises:
     var measured = Budget()
     workflow(measured)
-    var used = UInt64.MAX - measured.remaining()
+    var used = UInt64.max - measured.remaining()
     var exact = Budget(used)
     workflow(exact)
     assert_equal(exact.remaining(), UInt64(0))

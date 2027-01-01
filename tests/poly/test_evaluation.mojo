@@ -38,7 +38,7 @@ struct PointIterator(Iterator):
 
     def bounds(self) -> Tuple[Int, Optional[Int]]:
         # A hint cannot cause an unchecked upfront allocation.
-        return Int.MAX, Optional(Int.MAX)
+        return Int.max, Optional(Int.max)
 
 
 def test_single_pass() raises:

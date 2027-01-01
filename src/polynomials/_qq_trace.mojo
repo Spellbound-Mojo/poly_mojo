@@ -66,14 +66,14 @@ def _add_scaled(mut x: List[UInt64], m: List[UInt64], t: UInt64):
     var carry = UInt128(0)
     for l in range(len(m)):
         var s = UInt128(x.unsafe_get(l)) + UInt128(m.unsafe_get(l)) * UInt128(t) + carry
-        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.MAX))
+        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.max))
         carry = s >> 64
     var l = len(m)
     while carry:
         if l == len(x):
             x.append(0)
         var s = UInt128(x.unsafe_get(l)) + carry
-        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.MAX))
+        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.max))
         carry = s >> 64
         l += 1
 
@@ -170,7 +170,7 @@ def _mul_word(mut x: List[UInt64], w: UInt64):
     var carry = UInt128(0)
     for l in range(len(x)):
         var s = UInt128(x.unsafe_get(l)) * UInt128(w) + carry
-        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.MAX))
+        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.max))
         carry = s >> 64
     if carry:
         x.append(UInt64(carry))
@@ -184,7 +184,7 @@ def _add_word(mut x: List[UInt64], w: UInt64):
         if l == len(x):
             x.append(0)
         var s = UInt128(x.unsafe_get(l)) + carry
-        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.MAX))
+        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.max))
         carry = s >> 64
         l += 1
 
@@ -196,14 +196,14 @@ def _add_scaled_at(mut x: List[UInt64], m: List[UInt64], t: UInt64, shift: Int):
     var carry = UInt128(0)
     for l in range(len(m)):
         var s = UInt128(x.unsafe_get(l + shift)) + UInt128(m.unsafe_get(l)) * UInt128(t) + carry
-        x.unsafe_get(l + shift) = UInt64(s & UInt128(UInt64.MAX))
+        x.unsafe_get(l + shift) = UInt64(s & UInt128(UInt64.max))
         carry = s >> 64
     var l = len(m) + shift
     while carry:
         if l == len(x):
             x.append(0)
         var s = UInt128(x.unsafe_get(l)) + carry
-        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.MAX))
+        x.unsafe_get(l) = UInt64(s & UInt128(UInt64.max))
         carry = s >> 64
         l += 1
 

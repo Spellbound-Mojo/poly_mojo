@@ -40,7 +40,7 @@ struct Budget(ImplicitlyCopyable, Writable):
     """A deterministic abstract-work allowance shared by nested calls."""
     var _remaining: UInt64
 
-    def __init__(out self, steps: UInt64 = UInt64.MAX):
+    def __init__(out self, steps: UInt64 = UInt64.max):
         """Create a budget.
 
         Args:
@@ -70,12 +70,12 @@ struct Budget(ImplicitlyCopyable, Writable):
         return self._remaining
 
 def _sum(a: Int, b: Int) raises PolyError -> Int:
-    if a < 0 or b < 0 or a > Int.MAX - b:
+    if a < 0 or b < 0 or a > Int.max - b:
         raise PolyError(PolyErrorKind.CAPACITY, "size sum overflow")
     return a + b
 
 def _product(a: Int, b: Int) raises PolyError -> Int:
-    if a < 0 or b < 0 or (b != 0 and a > Int.MAX // b):
+    if a < 0 or b < 0 or (b != 0 and a > Int.max // b):
         raise PolyError(PolyErrorKind.CAPACITY, "size product overflow")
     return a * b
 

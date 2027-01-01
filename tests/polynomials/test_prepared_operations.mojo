@@ -98,7 +98,7 @@ def prepared_helpers(mut c: Checker, mut work: Budget) raises:
             except e:
                 c.check(e.kind == PolyErrorKind.LIMIT, "fused merge fails closed")
             c.check(f == saved, "fused merge preserves input")
-        var high = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(0), UInt32.MAX)], work), QQ.one(NoContext()))], order, NoContext(), work)
+        var high = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(0), UInt32.max)], work), QQ.one(NoContext()))], order, NoContext(), work)
         try:
             _ = _subtract_multiple(f, high, term, work)
             c.check(False, "fused exponent overflow accepted")

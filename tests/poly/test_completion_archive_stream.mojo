@@ -37,7 +37,7 @@ def main() raises:
     assert_equal(restored.count(), 2)
     var work = Budget()
     _ = io.load[type_of(value)](Source(text.copy(), 0), work)
-    var spent = UInt64.MAX - work.remaining()
+    var spent = UInt64.max - work.remaining()
     var exact_budget = Budget(spent)
     _ = io.load[type_of(value)](Source(text.copy(), 0), exact_budget)
     assert_equal(exact_budget.remaining(), UInt64(0))

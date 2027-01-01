@@ -147,7 +147,7 @@ def _finite_eliminants(f: SparsePoly[QQ], variable: Int64, lower_variables: List
                 result.append(generator.scale(generator.leading(local).coefficient.inverse(local), local).reorder(MonomialOrder(), local))
             budget.charge(allowance - local.remaining())
             return result^
-        var checked = _coefficient_basis(coefficients, lower_variables, local, UInt64.MAX, checking=checking)
+        var checked = _coefficient_basis(coefficients, lower_variables, local, UInt64.max, checking=checking)
         if not checked:
             raise PolyError(PolyErrorKind.DOMAIN, "missing coefficient basis")
         var basis = checked.take()
@@ -171,7 +171,7 @@ def _finite_eliminants(f: SparsePoly[QQ], variable: Int64, lower_variables: List
                     if w != v:
                         rotated.append(w)
                 rotated.append(v)
-                var other = _coefficient_basis(coefficients, rotated, local, UInt64.MAX, checking=checking)
+                var other = _coefficient_basis(coefficients, rotated, local, UInt64.max, checking=checking)
                 if not other:
                     raise PolyError(PolyErrorKind.DOMAIN, "missing elimination basis")
                 eliminant = _coordinate_eliminant(other.value(), v, local)

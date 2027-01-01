@@ -1,0 +1,72 @@
+name: Publish Package
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main, "upgrade/**"]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: &native-platforms
+        include:
+          - os: ubuntu-24.04
+            platform: linux-64
+          - os: ubuntu-24.04-arm
+            platform: linux-aarch64
+          - os: macos-latest
+            platform: osx-arm64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.87.0
+          run-install: false
+      - name: Check release tag against the workspace version
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: test "$GITHUB_REF_NAME" = "v$(pixi workspace version get)"
+      - name: Build both Mojo modules in one noarch package
+        run: pixi publish --clean --target-channel .cache/pkg-build
+      - name: Check the installed sources and run the tutorials
+        run: pixi exec --spec python=3.13 python scripts/check_package.py
+
+  publish:
+    name: Publish to Mojo Forge (noarch)
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.87.0
+          run-install: false
+      - name: Publish with GitHub OIDC
+        run: pixi publish --target-channel https://prefix.dev/mojo-forge --generate-attestation
+
+  verify-forge:
+    name: Verify Forge (${{ matrix.platform }})
+    needs: publish
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: *native-platforms
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.87.0
+          run-install: false
+      - name: Verify the live Forge install
+        run: pixi exec --spec python=3.13 python scripts/check_package.py --forge

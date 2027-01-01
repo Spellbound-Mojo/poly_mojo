@@ -27,13 +27,13 @@ def inputs():
     """Inputs that require a new library build; test and prose edits do not."""
     paths = sorted((ROOT / 'src').rglob('*.mojo'))
     paths += [ROOT / name for name in (
-        'pixi.lock', 'scripts/build.py', 'scripts/build_state.py',
+        'pixi.toml', 'pixi.lock', 'scripts/build.py', 'scripts/build_state.py',
         'scripts/compiler_diagnostics.py', 'scripts/packages.py', 'scripts/deps.py')]
     return {str(path.relative_to(ROOT)): digest(path) for path in paths if path.is_file()}
 
 
 def artifacts(output):
-    names = ['apn_mojo.mojoc', 'apn_mojo.commit']
+    names = ['apn_mojo.mojoc', 'apn_mojo.sha256']
     names += [f'{name}.mojoc' for name in present(ROOT)]
     return {name: digest(output / name) for name in names}
 

@@ -85,7 +85,7 @@ def main() raises:
         assert_true(rejected)
     var meter = Budget()
     _ = sparse.divide(ns, 2, meter, context=fc)
-    var used = UInt64.MAX - meter.remaining()
+    var used = UInt64.max - meter.remaining()
     var exact = Budget(used)
     _ = sparse.divide(ns, 2, exact, context=fc)
     assert_equal(exact.remaining(), UInt64(0))

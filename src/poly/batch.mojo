@@ -115,11 +115,11 @@ struct Array[T: Copyable & Deinitable](Copyable, Movable, Iterable, Sized, _Reco
             raise PolyError(PolyErrorKind.DOMAIN, "item requires exactly one batch value")
         return self[0]
 
-    def item(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Self.T:
+    def item(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Self.T:
         """Copy the only item, including the result of an all-axis reduction.
 
         Args:
-            max_steps: The copying allowance; defaults to UInt64.MAX.
+            max_steps: The copying allowance; defaults to UInt64.max.
 
         Returns:
             The value, independent of the batch rank.
@@ -546,7 +546,7 @@ def accumulate[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: B
     return _take(output^, layout^, budget)
 
 
-def asarray[I: Iterable](values: I, *, shape: Optional[List[Int]] = None, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[downcast[_Element[I], Copyable & Deinitable]]:
+def asarray[I: Iterable](values: I, *, shape: Optional[List[Int]] = None, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[downcast[_Element[I], Copyable & Deinitable]]:
     """Collect one pass of batch items; shape defaults to a one-dimensional batch.
 
     Parameters:
@@ -555,7 +555,7 @@ def asarray[I: Iterable](values: I, *, shape: Optional[List[Int]] = None, max_st
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         shape: The row-major batch dimensions; the product must match the logical item count.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An immutable prepared array in the selected domain or batch shape.
@@ -567,7 +567,7 @@ def asarray[I: Iterable](values: I, *, shape: Optional[List[Int]] = None, max_st
     return asarray(values, budget, shape=shape)
 
 
-def scalar[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[T]:
+def scalar[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[T]:
     """Make a zero-dimensional batch that broadcasts one value.
 
     Parameters:
@@ -575,7 +575,7 @@ def scalar[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX
 
     Args:
         value: The value to convert or inspect.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A zero-dimensional batch sharing one logical item.
@@ -587,7 +587,7 @@ def scalar[T: Copyable & Deinitable](value: T, *, max_steps: UInt64 = UInt64.MAX
     return scalar(value, budget)
 
 
-def broadcast_to[T: Copyable & Deinitable](values: Array[T], shape: List[Int], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[T]:
+def broadcast_to[T: Copyable & Deinitable](values: Array[T], shape: List[Int], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[T]:
     """Create a shared view using NumPy's trailing-axis broadcasting rules.
 
     Parameters:
@@ -596,7 +596,7 @@ def broadcast_to[T: Copyable & Deinitable](values: Array[T], shape: List[Int], *
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         shape: The row-major batch dimensions; the product must match the logical item count.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A shared broadcast view with the requested shape.
@@ -608,7 +608,7 @@ def broadcast_to[T: Copyable & Deinitable](values: Array[T], shape: List[Int], *
     return broadcast_to(values, shape, budget)
 
 
-def vmap[T: Copyable & Deinitable, R: Copyable & Deinitable](function: def(x: T, mut budget: Budget) raises PolyError thin -> R, values: Array[T], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[R]:
+def vmap[T: Copyable & Deinitable, R: Copyable & Deinitable](function: def(x: T, mut budget: Budget) raises PolyError thin -> R, values: Array[T], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[R]:
     """Apply a budget-aware function to every batch item, preserving shape.
 
     Parameters:
@@ -618,7 +618,7 @@ def vmap[T: Copyable & Deinitable, R: Copyable & Deinitable](function: def(x: T,
     Args:
         function: A thin Mojo callback with a final shared Budget argument and typed PolyError failures.
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Callback results in row-major order and the resulting broadcast shape.
@@ -630,7 +630,7 @@ def vmap[T: Copyable & Deinitable, R: Copyable & Deinitable](function: def(x: T,
     return vmap[T, R](function, values, budget)
 
 
-def vmap[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Deinitable](function: def(a: A, b: B, mut budget: Budget) raises PolyError thin -> R, a: Array[A], b: Array[B], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[R]:
+def vmap[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Deinitable](function: def(a: A, b: B, mut budget: Budget) raises PolyError thin -> R, a: Array[A], b: Array[B], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[R]:
     """Apply a binary function after broadcasting both batch shapes.
 
     Parameters:
@@ -642,7 +642,7 @@ def vmap[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Deini
         function: A thin Mojo callback with a final shared Budget argument and typed PolyError failures.
         a: The first input value.
         b: The second input value.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Callback results in row-major order and the resulting broadcast shape.
@@ -654,7 +654,7 @@ def vmap[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Deini
     return vmap[A, B, R](function, a, b, budget)
 
 
-def outer[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Deinitable](function: def(a: A, b: B, mut budget: Budget) raises PolyError thin -> R, a: Array[A], b: Array[B], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[R]:
+def outer[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Deinitable](function: def(a: A, b: B, mut budget: Budget) raises PolyError thin -> R, a: Array[A], b: Array[B], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[R]:
     """Apply a binary function to every pair; the output shape concatenates both shapes.
 
     Parameters:
@@ -666,7 +666,7 @@ def outer[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Dein
         function: A thin Mojo callback with a final shared Budget argument and typed PolyError failures.
         a: The first input value.
         b: The second input value.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Every pairwise result with the concatenated input shapes.
@@ -678,7 +678,7 @@ def outer[A: Copyable & Deinitable, B: Copyable & Deinitable, R: Copyable & Dein
     return outer[A, B, R](function, a, b, budget)
 
 
-def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> T:
+def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> T:
     """Fold row-major batch items from an explicit initial value, including empty batches.
 
     Parameters:
@@ -688,7 +688,7 @@ def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budge
         function: A thin Mojo callback with a final shared Budget argument and typed PolyError failures.
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         initial: The initial accumulator, also returned for an empty reduction.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         The final left-fold accumulator.
@@ -700,7 +700,7 @@ def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budge
     return reduce(function, values, initial, budget)
 
 
-def accumulate[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[T]:
+def accumulate[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[T]:
     """Return each running row-major fold result in the original batch shape.
 
     Parameters:
@@ -710,7 +710,7 @@ def accumulate[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: B
         function: A thin Mojo callback with a final shared Budget argument and typed PolyError failures.
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         initial: The initial accumulator, also returned for an empty reduction.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Each running fold result in the original batch shape.
@@ -776,7 +776,7 @@ def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budge
     return _reduce_axes(function, values, initial, None, keepdims, budget)
 
 
-def reduce[T: Copyable & Deinitable, A: AnyType](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, axis: A, keepdims: Bool = False, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[T]:
+def reduce[T: Copyable & Deinitable, A: AnyType](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, axis: A, keepdims: Bool = False, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[T]:
     """Reduce selected batch axes with one ordered fold per output item.
 
     Parameters:
@@ -789,7 +789,7 @@ def reduce[T: Copyable & Deinitable, A: AnyType](function: def(a: T, b: T, mut b
         initial: A fresh starting value for each fold, returned for an empty group.
         axis: None for all axes, an Int, or a tuple/iterable of Int axes. Negative axes count from the end; Optional[Int] is also accepted. Duplicate or out-of-range axes raise DOMAIN.
         keepdims: Keep reduced axes as dimensions of size one.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A batch, including a zero-dimensional batch when all axes are removed.
@@ -805,7 +805,7 @@ def reduce[T: Copyable & Deinitable, A: AnyType](function: def(a: T, b: T, mut b
     return _reduce_axes(function, values, initial, axis, keepdims, budget)
 
 
-def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, keepdims: Bool, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[T]:
+def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, keepdims: Bool, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[T]:
     """Reduce all batch axes and return a batch with the requested dimensions.
 
     Parameters:
@@ -816,7 +816,7 @@ def reduce[T: Copyable & Deinitable](function: def(a: T, b: T, mut budget: Budge
         values: The input batch; polynomial variables are not batch axes.
         initial: A fresh starting value for each fold, returned for an empty group.
         keepdims: Keep reduced axes as dimensions of size one.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A batch, including a zero-dimensional batch when all axes are removed.
@@ -890,7 +890,7 @@ def accumulate[T: Copyable & Deinitable, A: AnyType](function: def(a: T, b: T, m
     return _accumulate_axis(function, values, initial, axis, budget)
 
 
-def accumulate[T: Copyable & Deinitable, A: AnyType](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, axis: A, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Array[T]:
+def accumulate[T: Copyable & Deinitable, A: AnyType](function: def(a: T, b: T, mut budget: Budget) raises PolyError thin -> T, values: Array[T], initial: T, *, axis: A, max_steps: UInt64 = UInt64.max) raises PolyError -> Array[T]:
     """Return running folds along one batch axis, preserving the input shape.
 
     Parameters:

@@ -128,7 +128,7 @@ struct NumericSparsePoly[D: NumericDomain](Copyable, Movable):
         var result = -1
         for term in self.terms:
             var degree = term.monomial.degree(budget)
-            if degree > UInt64(Int.MAX):
+            if degree > UInt64(Int.max):
                 raise PolyError(PolyErrorKind.CAPACITY, "numerical total degree exceeds capacity")
             result = max(result, Int(degree))
         return result
@@ -399,7 +399,7 @@ struct NumericSparsePoly[D: NumericDomain](Copyable, Movable):
         Raises:
             PolyError: DOMAIN for invalid orders, LIMIT or CAPACITY on work limits.
         """
-        if UInt64(max(0, poly.degree_bound())) > UInt64(UInt32.MAX):
+        if UInt64(max(0, poly.degree_bound())) > UInt64(UInt32.max):
             raise PolyError(PolyErrorKind.CAPACITY, "dense degree exceeds sparse exponent capacity")
         _allocation[NumericTerm[Self.D]](len(poly.coefficients), budget)
         var values = List[NumericTerm[Self.D]]()

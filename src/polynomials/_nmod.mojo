@@ -55,7 +55,7 @@ def _field(p: UInt64) raises PolyError -> _Field:
     var r = UInt64((UInt128(1) << 64) % UInt128(p))
     var r2 = UInt64((UInt128(r) * UInt128(r)) % UInt128(p))
     # batch * (p-1)^2 < p * 2^64 keeps every partial sum valid for REDC.
-    var batch = Int(min(UInt64.MAX // p, UInt64(1) << 20))
+    var batch = Int(min(UInt64.max // p, UInt64(1) << 20))
     return _Field(p, 0 - inverse, r2, r, batch, _KARATSUBA_SMALL if p < _SMALL else _KARATSUBA, r2)
 
 

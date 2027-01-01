@@ -117,9 +117,10 @@ def main() raises:
             if not line.startswith("in "):
                 continue
             var text = String(line[byte=3:])
-            var space = text.find(" ")
-            if space < 0:
+            var separator = text.find(" ")
+            if not separator:
                 continue
+            var space = separator.value()
             var body = String(text[byte=space + 1:])
             var f: DensePoly[QQ]
             try:

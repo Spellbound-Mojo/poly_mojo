@@ -110,7 +110,7 @@ struct ExactRoots( _Archive, Copyable, Movable, Iterable, Sized):
             var field661 = _result_io._read_node[Real, _ArchiveRing, _ArchiveDomain, _ArchiveProof](reader, budget, depth + 1)
             _grow(field659, budget)
             field659.append(field661^)
-        var field658 = _common.Values[Real, 4](field659^, reader.number(UInt64.MAX, budget), budget)
+        var field658 = _common.Values[Real, 4](field659^, reader.number(UInt64.max, budget), budget)
         return Self(field656^, field658^)
 
 @fieldwise_init
@@ -250,12 +250,12 @@ def check(result: ExactRoots, mut budget: Budget) raises PolyError -> Bool:
     return True
 
 
-def check(result: ExactRoots, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(result: ExactRoots, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify that the result contains exactly all distinct real roots.
 
     Args:
         result: An exact-root result.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the complete root certificate is valid.
@@ -283,12 +283,12 @@ def check(result: RootCount, mut budget: Budget) raises PolyError -> Bool:
     return check_descartes_count(result._data[].polynomial, result._data[].proof, budget)
 
 
-def check(result: RootCount, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(result: RootCount, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify an interval root count.
 
     Args:
         result: A retained root count.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the Descartes evidence establishes the count.
@@ -420,7 +420,7 @@ def check[k: Int](result: RealCover[k], mut budget: Budget) raises PolyError -> 
     return check_real_roots_exact(result._data[].polynomial, result._data[].proof, result._data[].options, budget)
 
 
-def check[k: Int](result: RealCover[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[k: Int](result: RealCover[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify a real root cover against its retained input and options.
 
     Parameters:
@@ -428,7 +428,7 @@ def check[k: Int](result: RealCover[k], *, max_steps: UInt64 = UInt64.MAX) raise
 
     Args:
         result: The real root cover.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the cover is complete and its reported claims are supported. Incomplete covers return False.
@@ -467,7 +467,7 @@ def refine[k: Int](result: RealCover[k], options: NumericOptions, mut budget: Bu
     return RealCover[k](ArcPointer(_RealCoverData[k](p^, options, proof^)))
 
 
-def refine[k: Int](result: RealCover[k], options: NumericOptions, *, max_steps: UInt64 = UInt64.MAX, complete_only: Bool = False) raises PolyError -> RealCover[k]:
+def refine[k: Int](result: RealCover[k], options: NumericOptions, *, max_steps: UInt64 = UInt64.max, complete_only: Bool = False) raises PolyError -> RealCover[k]:
     """Refine a real cover while preserving the previous result.
 
     Parameters:
@@ -476,7 +476,7 @@ def refine[k: Int](result: RealCover[k], options: NumericOptions, *, max_steps: 
     Args:
         result: The previous cover, including its original options.
         options: The new accuracy, precision, and subdivision settings.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         complete_only: Raise unless every requested property succeeds.
 
     Returns:
@@ -601,7 +601,7 @@ def check[k: Int](result: ComplexCover[k], mut budget: Budget) raises PolyError 
     return check_complex_roots_exact(result._data[].polynomial, result._data[].proof, result._data[].options, budget)
 
 
-def check[k: Int](result: ComplexCover[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[k: Int](result: ComplexCover[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify a complex root cover against its retained input and options.
 
     Parameters:
@@ -609,7 +609,7 @@ def check[k: Int](result: ComplexCover[k], *, max_steps: UInt64 = UInt64.MAX) ra
 
     Args:
         result: The complex root cover.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the cover is complete and its reported claims are supported. Incomplete covers return False.
@@ -646,7 +646,7 @@ def refine[k: Int](result: ComplexCover[k], options: NumericOptions, mut budget:
     return ComplexCover[k](ArcPointer(_ComplexCoverData[k](p^, options, proof^)))
 
 
-def refine[k: Int](result: ComplexCover[k], options: NumericOptions, *, max_steps: UInt64 = UInt64.MAX, complete_only: Bool = False) raises PolyError -> ComplexCover[k]:
+def refine[k: Int](result: ComplexCover[k], options: NumericOptions, *, max_steps: UInt64 = UInt64.max, complete_only: Bool = False) raises PolyError -> ComplexCover[k]:
     """Refine a complex cover while preserving the previous result.
 
     Parameters:
@@ -655,7 +655,7 @@ def refine[k: Int](result: ComplexCover[k], options: NumericOptions, *, max_step
     Args:
         result: The previous cover, including its original options.
         options: The new accuracy, precision, and subdivision settings.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         complete_only: Raise unless every requested property succeeds.
 
     Returns:
@@ -710,7 +710,7 @@ def intervals[k: Int](result: RealCover[k], mut budget: Budget) raises PolyError
     return values^
 
 
-def intervals[k: Int](result: RealCover[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Rational, Rational, Int]]:
+def intervals[k: Int](result: RealCover[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Rational, Rational, Int]]:
     """Extract real intervals while keeping root counts explicit.
 
     Parameters:
@@ -718,7 +718,7 @@ def intervals[k: Int](result: RealCover[k], *, max_steps: UInt64 = UInt64.MAX) r
 
     Args:
         result: A real cover; inspect complete and accurate before using it.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         (low, high, 1) for each distinct root in increasing order: an open interval containing it, or low == high for an exact rational root. Unresolved pieces appear as (low, high, -1).
@@ -760,7 +760,7 @@ def rectangles[k: Int](result: ComplexCover[k], mut budget: Budget) raises PolyE
     return values^
 
 
-def rectangles[k: Int](result: ComplexCover[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Rational, Rational, Rational, Rational, Int]]:
+def rectangles[k: Int](result: ComplexCover[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Rational, Rational, Rational, Rational, Int]]:
     """Extract complex rectangles with counts including multiplicity.
 
     Parameters:
@@ -768,7 +768,7 @@ def rectangles[k: Int](result: ComplexCover[k], *, max_steps: UInt64 = UInt64.MA
 
     Args:
         result: A complex cover; inspect its completeness and accuracy.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         (real low, real high, imaginary low, imaginary high, count) tuples.
@@ -857,7 +857,7 @@ struct Multiplicities[k: Int]( _Archive, Copyable, Movable):
             var field683 = _result_io._read_node[Int, _ArchiveRing, _ArchiveDomain, _ArchiveProof](reader, budget, depth + 1)
             _grow(field681, budget)
             field681.append(field683)
-        var field680 = _common.Values[Int, 0](field681^, reader.number(UInt64.MAX, budget), budget)
+        var field680 = _common.Values[Int, 0](field681^, reader.number(UInt64.max, budget), budget)
         return Self(field677^, field678^, field680^)
 
 def multiplicities[k: Int](cover: RealCover[k], mut budget: Budget) raises PolyError -> Multiplicities[k]:
@@ -886,7 +886,7 @@ def multiplicities[k: Int](cover: RealCover[k], mut budget: Budget) raises PolyE
     return Multiplicities[k](cover.copy(), ArcPointer(proof^), Values[Int, 0](counts^, 0, budget))
 
 
-def multiplicities[k: Int](cover: RealCover[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Multiplicities[k]:
+def multiplicities[k: Int](cover: RealCover[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Multiplicities[k]:
     """Return independently checkable multiplicities for the cover's distinct roots.
 
     Parameters:
@@ -894,7 +894,7 @@ def multiplicities[k: Int](cover: RealCover[k], *, max_steps: UInt64 = UInt64.MA
 
     Args:
         cover: A complete real root cover isolating each distinct root.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         A result retaining the exact multiplicity counts and their witnesses.
@@ -934,7 +934,7 @@ def check[k: Int](result: Multiplicities[k], mut budget: Budget) raises PolyErro
     return True
 
 
-def check[k: Int](result: Multiplicities[k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[k: Int](result: Multiplicities[k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify exact root multiplicities with one shared work allowance.
 
     Parameters:
@@ -942,7 +942,7 @@ def check[k: Int](result: Multiplicities[k], *, max_steps: UInt64 = UInt64.MAX) 
 
     Args:
         result: The result whose retained evidence or values are being inspected.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the independent evidence supports the stated result.
@@ -1128,7 +1128,7 @@ def diagnostics[I: Iterable, X: Copyable & Deinitable](values: I, point: X, mut 
     return Diagnostics[_dense.Array[_Kind[_Element[I]]]](p^, ArcPointer(box^), ArcPointer(proof^), enclosed^)
 
 
-def diagnostics[I: Iterable, X: Copyable & Deinitable](values: I, point: X, *, context: Optional[BallContext] = None, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Diagnostics[_dense.Array[_Kind[_Element[I]]]] where _Kind[_Element[I]] >= 0:
+def diagnostics[I: Iterable, X: Copyable & Deinitable](values: I, point: X, *, context: Optional[BallContext] = None, max_steps: UInt64 = UInt64.max) raises PolyError -> Diagnostics[_dense.Array[_Kind[_Element[I]]]] where _Kind[_Element[I]] >= 0:
     """Return independently checkable residual and local sensitivity bounds.
 
     Parameters:
@@ -1139,7 +1139,7 @@ def diagnostics[I: Iterable, X: Copyable & Deinitable](values: I, point: X, *, c
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         point: The evaluation scalar or ordered coordinate tuple.
         context: Explicit ball precision for algebraic coefficients; unused for rational coefficients.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Residual, derivative, backward-error, and local sensitivity evidence, with the source and point retained.
@@ -1189,7 +1189,7 @@ def polish[I: Iterable, X: Copyable & Deinitable](values: I, seed: X, mut budget
     return Polished[_dense.Array[_Kind[_Element[I]]]](p^, options, ArcPointer(proof^), enclosed^)
 
 
-def polish[I: Iterable, X: Copyable & Deinitable](values: I, seed: X, *, context: ComplexContext, radius: Rational, iterations: Int = 8, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.MAX) raises PolyError -> Polished[_dense.Array[_Kind[_Element[I]]]] where _Kind[_Element[I]] >= 0:
+def polish[I: Iterable, X: Copyable & Deinitable](values: I, seed: X, *, context: ComplexContext, radius: Rational, iterations: Int = 8, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.max) raises PolyError -> Polished[_dense.Array[_Kind[_Element[I]]]] where _Kind[_Element[I]] >= 0:
     """Return a Newton candidate and its validation outcome, preserving the input.
 
     Parameters:
@@ -1203,7 +1203,7 @@ def polish[I: Iterable, X: Copyable & Deinitable](values: I, seed: X, *, context
         radius: A positive exact radius for the final validation rectangle.
         iterations: The nonnegative Newton iteration limit; defaults to eight.
         options: Precision, accuracy, isolation, and subdivision requirements.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An advisory Newton candidate and optional independent one-root certificate.
@@ -1241,7 +1241,7 @@ def diagnostics[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseAr
     return Diagnostics[_num.DenseArray[D]](p^, ArcPointer(box^), ArcPointer(proof^), None)
 
 
-def diagnostics[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseArray[D], point: X, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Diagnostics[_num.DenseArray[D]]:
+def diagnostics[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseArray[D], point: X, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Diagnostics[_num.DenseArray[D]]:
     """Return independently checkable residual and local sensitivity bounds.
 
     Parameters:
@@ -1251,7 +1251,7 @@ def diagnostics[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseAr
     Args:
         values: Input coefficients, sparse terms, or prepared values as required by this overload.
         point: The evaluation scalar or ordered coordinate tuple.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Residual, derivative, backward-error, and local sensitivity evidence, with the source and point retained.
@@ -1292,7 +1292,7 @@ def polish[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseArray[D
     return Polished[_num.DenseArray[D]](p^, options, ArcPointer(proof^), None)
 
 
-def polish[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseArray[D], seed: X, *, context: ComplexContext, radius: Rational, iterations: Int = 8, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.MAX) raises PolyError -> Polished[_num.DenseArray[D]]:
+def polish[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseArray[D], seed: X, *, context: ComplexContext, radius: Rational, iterations: Int = 8, options: NumericOptions = NumericOptions(), max_steps: UInt64 = UInt64.max) raises PolyError -> Polished[_num.DenseArray[D]]:
     """Return a Newton candidate and its validation outcome, preserving the input.
 
     Parameters:
@@ -1306,7 +1306,7 @@ def polish[D: NumericDomain, X: Copyable & Deinitable](values: _num.DenseArray[D
         radius: A positive exact radius for the final validation rectangle.
         iterations: The nonnegative Newton iteration limit; defaults to eight.
         options: Precision, accuracy, isolation, and subdivision requirements.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         An advisory Newton candidate and optional independent one-root certificate.
@@ -1348,7 +1348,7 @@ def check[P: Iterable & Copyable & Deinitable](result: Diagnostics[P], mut budge
         return check_root_diagnostics_numeric(rebind[_num.DenseArray[_num._StoredDomain[_Element[P]]]](result._source)._core[], result._point[], result._proof[], budget)
 
 
-def check[P: Iterable & Copyable & Deinitable](result: Diagnostics[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Iterable & Copyable & Deinitable](result: Diagnostics[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Independently check the retained numerical evidence.
 
     Parameters:
@@ -1356,7 +1356,7 @@ def check[P: Iterable & Copyable & Deinitable](result: Diagnostics[P], *, max_st
 
     Args:
         result: The result whose retained evidence or values are being inspected.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the independent evidence supports the stated result.
@@ -1396,7 +1396,7 @@ def check[P: Iterable & Copyable & Deinitable](result: Polished[P], mut budget: 
         return check_polished_root_numeric(rebind[_num.DenseArray[_num._StoredDomain[_Element[P]]]](result._source)._core[], result._proof[], result._options, budget)
 
 
-def check[P: Iterable & Copyable & Deinitable](result: Polished[P], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Iterable & Copyable & Deinitable](result: Polished[P], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Independently check the retained numerical evidence.
 
     Parameters:
@@ -1404,7 +1404,7 @@ def check[P: Iterable & Copyable & Deinitable](result: Polished[P], *, max_steps
 
     Args:
         result: The result whose retained evidence or values are being inspected.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the independent evidence supports the stated result.
@@ -1550,7 +1550,7 @@ def check[D: NumericDomain, z: Bool](result: NumericCover[D, z], mut budget: Bud
         return check_real_roots_numeric(result._source._core[], rebind[RealRootResult](result._proof[]), result._options, budget)
 
 
-def check[D: NumericDomain, z: Bool](result: NumericCover[D, z], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[D: NumericDomain, z: Bool](result: NumericCover[D, z], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Check all claims of a numerical root cover; incomplete covers return False.
 
     Parameters:
@@ -1559,7 +1559,7 @@ def check[D: NumericDomain, z: Bool](result: NumericCover[D, z], *, max_steps: U
 
     Args:
         result: The result whose retained evidence or values are being inspected.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the evidence supports a complete cover. Accuracy or isolation
@@ -1600,7 +1600,7 @@ def refine[D: NumericDomain, z: Bool](result: NumericCover[D, z], options: Numer
     return NumericCover[D, z](result._source.copy(), options, ArcPointer(proof^))
 
 
-def refine[D: NumericDomain, z: Bool](result: NumericCover[D, z], options: NumericOptions, *, max_steps: UInt64 = UInt64.MAX, complete_only: Bool = False) raises PolyError -> NumericCover[D, z]:
+def refine[D: NumericDomain, z: Bool](result: NumericCover[D, z], options: NumericOptions, *, max_steps: UInt64 = UInt64.max, complete_only: Bool = False) raises PolyError -> NumericCover[D, z]:
     """Refine numerical root enclosures under new accuracy and subdivision settings.
 
     Parameters:
@@ -1610,7 +1610,7 @@ def refine[D: NumericDomain, z: Bool](result: NumericCover[D, z], options: Numer
     Args:
         result: The result whose retained evidence or values are being inspected.
         options: Precision, accuracy, isolation, and subdivision requirements.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         complete_only: Raise unless all requested numerical guarantees are established.
 
     Returns:
@@ -1652,7 +1652,7 @@ def intervals[D: NumericDomain](result: NumericCover[D, False], mut budget: Budg
     return values^
 
 
-def intervals[D: NumericDomain](result: NumericCover[D, False], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Rational, Rational, Int]]:
+def intervals[D: NumericDomain](result: NumericCover[D, False], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Rational, Rational, Int]]:
     """Extract real intervals while keeping root counts explicit.
 
     Parameters:
@@ -1660,7 +1660,7 @@ def intervals[D: NumericDomain](result: NumericCover[D, False], *, max_steps: UI
 
     Args:
         result: A real cover; inspect complete and accurate before using it.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         (low, high, distinct count) tuples, omitting zero-count cells. A count of -1 remains unresolved.
@@ -1703,7 +1703,7 @@ def rectangles[D: NumericDomain](result: NumericCover[D, True], mut budget: Budg
     return values^
 
 
-def rectangles[D: NumericDomain](result: NumericCover[D, True], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Rational, Rational, Rational, Rational, Int]]:
+def rectangles[D: NumericDomain](result: NumericCover[D, True], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Rational, Rational, Rational, Rational, Int]]:
     """Extract complex rectangles with counts including multiplicity.
 
     Parameters:
@@ -1711,7 +1711,7 @@ def rectangles[D: NumericDomain](result: NumericCover[D, True], *, max_steps: UI
 
     Args:
         result: A complex cover; inspect its completeness and accuracy.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         (real low, real high, imaginary low, imaginary high, count) tuples.
@@ -1910,7 +1910,7 @@ def check[P: Copyable & Deinitable, k: Int](result: SpecializedRoots[P, k], mut 
     return True
 
 
-def check[P: Copyable & Deinitable, k: Int](result: SpecializedRoots[P, k], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[P: Copyable & Deinitable, k: Int](result: SpecializedRoots[P, k], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify specialization, root completeness, and their coefficient binding.
 
     Parameters:
@@ -1951,12 +1951,12 @@ def check(result: ComplexRoots, mut budget: Budget) raises PolyError -> Bool:
     return _complex._check(result._data[].polynomial, result.evidence(), budget)
 
 
-def check(result: ComplexRoots, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(result: ComplexRoots, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify exact complex roots, multiplicities, ordering, and completeness.
 
     Args:
         result: An exact complex-root result.
-        max_steps: The complete check's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete check's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether valid component witnesses reconstruct the original polynomial.
@@ -1991,7 +1991,7 @@ def check_complex[I: Iterable](values: I, certificate: ComplexRootsCertificate, 
     return _complex._check(p._core[], certificate, budget)
 
 
-def check_complex[I: Iterable](values: I, certificate: ComplexRootsCertificate, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check_complex[I: Iterable](values: I, certificate: ComplexRootsCertificate, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Check independently supplied exact complex-root evidence.
 
     Parameters:
@@ -2000,7 +2000,7 @@ def check_complex[I: Iterable](values: I, certificate: ComplexRootsCertificate, 
     Args:
         values: The original ascending exact coefficients or dense array.
         certificate: Component witnesses and claimed root multiplicities.
-        max_steps: The complete check's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete check's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the certificate gives all roots with their exact multiplicities.
@@ -2109,7 +2109,7 @@ def check(result: AlgebraicCount, mut budget: Budget) raises PolyError -> Bool:
         raise e^
 
 
-def check(result: AlgebraicCount, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(result: AlgebraicCount, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify an algebraic interval count with a bounded work allowance.
 
     Args:
@@ -2155,7 +2155,7 @@ def check[k: Int, z: Bool](result: AlgebraicCover[k, z], mut budget: Budget) rai
     return _ac._check(result, budget)
 
 
-def check[k: Int, z: Bool](result: AlgebraicCover[k, z], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check[k: Int, z: Bool](result: AlgebraicCover[k, z], *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Check all claims of a numerical root cover; incomplete covers return False.
 
     Parameters:
@@ -2164,7 +2164,7 @@ def check[k: Int, z: Bool](result: AlgebraicCover[k, z], *, max_steps: UInt64 = 
 
     Args:
         result: The result whose retained evidence or values are being inspected.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         Whether the evidence supports a complete cover. Accuracy or isolation
@@ -2202,7 +2202,7 @@ def refine[k: Int, z: Bool](result: AlgebraicCover[k, z], options: NumericOption
     return _ac._make[k, z](result._source, options, budget, complete_only)
 
 
-def refine[k: Int, z: Bool](result: AlgebraicCover[k, z], options: NumericOptions, *, max_steps: UInt64 = UInt64.MAX, complete_only: Bool = False) raises PolyError -> AlgebraicCover[k, z]:
+def refine[k: Int, z: Bool](result: AlgebraicCover[k, z], options: NumericOptions, *, max_steps: UInt64 = UInt64.max, complete_only: Bool = False) raises PolyError -> AlgebraicCover[k, z]:
     """Refine numerical root enclosures under new accuracy and subdivision settings.
 
     Parameters:
@@ -2212,7 +2212,7 @@ def refine[k: Int, z: Bool](result: AlgebraicCover[k, z], options: NumericOption
     Args:
         result: The result whose retained evidence or values are being inspected.
         options: Precision, accuracy, isolation, and subdivision requirements.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
         complete_only: Raise unless all requested numerical guarantees are established.
 
     Returns:
@@ -2255,7 +2255,7 @@ def intervals[k: Int](result: AlgebraicCover[k, False], mut budget: Budget) rais
     return values^
 
 
-def intervals[k: Int](result: AlgebraicCover[k, False], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Rational, Rational, Int]]:
+def intervals[k: Int](result: AlgebraicCover[k, False], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Rational, Rational, Int]]:
     """Extract real intervals while keeping root counts explicit.
 
     Parameters:
@@ -2263,7 +2263,7 @@ def intervals[k: Int](result: AlgebraicCover[k, False], *, max_steps: UInt64 = U
 
     Args:
         result: A real cover; inspect complete and accurate before using it.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         (low, high, distinct count) tuples, omitting zero-count cells. A count of -1 remains unresolved.
@@ -2306,7 +2306,7 @@ def rectangles[k: Int](result: AlgebraicCover[k, True], mut budget: Budget) rais
     return values^
 
 
-def rectangles[k: Int](result: AlgebraicCover[k, True], *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Rational, Rational, Rational, Rational, Int]]:
+def rectangles[k: Int](result: AlgebraicCover[k, True], *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Rational, Rational, Rational, Rational, Int]]:
     """Extract complex rectangles with counts including multiplicity.
 
     Parameters:
@@ -2314,7 +2314,7 @@ def rectangles[k: Int](result: AlgebraicCover[k, True], *, max_steps: UInt64 = U
 
     Args:
         result: A complex cover; inspect its completeness and accuracy.
-        max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+        max_steps: The complete call's work allowance; defaults to UInt64.max.
 
     Returns:
         (real low, real high, imaginary low, imaginary high, count) tuples.
@@ -2349,7 +2349,7 @@ def check(plan: SturmPlan, mut budget: Budget) raises PolyError -> Bool:
     return _sturm._check(plan, budget)
 
 
-def check(plan: SturmPlan, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(plan: SturmPlan, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the Sturm recurrence and strict degree descent without polynomial division.
 
     Args:
@@ -2382,7 +2382,7 @@ def check(result: SturmCount, mut budget: Budget) raises PolyError -> Bool:
     return _sturm._check_count(result, budget)
 
 
-def check(result: SturmCount, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Bool:
+def check(result: SturmCount, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Bool:
     """Verify the retained Sturm chain, endpoints, and distinct-root count.
 
     Args:
@@ -2419,7 +2419,7 @@ def sign_changes[T: Copyable & Deinitable](plan: SturmPlan, point: T, mut budget
     return _sturm.sign_changes(plan._data[].sequence, _sturm._point(point, budget), budget)
 
 
-def sign_changes[T: Copyable & Deinitable](plan: SturmPlan, point: T, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> Int:
+def sign_changes[T: Copyable & Deinitable](plan: SturmPlan, point: T, *, max_steps: UInt64 = UInt64.max) raises PolyError -> Int:
     """Count sign variations at an integer or rational point, omitting zeros.
 
     Parameters:
@@ -2465,7 +2465,7 @@ def count_roots[A: Copyable & Deinitable, B: Copyable & Deinitable](plan: SturmP
     return SturmCount(plan.copy(), a^, b^, count)
 
 
-def count_roots[A: Copyable & Deinitable, B: Copyable & Deinitable](plan: SturmPlan, low: A, high: B, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> SturmCount:
+def count_roots[A: Copyable & Deinitable, B: Copyable & Deinitable](plan: SturmPlan, low: A, high: B, *, max_steps: UInt64 = UInt64.max) raises PolyError -> SturmCount:
     """Count distinct roots in an open interval using a prepared Sturm chain.
 
     Parameters:
@@ -2508,7 +2508,7 @@ def polynomials(plan: SturmPlan, mut budget: Budget) raises PolyError -> List[_d
     return values^
 
 
-def polynomials(plan: SturmPlan, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[_dense.Array[1]]:
+def polynomials(plan: SturmPlan, *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[_dense.Array[1]]:
     """Copy the prepared chain into ordinary rational coefficient arrays.
 
     Args:

@@ -175,7 +175,7 @@ def numeric_integrate_sparse[D: NumericDomain](poly: NumericSparsePoly[D], varia
     for term in poly.terms:
         poly.order.validate(term.monomial, budget)
         var exponent = term.monomial.exponent(variable, budget)
-        if exponent == UInt32.MAX:
+        if exponent == UInt32.max:
             raise PolyError(PolyErrorKind.CAPACITY, "integration exponent exceeds UInt32")
         var coefficient = _NumericOps[D].apply(term.coefficient, _NumericOps[D].integer(Int(exponent) + 1, context, budget), 3, context, budget)
         terms.append(NumericTerm[D](term.monomial.mul(unit, budget), coefficient^))

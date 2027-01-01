@@ -86,10 +86,10 @@ def chain(mut budget: Budget) raises PolyError:
 def test_budget() raises:
     var measured = Budget()
     chain(measured)
-    var used = UInt64.MAX - measured.remaining()
+    var used = UInt64.max - measured.remaining()
     var again = Budget()
     chain(again)
-    assert_equal(UInt64.MAX - again.remaining(), used)
+    assert_equal(UInt64.max - again.remaining(), used)
     var exact = Budget(used)
     chain(exact)
     assert_equal(exact.remaining(), UInt64(0))

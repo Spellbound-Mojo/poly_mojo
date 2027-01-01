@@ -11,7 +11,7 @@ from .coefficients import ZZ, NoContext
 from .dense import DensePoly
 from .errors import Budget, PolyError, PolyErrorKind, _allocation, _product, _charge_size
 
-comptime _LOW = UInt128(UInt64.MAX)
+comptime _LOW = UInt128(UInt64.max)
 
 
 comptime _Limbs = SIMD[DType.uint64, 4]

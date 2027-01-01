@@ -22,13 +22,13 @@ from . import exact, roots, cad, _cad_algebraic, _cad_fixed, _complex_roots, _al
 def _tag[T: Copyable & Deinitable](mut budget: Budget) raises PolyError -> String:
     comptime V = downcast[T, _Archive]
     var name = String("CHECKED-1:", reflect[T].name(), ":axes=", V._archive_shape())
-    if name.find("cad.Solution[") >= 0:
+    if "cad.Solution[" in name:
         # Revision 10: conjunction solutions carry coverings evidence.
         name = String("CHECKED-2:", reflect[T].name(), ":axes=", V._archive_shape())
-    if name.find("roots.RootCount:") >= 0:
+    if "roots.RootCount:" in name:
         # Revision 11: root counts carry Descartes evidence; Sturm-era archives are rejected.
         name = String("CHECKED-2:", reflect[T].name(), ":axes=", V._archive_shape())
-    if name.find("cad.Decomposition[") >= 0 or name.find("cad.Covering[") >= 0:
+    if "cad.Decomposition[" in name or "cad.Covering[" in name:
         # Revision 16: final-data CAD evidence; legacy CHECKED-1 remains readable.
         name = String("CHECKED-3:", reflect[T].name(), ":axes=", V._archive_shape())
     _charge_size(name.byte_length(), budget)
@@ -37,7 +37,7 @@ def _tag[T: Copyable & Deinitable](mut budget: Budget) raises PolyError -> Strin
 
 def _legacy_cad_tag[T: _Archive](tag: String, mut budget: Budget) raises PolyError -> Bool:
     var name = String(reflect[T].name())
-    if name.find("cad.Decomposition[") < 0 and name.find("cad.Covering[") < 0:
+    if "cad.Decomposition[" not in name and "cad.Covering[" not in name:
         return False
     var expected = String("CHECKED-1:", name, ":axes=", T._archive_shape())
     _charge_size(expected.byte_length(), budget)
@@ -1157,17 +1157,17 @@ def _read_node[T: Copyable & Deinitable, C: CoefficientRing, D: NumericDomain, E
     elif T == Int64:
         return rebind_var[T](Int64(reader.identifier(budget)))
     elif T == UInt64:
-        return rebind_var[T](UInt64(reader.number(UInt64(UInt64.MAX), budget)))
+        return rebind_var[T](UInt64(reader.number(UInt64(UInt64.max), budget)))
     elif T == UInt32:
-        return rebind_var[T](UInt32(reader.number(UInt64(UInt32.MAX), budget)))
+        return rebind_var[T](UInt32(reader.number(UInt64(UInt32.max), budget)))
     elif T == UInt8:
-        return rebind_var[T](UInt8(reader.number(UInt64(UInt8.MAX), budget)))
+        return rebind_var[T](UInt8(reader.number(UInt64(UInt8.max), budget)))
     elif T == Bool:
         return rebind_var[T](Bool(reader.number(1, budget)))
     elif T == core.NoContext:
         return rebind_var[T](core.NoContext())
     elif T == core.Modulus:
-        return rebind_var[T](core.Modulus(reader.number(UInt64.MAX, budget), budget))
+        return rebind_var[T](core.Modulus(reader.number(UInt64.max, budget), budget))
     elif T == core.QQ:
         return rebind_var[T](reader.rational(budget))
     elif T == core.ZZ:
@@ -1379,7 +1379,7 @@ def _read_node[T: Copyable & Deinitable, C: CoefficientRing, D: NumericDomain, E
             var proof = core.ModularCoprimalityCertificate(prime, variables^, slopes^, offsets^, u^, v^, indices^, weights^)
             return rebind_var[T](core.CoprimalityCertificate[C](List[core.CoprimalityNode[C]](), -1, proof^))
         # Existing version-one arenas retain their byte-for-byte field layout.
-        var field90 = Int(_unsigned(header, UInt64(Int.MAX), budget))
+        var field90 = Int(_unsigned(header, UInt64(Int.max), budget))
         var field89 = List[core.CoprimalityNode[C]]()
         for _ in range(field90):
             var field91 = _read_node[core.CoprimalityNode[C], C, D, E](reader, budget, depth + 1)

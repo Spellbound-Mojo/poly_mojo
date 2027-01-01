@@ -34,6 +34,7 @@ REVISION_ELEVEN = ROOT / "tests/contracts/contract-p-v11.json"
 REVISION_TWELVE = ROOT / "tests/contracts/contract-p-v12.json"
 REVISION_THIRTEEN = ROOT / "tests/contracts/contract-p-v13.json"
 REVISION_FOURTEEN = ROOT / "tests/contracts/contract-p-v14.json"
+REVISION_SIXTEEN = ROOT / "tests/contracts/contract-p-v16.json"
 # Owner: "break callers, use new API. change callers of old API to new api".
 FINAL_CAD = {"CADFinalCell", "CADFinalCertificate", "cad_final", "check_cad_final"}
 PACKED = {"PackedPoly", "packed_mul", "packed_pow", "packed_divide_exact"}
@@ -68,7 +69,7 @@ def current_contract(*, include_numerical=False):
                 "module": node.module,
                 **declaration(modules[node.module][alias.name]),
             })
-    return {"contract": "P", "revision": 16, "exports": sorted(exports, key=lambda x: x["name"])}
+    return {"contract": "P", "revision": 17, "exports": sorted(exports, key=lambda x: x["name"])}
 
 
 SQRT = {
@@ -210,7 +211,32 @@ def migrated_declaration(item, *, storage=True, certify=True, sqrt=True, trace=T
     return item
 
 
+def revision_sixteen_exports():
+    """Keep historical compatibility checks anchored to the previous snapshot."""
+    return {item["name"]: item for item in json.loads(REVISION_SIXTEEN.read_text())["exports"]}
+
+
 class ContractP(unittest.TestCase):
+    def test_revision_sixteen_migration(self):
+        old = revision_sixteen_exports()
+        current = {item["name"]: item for item in current_contract()["exports"]}
+        self.assertEqual(current.keys() - old.keys(), {"ModularCoprimalityCertificate"})
+        # Mojo 1.3 changed the spelling of the same default work limit.
+        init = next(m for m in old["Budget"]["members"] if m["name"] == "__init__")
+        init["signature"] = init["signature"].replace("UInt64.MAX", "UInt64.max")
+        # The optional witness shipped in 1.0.2 with the two-argument
+        # constructor kept via a default. Its declaration was missing from v16.
+        certificate = old["CoprimalityCertificate"]
+        certificate["signature"] = certificate["signature"].removeprefix("@fieldwise_init\n")
+        certificate["members"].extend([
+            {"name": "modular", "signature": "var modular: Optional[ModularCoprimalityCertificate]", "members": []},
+            {"name": "__init__", "signature": "def __init__(out self, var nodes: List[CoprimalityNode[Self.C]], root: Int, var modular: Optional[ModularCoprimalityCertificate] = None)", "members": []},
+        ])
+        for name, previous in old.items():
+            with self.subTest(name=name):
+                self.assertEqual(previous, current[name])
+
+
     def test_public_declarations_are_frozen(self):
         expected = json.loads(SNAPSHOT.read_text())
         self.maxDiff = None
@@ -237,14 +263,14 @@ class ContractP(unittest.TestCase):
 
     def test_final_revision_two_has_only_reviewed_storage_change(self):
         baseline = json.loads(FINAL_REVISION_TWO.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
                 self.assertEqual(migrated_declaration(item), current[item["name"]])
 
     def test_revision_fourteen_has_only_approved_final_cad_additions(self):
         baseline = json.loads(REVISION_FOURTEEN.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -256,7 +282,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_one_has_only_reviewed_storage_change(self):
         baseline = json.loads(REVISION_ONE.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
                 self.assertIn(item["name"], current)
@@ -264,7 +290,7 @@ class ContractP(unittest.TestCase):
 
     def test_initial_revision_two_has_only_reviewed_storage_change(self):
         baseline = json.loads(INITIAL_REVISION_TWO.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
                 self.assertIn(item["name"], current)
@@ -272,7 +298,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_three_has_only_reviewed_certify_option(self):
         baseline = json.loads(REVISION_THREE.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
                 self.assertIn(item["name"], current)
@@ -280,7 +306,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_four_has_only_reviewed_additions(self):
         baseline = json.loads(REVISION_FOUR.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, {"divide_exact_dense", "GroebnerTrace", "TraceTerm"} | PACKED | DESCARTES | WITNESS | DESCARTES_VALUES | GROEBNER_CHECK | COVERINGS | COUNT | FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -289,7 +315,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_five_has_only_reviewed_trace(self):
         baseline = json.loads(REVISION_FIVE.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, {"GroebnerTrace", "TraceTerm"} | PACKED | DESCARTES | WITNESS | DESCARTES_VALUES | GROEBNER_CHECK | COVERINGS | COUNT | FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -298,7 +324,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_six_has_only_reviewed_additions(self):
         baseline = json.loads(REVISION_SIX.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, PACKED | DESCARTES | WITNESS | DESCARTES_VALUES | GROEBNER_CHECK | COVERINGS | COUNT | FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -307,7 +333,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_seven_has_only_reviewed_descartes_additions(self):
         baseline = json.loads(REVISION_SEVEN.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, DESCARTES | WITNESS | DESCARTES_VALUES | GROEBNER_CHECK | COVERINGS | COUNT | FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -316,7 +342,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_eight_has_only_reviewed_witnesses(self):
         baseline = json.loads(REVISION_EIGHT.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, WITNESS | DESCARTES_VALUES | GROEBNER_CHECK | COVERINGS | COUNT | FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -325,7 +351,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_nine_has_only_reviewed_revision_ten_changes(self):
         baseline = json.loads(REVISION_NINE.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, DESCARTES_VALUES | GROEBNER_CHECK | COVERINGS | COUNT | FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -335,7 +361,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_ten_has_only_reviewed_count_additions(self):
         baseline = json.loads(REVISION_TEN.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - {item["name"] for item in baseline["exports"]}, COUNT | FINAL_CAD)
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -343,7 +369,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_eleven_has_no_declaration_changes(self):
         baseline = json.loads(REVISION_ELEVEN.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - FINAL_CAD, {item["name"] for item in baseline["exports"]})
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -355,7 +381,7 @@ class ContractP(unittest.TestCase):
     # declarations, so none changes.
     def test_revision_thirteen_has_no_declaration_changes(self):
         baseline = json.loads(REVISION_THIRTEEN.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - FINAL_CAD, {item["name"] for item in baseline["exports"]})
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):
@@ -363,7 +389,7 @@ class ContractP(unittest.TestCase):
 
     def test_revision_twelve_has_no_declaration_changes(self):
         baseline = json.loads(REVISION_TWELVE.read_text())
-        current = {item["name"]: item for item in current_contract()["exports"]}
+        current = revision_sixteen_exports()
         self.assertEqual(set(current) - FINAL_CAD, {item["name"] for item in baseline["exports"]})
         for item in baseline["exports"]:
             with self.subTest(name=item["name"]):

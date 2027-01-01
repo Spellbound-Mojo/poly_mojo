@@ -151,11 +151,11 @@ struct DenseArray[D: NumericDomain](Copyable, Movable, Iterable, Sized, _Record)
             values.append(self[i])
         return values^
 
-    def to_list(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Self.D.Scalar]:
+    def to_list(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Self.D.Scalar]:
         """Materialize independent numerical entries with one work allowance.
 
         Args:
-            max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+            max_steps: The complete call's work allowance; defaults to UInt64.max.
 
         Returns:
             An independent mutable list of entries.
@@ -265,11 +265,11 @@ struct SparseArray[P: Copyable & Deinitable, D: NumericDomain](Copyable, Movable
             values.append(self[i])
         return values^
 
-    def to_list(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Tuple[Self.P, Self.D.Scalar]]:
+    def to_list(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Tuple[Self.P, Self.D.Scalar]]:
         """Materialize independent numerical entries with one work allowance.
 
         Args:
-            max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+            max_steps: The complete call's work allowance; defaults to UInt64.max.
 
         Returns:
             An independent mutable list of entries.
@@ -380,7 +380,7 @@ def _copy_sparse[D: NumericDomain](p: NumericSparsePoly[D], width: Int, mut budg
     return p.copy()
 
 
-comptime _AnyComplex[previous: Bool, T: Movable] = previous or _IsComplex[T]
+comptime _AnyComplex[previous: Bool, T: AnyType] = previous or _IsComplex[T]
 comptime _TupleScalar[T: type_of(Tuple)] = Complex if T.Ts.reduce[False, _AnyComplex] else Float
 
 
@@ -481,11 +481,11 @@ struct Values[D: NumericDomain](Copyable, Movable, Iterable, Sized):
             result.append(self[index])
         return result^
 
-    def to_list(self, *, max_steps: UInt64 = UInt64.MAX) raises PolyError -> List[Self.D.Scalar]:
+    def to_list(self, *, max_steps: UInt64 = UInt64.max) raises PolyError -> List[Self.D.Scalar]:
         """Return an independent mutable list, charging allocation and coefficient work.
 
         Args:
-            max_steps: The complete call's work allowance; defaults to UInt64.MAX.
+            max_steps: The complete call's work allowance; defaults to UInt64.max.
 
         Returns:
             An independent mutable list in the current entry order.

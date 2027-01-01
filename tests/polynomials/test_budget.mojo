@@ -17,6 +17,6 @@ def main() raises:
     b.charge(1)
     c.check(b.remaining() == 0, "exact exhaustion")
     var full = Budget()
-    full.charge(UInt64.MAX)
+    full.charge(UInt64.max)
     c.check(full.remaining() == 0, "full unsigned range")
     c.finish()

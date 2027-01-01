@@ -45,7 +45,7 @@ struct Once[T: Copyable & Deinitable](IterableOwned, Iterator):
     def bounds(self) -> Tuple[Int, Optional[Int]]:
         self.counts[].hints += 1
         # Deliberately unhelpful: hints must never authorize allocation or reads.
-        return Int.MAX, Optional(Int.MAX)
+        return Int.max, Optional(Int.max)
 
 
 def test_growth_and_zeros() raises:
@@ -125,7 +125,7 @@ def check_domain[T: Copyable & Deinitable](values: List[T]) raises:
     var unlimited = Budget()
     var counts = ArcPointer(Counts(0, 0, 0, 0))
     var expected = dense.asarray(Once(values, counts), unlimited)
-    var spent = UInt64.MAX - unlimited.remaining()
+    var spent = UInt64.max - unlimited.remaining()
     for allowance in range(Int(spent) + 1):
         var observed = ArcPointer(Counts(0, 0, 0, 0))
         var budget = Budget(UInt64(allowance))
@@ -149,8 +149,8 @@ def check_domain[T: Copyable & Deinitable](values: List[T]) raises:
 
 def test_domains() raises:
     var native: List[Int] = [1, -2, 3, 4, 5]
-    var unsigned: List[UInt64] = [UInt64.MAX, 0, 1]
-    var signed: List[Int64] = [Int64.MIN, 0, 1]
+    var unsigned: List[UInt64] = [UInt64.max, 0, 1]
+    var signed: List[Int64] = [Int64.min, 0, 1]
     var integer: List[Integer] = [Integer(1) << 1024, -2, 3]
     var rational: List[Rational] = [Rational(1, 3), Rational(0), Rational(2)]
     var imaginary: List[ExactComplex] = [ExactComplex(0, 1), ExactComplex(0, 0), ExactComplex(1, 2)]

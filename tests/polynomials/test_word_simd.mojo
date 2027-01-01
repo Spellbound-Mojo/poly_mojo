@@ -16,11 +16,11 @@ def products[W: Int](mut c: Checker):
             a[lane] = rng.next()
             b[lane] = rng.next()
             if pattern == 0:
-                a[lane] = UInt64.MAX
-                b[lane] = UInt64.MAX
+                a[lane] = UInt64.max
+                b[lane] = UInt64.max
             elif pattern == 1:
                 a[lane] = UInt64(1) << UInt64((lane * 13) % 64)
-                b[lane] = UInt64.MAX
+                b[lane] = UInt64.max
             elif pattern == 2:
                 a[lane] = 0xFFFFFFFF
                 b[lane] = 0x100000001
@@ -85,8 +85,8 @@ def columns(mut c: Checker):
         var square = p * p
         for n in [0, 1, 2, 7, 8, 9, 15, 16, 17, 31, 32, 33, 127, 128, 129, 257]:
             for pattern in range(3):
-                var a = List[UInt64](length=n + 2, fill=UInt64.MAX)
-                var column = List[UInt32](length=n + 2, fill=UInt32.MAX)
+                var a = List[UInt64](length=n + 2, fill=UInt64.max)
+                var column = List[UInt32](length=n + 2, fill=UInt32.max)
                 var factor = p - 1 if pattern == 0 else rng.next() % p
                 var expected = List[UInt64](capacity=n)
                 for i in range(n):
@@ -97,7 +97,7 @@ def columns(mut c: Checker):
                 _column_axpy[True](a.unsafe_ptr().unsafe_offset(1), column.unsafe_ptr().unsafe_offset(1), n, factor, square)
                 _column_axpy[False](scalar.unsafe_ptr().unsafe_offset(1), column.unsafe_ptr().unsafe_offset(1), n, factor, square)
                 c.check(a == scalar, "FGLM SIMD and scalar updates agree")
-                c.check(a[0] == UInt64.MAX and a[n + 1] == UInt64.MAX, "FGLM update preserves both unaligned-buffer guards")
+                c.check(a[0] == UInt64.max and a[n + 1] == UInt64.max, "FGLM update preserves both unaligned-buffer guards")
                 for i in range(n):
                     c.check(a[i + 1] == expected[i], "FGLM update agrees with widened arithmetic at the prime boundary")
 

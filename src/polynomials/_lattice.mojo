@@ -407,7 +407,7 @@ def _gram_entry(a: List[ZZ], b: List[ZZ], small_a: List[Int128], small_b: List[I
         return Integer(Int(Int64(total)))
     var value: Integer
     try:
-        value = (Integer(Int(UInt64(m >> 64) >> 1)) << 65) + (Integer(Int(UInt64(m >> 64) & 1)) << 64) + (Integer(Int(UInt64(m & UInt128(UInt64.MAX)) >> 1)) << 1) + Integer(Int(UInt64(m) & 1))
+        value = (Integer(Int(UInt64(m >> 64) >> 1)) << 65) + (Integer(Int(UInt64(m >> 64) & 1)) << 64) + (Integer(Int(UInt64(m & UInt128(UInt64.max)) >> 1)) << 1) + Integer(Int(UInt64(m) & 1))
     except e:
         raise PolyError(PolyErrorKind.CAPACITY, String(e))
     return -value if total < 0 else value^
@@ -721,7 +721,7 @@ def _lll_knapsack_small(input: List[List[ZZ]], mut budget: Budget, exact_norms: 
                 values.append(ZZ(value^) if v >= 0 else ZZ(value^).neg(budget))
                 continue
             try:
-                value = (Integer(Int(UInt64(m >> 64) >> 1)) << 65) + (Integer(Int(UInt64(m >> 64) & 1)) << 64) + (Integer(Int(UInt64(m & UInt128(UInt64.MAX)) >> 1)) << 1) + Integer(Int(UInt64(m) & 1))
+                value = (Integer(Int(UInt64(m >> 64) >> 1)) << 65) + (Integer(Int(UInt64(m >> 64) & 1)) << 64) + (Integer(Int(UInt64(m & UInt128(UInt64.max)) >> 1)) << 1) + Integer(Int(UInt64(m) & 1))
             except e:
                 raise PolyError(PolyErrorKind.CAPACITY, String(e))
             values.append(ZZ(value^) if v >= 0 else ZZ(value^).neg(budget))

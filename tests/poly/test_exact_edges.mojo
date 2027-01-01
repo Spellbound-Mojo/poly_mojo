@@ -20,7 +20,7 @@ def main() raises:
     var p = poly.dense.asarray([1, -2, 1])
     var meter = Budget()
     workflow(p, meter)
-    var cost = UInt64.MAX - meter.remaining()
+    var cost = UInt64.max - meter.remaining()
     assert_true(cost > 0)
     var exact = Budget(cost)
     workflow(p, exact)

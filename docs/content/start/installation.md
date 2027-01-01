@@ -1,42 +1,37 @@
 # Installation and first run
 
-Poly Mojo 1.0.2 targets **Mojo 1.2.0** on Linux (x86-64 and ARM64) and on macOS with
-Apple silicon. Install the `poly_mojo` package from the Modular community
-channel, or build the library from a checkout.
+Poly Mojo 1.0.3 supports Linux (x86-64 and ARM64) and macOS on Apple silicon.
+[Mojo Forge](https://prefix.dev/channels/mojo-forge/packages/poly_mojo)
+provides one source package containing both `poly` and `polynomials`.
+[Pixi](https://pixi.sh/) installs Mojo 1.3.0 and APN Mojo 1.0.3 with it.
 
 ## Install the package
 
-These instructions require `poly_mojo` 1.0.2, which uses Mojo 1.2.0 and
-apn_mojo 1.0.2. If version 1.0.2 is not yet available in the channel, build from
-a checkout as described below. The older 1.0.0 package targets Mojo 1.1.0.
-
-Add the channels to your project's `pixi.toml`:
+In your project's `pixi.toml`, include these channels under `[workspace]`.
 
 ```toml
 [workspace]
-channels = ["https://conda.modular.com/max", "https://repo.prefix.dev/modular-community", "conda-forge"]
+channels = ["https://conda.modular.com/max", "conda-forge", "https://forge.mojolang.org"]
 ```
 
-Then add the package:
+Add the package from the project directory.
 
 ```sh
-pixi add "poly_mojo==1.0.2"
+pixi add "poly_mojo==1.0.3"
 ```
 
-The package provides the `poly` and `polynomials` modules and brings in
-apn_mojo 1.0.2 and a matching Mojo 1.2 compiler. Programs import the modules
-directly; no include path is needed.
+Import either module directly. The installed package needs no `-I` flags.
 
 ## Run a first example
 
 Save the program from [your first polynomial](../tutorial/first-polynomial.md)
-as `first.mojo` in your project and run it:
+as `first.mojo` in your project and run it.
 
 ```sh
-pixi run mojo run first.mojo
+pixi run mojo run --Werror first.mojo
 ```
 
-The program prints:
+The program prints the value and slope at $x=3$.
 
 ```text
 Value at 3: 64
@@ -67,9 +62,9 @@ pixi run --locked mojo run -I build docs/examples/tutorial_first.mojo
 Run these commands from the checkout root, where `pixi.toml` lives.
 `--locked` keeps the environment consistent with `pixi.lock`.
 
-The build fetches the pinned apn_mojo source into `.cache/deps/` and produces
+The build precompiles the locked APN Mojo sources from Mojo Forge and produces
 `build/apn_mojo.mojoc`, `build/polynomials.mojoc`, and `build/poly.mojoc`.
-Python and Pixi run the development tools; polynomial arithmetic runs in Mojo.
+Python and Pixi run the development tools. Polynomial arithmetic runs in Mojo.
 
 To run your own program against the checkout, pass the build directory:
 

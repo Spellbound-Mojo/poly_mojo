@@ -41,7 +41,7 @@ its coefficients have up to 30 digits.
 The same call on the same input charges the same steps on every machine,
 whatever its load or speed. Reusing prepared state from an earlier call can
 lower the charge without changing the result. To measure a call, pass it a
-fresh `Budget()` and subtract its `remaining()` from `UInt64.MAX` afterwards,
+fresh `Budget()` and subtract its `remaining()` from `UInt64.max` afterwards,
 as [the first tutorial](../tutorial/first-polynomial.md#bound-a-calculation)
 shows.
 

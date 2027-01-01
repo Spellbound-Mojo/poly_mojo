@@ -222,7 +222,7 @@ def _get_final[T: Copyable](data: Span[UInt8, _], mut position: Int, mut budget:
         return rebind_var[T](Bool(value))
     elif T == Int or T == Int64 or T == Int8 or T == UInt8 or T == UInt32:
         var encoded = _read_word(data, position, 8, budget)
-        if encoded > UInt64(Int.MAX) + 1:
+        if encoded > UInt64(Int.max) + 1:
             raise _bad_final("compact CAD integer exceeds native range")
         var number = Int(encoded - 1) if encoded else -1
         comptime if T == Int8:
@@ -232,7 +232,7 @@ def _get_final[T: Copyable](data: Span[UInt8, _], mut position: Int, mut budget:
             if number < 0 or number > 255:
                 raise _bad_final("compact CAD byte exceeds range")
         elif T == UInt32:
-            if number < 0 or UInt64(number) > UInt64(UInt32.MAX):
+            if number < 0 or UInt64(number) > UInt64(UInt32.max):
                 raise _bad_final("compact CAD exponent exceeds range")
         comptime if T == Int:
             return rebind_var[T](number)

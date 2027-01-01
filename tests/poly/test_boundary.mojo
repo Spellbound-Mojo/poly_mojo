@@ -60,8 +60,8 @@ def test_dense() raises:
     var batch = Batch[Integer]([1, 2, 0])
     assert_equal(poly.dense.asarray(batch).to_list(), p.to_list())
     assert_equal(poly.dense.asarray(Batch[Rational]([1, 2])).domain(), "QQ")
-    assert_equal(poly.dense.asarray([UInt64.MAX])[0], Integer(UInt64.MAX))
-    assert_equal(poly.dense.asarray([Int64.MIN])[0], Integer(Int64.MIN))
+    assert_equal(poly.dense.asarray([UInt64.max])[0], Integer(UInt64.max))
+    assert_equal(poly.dense.asarray([Int64.min])[0], Integer(Int64.min))
     var list_copy = p.to_list()
     list_copy[0] = Integer(99)
     assert_equal(p[0], Integer(1))
@@ -167,7 +167,7 @@ def test_single_pass() raises:
     assert_equal(terms_calls[].reads, 3)
     var raw = [3, 4]
     var cursor = iter(raw)
-    assert_equal(poly.dense.asarray(cursor^).to_list(), [Integer(3), Integer(4)])
+    assert_equal(poly.dense.asarray(cursor).to_list(), [Integer(3), Integer(4)])
 
 
 
@@ -262,9 +262,9 @@ def test_mixed_sparse() raises:
     assert_equal(poly.sparse.evaluate(zero, (3, 4)), Rational(0))
     var reversed = poly.sparse.asarray(((1, Rational(1, 2)), (0, 3)))
     assert_equal(reversed.to_list(), p.to_list())
-    var wide = poly.sparse.asarray(((0, UInt64.MAX), (1, Int64.MIN)))
-    assert_equal(wide[0][1], Integer(UInt64.MAX))
-    assert_equal(wide[1][1], Integer(Int64.MIN))
+    var wide = poly.sparse.asarray(((0, UInt64.max), (1, Int64.min)))
+    assert_equal(wide[0][1], Integer(UInt64.max))
+    assert_equal(wide[1][1], Integer(Int64.min))
     var m = poly.sparse.asarray(((0, -1), (2, poly.modint(3, 7))))
     assert_equal(m.modulus(), UInt64(7))
     assert_equal(poly.sparse.evaluate(m, 2).value, UInt64(4))
@@ -336,7 +336,7 @@ def test_budgets() raises:
     for scenario in range(21):
         var measured = Budget()
         run_budgeted(scenario, half, measured)
-        var spent = UInt64.MAX - measured.remaining()
+        var spent = UInt64.max - measured.remaining()
         assert_true(spent > 0)
         var exact = Budget(spent)
         run_budgeted(scenario, half, exact)
@@ -424,12 +424,12 @@ def test_budgets() raises:
     var capacity_budget = Budget()
     failed = False
     try:
-        _allocation[SIMD[DType.uint64, 4]](Int.MAX, capacity_budget)
+        _allocation[SIMD[DType.uint64, 4]](Int.max, capacity_budget)
     except error:
         failed = True
         assert_equal(error.kind, PolyErrorKind.CAPACITY)
     assert_true(failed)
-    assert_equal(capacity_budget.remaining(), UInt64.MAX)
+    assert_equal(capacity_budget.remaining(), UInt64.max)
     assert_equal(len(untouched), 0)
 
 
@@ -519,7 +519,7 @@ def test_compaction() raises:
     # A compaction failure must leave borrowed source coefficients unchanged.
     var measured = Budget()
     _ = poly.dense.asarray(coefficients, measured)
-    var almost = Budget(UInt64.MAX - measured.remaining() - 2)
+    var almost = Budget(UInt64.max - measured.remaining() - 2)
     var failed = False
     try:
         _ = poly.dense.asarray(coefficients, almost)

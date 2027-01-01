@@ -34,7 +34,7 @@ Each function accepts an optional `max_steps` limit. As a call computes, the
 library counts steps: one for each term or coefficient it processes and for
 each element it allocates, and more for arithmetic on large numbers, growing
 with their size in bytes. If a call would exceed its limit, it stops and
-raises `PolyError` with kind `LIMIT`. The default, `UInt64.MAX`, means no
+raises `PolyError` with kind `LIMIT`. The default, `UInt64.max`, means no
 limit.
 
 The count is exact and repeatable: the same call on the same input takes the

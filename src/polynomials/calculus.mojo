@@ -252,7 +252,7 @@ def integrate_sparse[C: CoefficientRing](poly: SparsePoly[C], variable: Int64, m
     var terms = List[Term[C]](capacity=len(poly.terms))
     for term in poly.terms:
         var exponent = term.monomial.exponent(variable, budget)
-        if exponent == UInt32.MAX:
+        if exponent == UInt32.max:
             raise PolyError(PolyErrorKind.CAPACITY, "integration exponent exceeds UInt32")
         var coefficient = _exact(term.coefficient, _natural[C](UInt64(exponent) + 1, poly.ring, budget), budget)
         terms.append(Term[C](term.monomial.mul(unit, budget), coefficient^))

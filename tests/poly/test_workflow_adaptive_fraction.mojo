@@ -92,7 +92,7 @@ def main() raises:
     assert_true(rational.check(rational.adaptive_evaluate(multi_numeric, (1, 2), options=options)))
     var usage = Budget()
     _ = rational.adaptive_evaluate(f, 0, usage, options=options)
-    var spent = UInt64.MAX - usage.remaining()
+    var spent = UInt64.max - usage.remaining()
     var exact = Budget(spent)
     _ = rational.adaptive_evaluate(f, 0, exact, options=options)
     assert_equal(exact.remaining(), UInt64(0))

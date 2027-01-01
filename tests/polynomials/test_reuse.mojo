@@ -91,7 +91,7 @@ def sparse_cases(mut c: Checker, mut work: Budget) raises:
         var ctx = Modulus(2, work)
         sparse(as_mod(f, ctx, work), as_mod(g, ctx, work), as_mod(expected, ctx, work), as_mod(scaled_expected, ctx, work), c, work)
     var order = MonomialOrder(MonomialOrder.LEX, [Int64(0)], work)
-    var huge = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(0), UInt32.MAX)], work), QQ.one(NoContext()))], order, NoContext(), work)
+    var huge = SparsePoly[QQ].from_terms([Term[QQ](Monomial([(Int64(0), UInt32.max)], work), QQ.one(NoContext()))], order, NoContext(), work)
     var shift = Term[QQ](Monomial([(Int64(0), UInt32(1))], work), QQ.one(NoContext()))
     try:
         _ = _subtract_multiples(huge, shift, huge, shift, work)
